@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11121a">
+<title>FIReStereo field atlas</title><style>:root{color-scheme:dark;--stage:#0c0c14;--sidebar:#171820;--line:#33343e;--ink:#eeeef3;--muted:#b0afbc;--accent:#b9afff;--serif:Georgia,'Times New Roman',serif;--sans:'Instrument Sans',Arial,sans-serif;font:16px var(--sans);color:var(--ink);background:var(--stage)}
+*{box-sizing:border-box}body{margin:0}header{height:57px;display:flex;align-items:center;padding:0 2vw;gap:18px;background:#f3f1ed;color:#202029}header h1{font:500 16px var(--sans);margin:0}.brand{display:flex;align-items:center;gap:8px;font:bold 23px var(--serif);letter-spacing:-.055em}.brandmark{font:32px Georgia;color:#6752ba}.slash{font:22px var(--serif);color:#a7a2aa;font-style:italic}.credit{color:#4b455f;margin-left:auto;font-size:14px;text-underline-offset:4px}
+main{height:calc(100dvh - 57px);min-height:580px;display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,21vw,330px);grid-template-rows:minmax(0,1fr) 64px}.stage{isolation:isolate;position:relative;background:var(--stage);overflow:hidden}#display{position:absolute;inset:0;outline-offset:-3px}#display canvas{width:100%;height:100%;display:block;touch-action:none}.map-title{position:absolute;left:clamp(18px,3vw,54px);top:clamp(16px,3vh,36px);pointer-events:none;text-shadow:0 1px 10px #090914}.map-title p{margin:0;font-size:14px;color:#d0c9dc}.map-title #place{color:#e6ad7e;font-size:13px;font-weight:600}.map-title h2{font:normal clamp(40px,4.3vw,80px)/1 var(--serif);letter-spacing:-.055em;margin:7px 0 8px;color:#faf2e9}
+button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,#display:focus-visible,a:focus-visible{outline:2px solid #a594ff;outline-offset:2px}button{border:1px solid var(--line);background:#22232d;border-radius:5px}button:hover{background:#323141}button:disabled{opacity:.5;cursor:wait}select{border:1px solid #42424f;border-radius:5px;background:#292933;padding:7px 8px;min-width:0}.camera-modes{position:absolute;right:18px;top:19px;display:flex;padding:3px;border:1px solid #393942;background:#15151de8;border-radius:7px}.camera-modes button{font-size:13px;color:#c9c8d2;padding:7px 12px;border:0;background:none}.camera-modes button[aria-pressed=true]{background:#383543;color:#fff}
+#status{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:#1b1926ed;color:#e2dbf5;padding:10px 14px;border:1px solid #464153;border-radius:5px;text-align:center;max-width:90%}[hidden]{display:none!important}.map-foot{position:absolute;bottom:17px;left:24px;right:18px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}#fit{font-size:13px;background:#181922de;padding:7px 11px;pointer-events:auto}#distance-scale{display:grid;justify-items:center;gap:4px;color:#dad5df;font-size:11px;text-shadow:0 1px 4px #000}#distance-scale i{height:5px;border:1px solid #b5b0be;border-top:0}#distance-scale b{font-weight:400}
+aside{background:var(--sidebar);border-left:1px solid var(--line);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#484651 var(--sidebar)}aside section{margin:0 20px;padding:17px 0;border-bottom:1px solid var(--line)}aside section:last-child{border-bottom:0}.pick label,h3{font:600 15px var(--sans);margin:0}h3{letter-spacing:-.015em}.line,.scene-navigation,.point-control,.layers,.intensity{display:flex;align-items:center}.line,.intensity,.point-control{justify-content:space-between}.scene-navigation{gap:5px;margin-top:10px}.scene-navigation select{width:0;flex:1;font-size:14px}.scene-navigation button{font-size:20px;line-height:1;width:29px;height:32px}.tiny,#palette-name{font-size:12px;color:var(--muted)}.sensor{position:relative;margin-top:11px;border-radius:4px;overflow:hidden;background:#08080c;line-height:0}.sensor canvas{width:100%;height:auto;max-height:21vh;object-fit:contain}.sensor span{position:absolute;bottom:7px;right:7px;background:#131119b8;color:#fff;padding:3px 5px;font:11px var(--sans);font-variant-numeric:tabular-nums}.palettes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 5px}.palettes button{height:22px;border-radius:4px;border:2px solid #272633}.palettes button[aria-pressed=true]{outline:1px solid #dcd3f4;outline-offset:2px}.palettes [data-palette=Ember]{background:linear-gradient(90deg,#4d3c85,#d56848,#ffe6b0)}.palettes [data-palette=Glacier]{background:linear-gradient(90deg,#283168,#548fcb,#bff4e5)}.palettes [data-palette=Silver]{background:linear-gradient(90deg,#353942,#8f959c,#eff0eb)}.intensity{font-size:11px;color:var(--muted);margin:7px 0 12px}.point-control,.layers{font-size:13px}.point-control input{width:52%}.layers{flex-wrap:wrap;gap:9px 14px;margin-top:12px}.layers label{display:flex;align-items:center;gap:5px}.layers input{width:15px;height:15px;margin:0}.layers input,input[type=range]{accent-color:var(--accent)}.metrics{display:flex;gap:20px;margin:12px 0}.metrics b{display:block;font:normal 22px var(--serif)}.metrics span,dt,.detail-note{color:var(--muted)}.metrics span{font-size:12px}dl{margin:10px 0 0;font-size:13px}dl div{display:flex;justify-content:space-between;gap:8px;margin:7px 0}dd{margin:0;text-align:right}.detail-note{margin:10px 0 0;font-size:12px;line-height:1.5}.detail-note:empty{display:none}
+footer{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 24px;border-top:1px solid var(--line);background:#20212a;font-size:14px;font-variant-numeric:tabular-nums}.transport{display:flex;align-items:center;gap:14px;flex:1;min-width:0}.clock{display:flex;gap:5px;align-items:center;white-space:nowrap;color:#bfbccb}.clock strong{color:var(--ink)}#play{min-width:76px;padding:8px;background:#d0c9fa;border-color:#d0c9fa;color:#251e39;font-weight:600}#play span{font-size:11px;margin-right:3px}#scrub{width:100%;min-width:40px}#pose-count{color:var(--muted);min-width:55px;text-align:right}#speed{font-size:13px}
+@media(max-width:870px){.camera-modes{top:auto;bottom:17px;left:50%;right:auto;transform:translateX(-50%)}aside section{margin:0 14px}.map-title h2{font-size:42px}}
+@media(max-width:670px){header{height:50px;gap:8px;padding:0 14px}header h1{font-size:14px}.brand{font-size:20px}.credit{font-size:12px}main{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:57dvh 52px auto}.stage{grid-row:1}.map-title{left:17px;top:15px}.map-title h2{font-size:36px}.map-title p{font-size:12px}.camera-modes{bottom:12px}.map-foot{bottom:12px;left:12px;right:12px}aside{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-left:0;overflow:visible}aside section{margin:0 12px;padding:13px 0}.pick{grid-column:1/-1}.details{grid-column:1/-1}.metrics{gap:35px}.sensor canvas{max-height:none}.layers{gap:8px}.intensity{font-size:10px}footer{grid-row:2;padding:0 10px;gap:8px}.transport{gap:7px}.clock{font-size:12px}#pose-count{display:none}#play{min-width:57px;font-size:13px}#speed{padding:5px 2px}}
+#show-path{accent-color:#83e5d5}#show-poses{accent-color:#ed9865}#show-cloud{accent-color:#c5b8ed}
+.browse{border:0;background:transparent;color:#c2b5f5;font-size:13px;padding:3px 0;text-underline-offset:3px;text-decoration:underline}.browse:hover{background:transparent;color:#f0e7fc}
+dialog{color:var(--ink);background:#1c1c26;border:1px solid #565160;border-radius:10px;width:min(870px,92vw);max-height:86dvh;padding:22px;box-shadow:0 20px 80px #0009}dialog::backdrop{background:#070711b8}.gallery-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.gallery-head h2{font:30px var(--serif);margin:0}.gallery-head button{width:34px;height:34px;font-size:23px;line-height:1}#gallery-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}#gallery-items button{text-align:left;padding:0 0 10px;overflow:hidden;background:#22212c;border-color:#42404d}#gallery-items button[aria-current=true]{border-color:#b8a4f7}#gallery-items button:hover{background:#33303e}#gallery-items img{width:100%;height:auto;display:block;aspect-ratio:560/285;background:var(--stage)}#gallery-items strong,#gallery-items small{display:block;margin:8px 12px 0}#gallery-items small{font-size:12px;color:var(--muted);margin-top:3px}@media(max-width:520px){dialog{padding:14px}#gallery-items{grid-template-columns:1fr 1fr;gap:7px}#gallery-items strong,#gallery-items small{margin-left:7px}}
+.seek{flex:1;min-width:40px;position:relative}.seek #scrub{display:block;margin:0}#depth-track{position:absolute;top:calc(100% + 2px);height:2px;left:8px;right:8px;background:#34333e;pointer-events:none}#depth-track i{height:100%;position:absolute;background:#e79b6d}
+.gallery-note{font-size:13px;line-height:1.45;color:var(--muted);margin:16px 0 0}
+
+.run-readout{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:6px 9px;border-radius:4px;background:#12121bdc;border:1px solid #43414c;color:#e4e2ea;font:12px var(--sans);font-variant-numeric:tabular-nums}.run-readout b{font-weight:500;color:#c3f5ea;border-left:1px solid #514c5a;padding-left:8px}.run-readout i{width:7px;height:7px;border-radius:50%;background:#aaa6b4}.run-readout i.on{background:#88e6cf;box-shadow:0 0 7px #88e6cf88}
+.map-mode{display:flex;margin:13px 0 14px;background:#191923;border:1px solid var(--line);border-radius:5px;padding:2px}.map-mode button{flex:1;font-size:13px;padding:5px;background:transparent;border:0}.map-mode button[aria-pressed=true]{background:#393546;color:#f3eefc}
+#turn{font-size:13px;background:#181922de;padding:7px 11px;pointer-events:auto;margin-left:auto;margin-right:8px}#turn[aria-pressed=true]{background:#eeeef3;color:#171820}
+body.emb header{display:none}body.emb main{height:100dvh;min-height:0}
+@media(max-width:670px){body.emb{overflow:hidden}body.emb main{grid-template-rows:minmax(0,1fr) 52px}body.emb aside,body.emb .camera-modes{display:none}body.emb .map-title h2{font-size:26px}}
+body.hero .map-title,body.hero .camera-modes,body.hero .map-foot,body.hero aside,body.hero footer,body.hero #status{display:none!important}
+body.hero{overflow:hidden;background:#0a0b0e}body.hero main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}body.hero .stage{background:#0a0b0e}
+.one .pick,.one .appearance,.one .details{display:none}.one aside section.camera-section{border-bottom:0}@media(min-width:671px){.one main{grid-template-columns:minmax(0,1fr);position:relative}.one aside{position:absolute;z-index:5;top:70px;right:18px;width:clamp(230px,22vw,320px);background:#15151dd9;border:1px solid #393942;border-radius:10px;overflow:visible;backdrop-filter:blur(6px)}.one aside section.camera-section{margin:0;padding:12px 12px 12px}.one .sensor canvas{max-height:none}}@media(max-width:670px){.one aside{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script type="importmap">{"imports": {"three": "./three.module.js", "orbit": "./orbit.module.js"}}</script><script>/* one recording per page section: only the map and its camera */if(new URLSearchParams(location.hash.slice(1)).has('scene'))document.documentElement.classList.add('one');</script></head>
+<body>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">◈</span> MSO</div><span class="slash">/</span><h1>FIReStereo field atlas</h1><a class="credit" href="https://firestereo.github.io/" target="_blank" rel="noopener">Dataset ↗</a></header>
+<main>
+<section class="stage" aria-label="Interactive 3D reconstruction">
+<div id="display" tabindex="0" aria-label="3D map. Drag to orbit, scroll to zoom, right-drag to pan."></div>
+<div class="map-title"><p id="place"></p><h2 id="title">Frick Park</h2><p id="conditions"></p><div class="run-readout"><i id="run-dot"></i><span id="run-state">Recorded replay</span><b id="drawn" title="Revealed surface points. Playback adapts the display density to your frame rate. Pause to see every revealed point.">—</b></div></div>
+<div class="camera-modes" aria-label="Camera mode"><button data-view="orbit" aria-pressed="true">Orbit</button><button data-view="top" aria-pressed="false">Top</button><button data-view="follow" aria-pressed="false" title="Follow the run. Drag to orbit, right-drag to pan, and scroll to zoom. Select Follow again to recenter.">Follow</button></div>
+<div id="status" role="status">Loading scene…</div>
+<div class="map-foot"><span id="distance-scale"><i></i><b></b></span><button id="turn" aria-pressed="false" title="Turn the map slowly">Rotate</button><button id="fit" title="Fit cloud and trajectory to the viewport">Fit map</button></div>
+</section>
+<aside>
+<section class="pick"><div class="line"><label for="scene">Recording</label><button class="browse" id="browse" aria-haspopup="dialog">Browse maps</button></div><div class="scene-navigation"><select id="scene" aria-label="Choose a recording"></select><button id="prev" aria-label="Previous recording">‹</button><button id="next" aria-label="Next recording">›</button></div></section>
+<section class="camera-section"><div class="line"><h3>Thermal camera</h3><span class="tiny">LEFT LWIR</span></div><div class="sensor"><canvas id="thermal" width="176" height="140" aria-label="Recorded left thermal exposure at the current replay time"></canvas><span id="frame-time"></span></div></section>
+<section class="appearance"><div class="line"><h3>Appearance</h3><span id="palette-name">Ember</span></div><div class="palettes" aria-label="Relative thermal intensity palette"><button data-palette="Ember" aria-label="Ember palette" title="Ember" aria-pressed="true"></button><button data-palette="Glacier" aria-label="Glacier palette" title="Glacier" aria-pressed="false"></button><button data-palette="Silver" aria-label="Silver palette" title="Silver" aria-pressed="false"></button></div><div class="intensity"><span>Low intensity</span><span>High</span></div>
+<div class="map-mode" role="group" aria-label="Map visibility"><button id="replay-mode" aria-pressed="true">Run replay</button><button id="full-mode" aria-pressed="false">Full map</button></div>
+<div class="point-control"><label for="point-size">Point size</label><input id="point-size" type="range" min=".8" max="5" step=".1" value="1.4"></div>
+<div class="layers"><label><input type="checkbox" id="show-cloud" checked> Surface</label><label><input type="checkbox" id="show-path" checked> Path</label><label><input type="checkbox" id="show-poses" checked> Poses</label></div></section>
+<section class="details"><div class="line"><h3>Reconstruction</h3><button class="browse" id="export-ply" disabled title="Download the full metric cloud with grayscale thermal intensity">Save full PLY</button></div><div class="metrics"><div><b id="points">—</b><span>surface points</span></div><div><b id="path">—</b><span>trajectory length</span></div></div><dl><div><dt>Pose source</dt><dd id="pose-source"></dd></div><div><dt>Depth source</dt><dd id="depth-source"></dd></div><div><dt>Fused frames</dt><dd id="frames"></dd></div><div><dt>Mapped interval</dt><dd id="coverage"></dd></div></dl><p class="detail-note" id="note"></p><p class="detail-note" id="timing-note"></p></section>
+</aside>
+<footer><button id="play" disabled aria-pressed="false"><span aria-hidden="true">▶</span> Play</button><div class="transport"><div class="clock"><strong id="clock">0:00</strong><span>/</span><span id="duration">0:00</span></div><div class="seek"><input id="scrub" aria-label="Recording time" type="range" min="0" max="1" value="0" step="1"><div id="depth-track" title="Mapped depth intervals" aria-hidden="true"></div></div></div><span id="pose-count">Pose —</span><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></footer>
+</main><dialog id="gallery"><div class="gallery-head"><h2>Recordings</h2><button id="close-gallery" aria-label="Close recordings">×</button></div><div id="gallery-items"></div><p class="gallery-note">FIReStereo releases depth for Frick and Hawkins. Gascola and Firesgl provide thermal imagery only.</p></dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script type="module">import * as THREE from 'three';
+import { OrbitControls } from 'orbit';
+
+function photo(path) { return path; }
+function selectedScene() { return new URLSearchParams(location.hash.slice(1)).get('scene'); }
+const el = id => document.getElementById(id);
+const v = a => new THREE.Vector3(...a);
+const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
+const palettes = {
+  Ember: ['#554c8d','#80629c','#b56874','#e18451','#f3b668','#ffebbd'],
+  Glacier: ['#414876','#546ea0','#598eaf','#76b8be','#a2ddd7','#e1f5d9'],
+  Silver: ['#393e4a','#606673','#89929c','#a9b2b7','#d0d5d4','#f5f1e8']
+};
+const stage = el('display');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0d0e16');
+const camera = new THREE.PerspectiveCamera(44,1,.07,800);
+camera.up.set(0,0,1);
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}
+catch(error){staticGallery().catch(e=>{el('status').textContent=e.message;});}
+async function staticGallery(){
+  const records=await (await fetch('recordings.json')).json();
+  const active=records.find(r=>r.id===selectedScene())||records[0];
+  const gallery=el('gallery-items');
+  for(const entry of records){
+    const button=document.createElement('button'),img=new Image(),name=document.createElement('strong');
+    img.src=photo('maps/'+entry.id+'/preview.webp');img.alt='';
+    name.textContent=entry.label;button.append(img,name);gallery.appendChild(button);
+    button.onclick=()=>{location.hash='scene='+encodeURIComponent(entry.id);location.reload();};
+  }
+  el('gallery').showModal();el('close-gallery').onclick=()=>el('gallery').close();
+  el('browse').onclick=()=>el('gallery').showModal();
+  el('status').textContent='Static preview · WebGL is unavailable in this browser.';
+  el('title').textContent=active.place;el('place').textContent=active.label;el('conditions').textContent=active.conditions;
+  stage.style.background='center / contain no-repeat url('+photo('maps/'+active.id+'/preview.webp')+')';
+  for(const node of document.querySelectorAll('aside section:not(.pick),footer,.map-foot,.camera-modes,.scene-navigation'))node.hidden=true;
+}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+stage.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+// In the page: the wheel zooms only after a click, and a vertical swipe still scrolls, so the map never traps the reader.
+const EMB=window.parent!==window;let seen=true;
+if(EMB){document.body.classList.add('emb');renderer.domElement.style.touchAction='pan-y';controls.enableZoom=false;
+  renderer.domElement.addEventListener('pointerdown',()=>{controls.enableZoom=true;});
+  document.documentElement.addEventListener('pointerleave',()=>{controls.enableZoom=false;});}
+const HERO=new URLSearchParams(location.hash.slice(1)).has('hero');let heroRest=0,heroHeld=false;
+if(HERO){document.body.classList.add('hero');scene.background=new THREE.Color('#0a0b0e');}
+// Opening view of the page: the whole map turns, then the flight plays and builds it again, over and over.
+function heroStep(dt){
+  if(!points || heroHeld || running)return;
+  heroRest+=dt;
+  if(!fullMap){fullMap=true;applyRanges();}
+  if(heroRest>6){heroRest=0;fullMap=false;seek(0);running=true;applyRanges();}
+}
+window.hero={hold(v){heroHeld=v;turn(!v);},get playing(){return !fullMap;},get picture(){return frameCanvas.canvas;}};
+function turn(on){controls.autoRotate=on;el('turn').setAttribute('aria-pressed',String(on));}
+controls.autoRotateSpeed=1.1;
+let back=0; // a drag stops the turning; it turns again 6 s after it ends, unless Rotate was switched off
+controls.addEventListener('start',()=>{if(controls.autoRotate||back){clearTimeout(back);back=-1;}turn(false);});
+controls.addEventListener('end',()=>{if(back){clearTimeout(back);back=setTimeout(()=>{back=0;turn(true);},6000);}});
+el('turn').onclick=()=>{clearTimeout(back);back=0;if(!fullMap)setMapMode(true);turn(!controls.autoRotate);};
+new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;prevTime=0;}).observe(document.documentElement);
+let dirty=true;
+let catalog, info,record,poses=[],points,colors,ground,track,pathTube,frustums,marker,body;
+let pointsData, intensity, focus, viewing='orbit', activePalette='Ember', selected=0;
+let running=false, elapsed=0, prevTime=0, sceneVersion=0, controller;
+let films=new Map(), lastPreview=-1, previewNumber=-1;
+const frameCanvas = el('thermal').getContext('2d');
+const sourceFolders = new Map();
+const thermalTexture = new THREE.CanvasTexture(frameCanvas.canvas);
+thermalTexture.colorSpace=THREE.SRGBColorSpace;
+thermalTexture.generateMipmaps=false;
+thermalTexture.minFilter=THREE.LinearFilter;
+let fullMap=false, replay, pathCounts, tubeCounts, frustumCounts, sensorPlane, pathTip;
+let pointMaterial, cloudTiles=[], motionBreaks, previousBurst, burstDuration;
+let detail=0, slowTime=0, fastTime=0, lastCount=-1, lastDetail=-1;
+const tileSize=32768, maxDetailStep=6;
+const nextRotation=new THREE.Quaternion(), nextPosition=new THREE.Vector3();
+const tipStart=new THREE.Vector3(), tipDelta=new THREE.Vector3(), tipAxis=new THREE.Vector3(0,1,0);
+const followPivot=new THREE.Vector3(), previousPivot=new THREE.Vector3();
+let followYaw=0;
+const cameraForward=new THREE.Vector3(), cameraRight=new THREE.Vector3();
+const drawables = new THREE.Group();
+scene.add(drawables);
+
+function lineMaterial(color, opacity=1) {
+  return new THREE.LineBasicMaterial({color,transparent:true,opacity,depthTest:false,depthWrite:false});
+}
+const shape=[];
+const corners=[[-.56,-.42,.8],[.56,-.42,.8],[.56,.42,.8],[-.56,.42,.8]];
+for(let i=0;i<4;i++)shape.push([0,0,0],corners[i],corners[i],corners[(i+1)%4]);
+shape.push([-.2,-.42,.8],[0,-.6,.8],[0,-.6,.8],[.2,-.42,.8]);
+const frustumShape=shape.map(v);
+
+async function request(url,signal,json=false){
+  const r=await fetch(url,{signal});
+  if(!r.ok)throw new Error('Could not load '+url);
+  return json?r.json():r.arrayBuffer();
+}
+async function unpack(buffer){
+  let b=new Uint8Array(buffer);
+  if(b[0]===31 && b[1]===139){
+    const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
+    b=new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  return b;
+}
+async function decode(buffer,meta){
+  const b=await unpack(buffer);
+  const n=meta.count;
+  if(b.length!==7*n)throw new Error('Incomplete point buffer');
+  const xyz=new Float32Array(n*3);
+  for(let a=0;a<3;a++){
+    let q=0,lo=a*2*n,hi=lo+n;
+    for(let i=0;i<n;i++){
+      q=(q+b[lo+i]+256*b[hi+i])&65535;
+      xyz[i*3+a]=meta.origin[a]+(q/65535)*meta.span[a];
+    }
+  }
+  return {xyz,gray:b.subarray(6*n)};
+}
+async function decodeReplay(buffer, meta){
+  const bytes=await unpack(buffer);
+  if(bytes.length!==2*meta.count)throw Error('Incomplete replay buffer');
+  const stamp=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const buckets=new Uint32Array(meta.poses+1);
+  function frame(i){
+    const n=stamp.getUint16(2*i,true);
+    if(n===65535)return meta.poses;
+    if(n>=meta.poses)throw Error('Invalid point timestamp');
+    return n;
+  }
+  for(let i=0;i<meta.count;i++)buckets[frame(i)]++;
+  const cursor=new Uint32Array(buckets.length);
+  let sum=0;
+  for(let i=0;i<buckets.length;i++){
+    cursor[i]=sum;sum+=buckets[i];buckets[i]=sum;
+  }
+  const order=new Uint32Array(meta.count);
+  for(let i=0;i<meta.count;i++)order[cursor[frame(i)]++]=i;
+  // Spread a new exposure throughout its visible surface as it develops.
+  let seed=1979;
+  for(let f=0;f<meta.poses;f++){
+    const start=f?buckets[f-1]:0;
+    for(let j=buckets[f]-1;j>start;j--){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const k=start+Math.floor(seed/4294967296*(j-start+1));
+      const tmp=order[j];order[j]=order[k];order[k]=tmp;
+    }
+  }
+  return {order,counts:buckets};
+}
+function recolor(){
+  dirty=true;
+  document.querySelectorAll('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===activePalette)));
+  el('palette-name').textContent=activePalette;
+  if(!points)return;
+  const stops=palettes[activePalette].map(x=>new THREE.Color(x));
+  const lut=new Uint8Array(768), mix=new THREE.Color();
+  for(let i=0;i<256;i++){
+    const x=i/255*(stops.length-1),idx=Math.min(stops.length-2,Math.floor(x));
+    mix.lerpColors(stops[idx],stops[idx+1],x-idx);
+    lut.set([Math.round(mix.r*255),Math.round(mix.g*255),Math.round(mix.b*255)],3*i);
+  }
+  for(let i=0;i<intensity.length;i++){
+    const dst=i*3,src=intensity[i]*3;colors[dst]=lut[src];colors[dst+1]=lut[src+1];colors[dst+2]=lut[src+2];
+  }
+  for(const tile of cloudTiles)tile.mesh.geometry.attributes.color.needsUpdate=true;
+}
+function dispose(){
+  dirty=true;
+  for(const item of [...drawables.children]){
+    item.geometry?.dispose();item.material?.dispose();drawables.remove(item);
+  }
+  for(const tile of cloudTiles)for(const geom of tile.levels)geom?.dispose();
+  pointMaterial?.dispose();cloudTiles=[];lastCount=lastDetail=-1;
+  sensorPlane?.geometry.dispose();sensorPlane?.material.dispose();
+  sensorPlane=null;points=null;films.clear();previewNumber=-1;lastPreview=-1;frameCanvas.clearRect(0,0,176,140);
+}
+function addCloud(){
+  // The packed vertices are in Morton order. Each tile has its own bounds so
+  // Three can skip a whole area outside the camera without visiting its points.
+  points=new THREE.Group();drawables.add(points);
+  colors=new Uint8Array(pointsData.length);
+
+  const mat=pointMaterial=new THREE.PointsMaterial({vertexColors:true,sizeAttenuation:false});
+  mat.onBeforeCompile = shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',
+      'if (dot(gl_PointCoord - vec2(0.5), gl_PointCoord - vec2(0.5)) > 0.25) discard;\n#include <alphatest_fragment>');
+  };
+  for(let base=0;base<info.count;base+=tileSize){
+    const end=Math.min(info.count,base+tileSize),n=end-base;
+    const order=new Uint16Array(n);
+    const ranks=new Uint32Array(n);
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.BufferAttribute(pointsData.subarray(3*base,3*end),3));
+    geometry.setAttribute('color',new THREE.BufferAttribute(colors.subarray(3*base,3*end),3,true));
+    geometry.setIndex(new THREE.BufferAttribute(order,1));
+    geometry.computeBoundingBox();geometry.computeBoundingSphere();
+    const mesh=new THREE.Points(geometry,mat);points.add(mesh);
+    cloudTiles.push({mesh,ranks,levels:[geometry]});
+  }
+  const used=new Uint32Array(cloudTiles.length);
+  for(let rank=0;rank<replay.order.length;rank++){
+    const vertex=replay.order[rank],tileIndex=Math.floor(vertex/tileSize);
+    const tile=cloudTiles[tileIndex],slot=used[tileIndex]++;
+    tile.ranks[slot]=rank;
+    tile.levels[0].index.array[slot]=vertex%tileSize;
+  }
+  replay.order=null;
+  recolor();
+}
+function tileLevel(tile,level){
+  if(tile.levels[level])return tile.levels[level];
+  const full=tile.levels[0],all=full.index.array,stride=2**level;
+  const sampled=new Uint16Array(Math.ceil(all.length/stride));
+  for(let i=0;i<sampled.length;i++)sampled[i]=all[i*stride];
+  const geom=new THREE.BufferGeometry();
+  geom.setAttribute('position',full.attributes.position);
+  geom.setAttribute('color',full.attributes.color);
+  geom.setIndex(new THREE.BufferAttribute(sampled,1));
+  geom.boundingBox=full.boundingBox;geom.boundingSphere=full.boundingSphere;
+  tile.levels[level]=geom;
+  return geom;
+}
+function drawCloud(count){
+  const level=running?detail:0;
+  if(count===lastCount && level===lastDetail)return;
+  const stride=2**level;
+  for(const tile of cloudTiles){
+    const ranks=tile.ranks;
+    let lo=0,hi=ranks.length;
+    if(count>ranks[hi-1])lo=hi;
+    else while(lo<hi){
+      const mid=(lo+hi)>>>1;
+      if(ranks[mid]<count)lo=mid+1;else hi=mid;
+    }
+    tile.mesh.visible=lo>0;
+    if(!lo)continue;
+    const geom=tileLevel(tile,level);
+    geom.setDrawRange(0,Math.ceil(lo/stride));tile.mesh.geometry=geom;
+  }
+  pointMaterial.size=Number(el('point-size').value)*Math.min(1.8,1+.12*level);
+  lastCount=count;lastDetail=level;
+}
+function adjustDetail(dt){
+  // Hysteresis avoids switching density in response to an isolated slow frame.
+  if(dt>.031){slowTime+=dt;fastTime=0;}
+  else if(dt<.021){fastTime+=dt;slowTime=0;}
+  else {slowTime=0;fastTime=0;}
+  if(slowTime>.22 && detail<maxDetailStep){detail++;slowTime=fastTime=0;}
+  else if(fastTime>2.5 && detail>0){detail--;slowTime=fastTime=0;}
+}
+function addLayers(){
+  addCloud();
+  const breaks=new Set(record.breaks||[]), vertices=[], edges=[];
+  pathCounts=new Uint32Array(poses.length);
+  tubeCounts=new Uint32Array(poses.length);
+  for(let i=1;i<poses.length;i++){
+    pathCounts[i]=pathCounts[i-1];tubeCounts[i]=tubeCounts[i-1];
+    if(breaks.has(i))continue;
+    const a=v(poses[i-1].p),b=v(poses[i].p);vertices.push(a,b);
+    if(a.distanceToSquared(b)>1e-9)edges.push([a,b]);
+    pathCounts[i]=vertices.length;tubeCounts[i]=edges.length;
+  }
+  track=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(vertices),lineMaterial('#95ffee'));
+  track.renderOrder=3;drawables.add(track);
+  const pathRadius=THREE.MathUtils.clamp(Math.max(...info.span)*.0018,.03,.2);
+  const tubeMaterial=new THREE.MeshBasicMaterial({color:'#81e8d4',depthTest:false,depthWrite:false});
+  pathTube=new THREE.InstancedMesh(new THREE.CylinderGeometry(pathRadius,pathRadius,1,5),tubeMaterial,edges.length);
+  const axis=new THREE.Vector3(0,1,0),rig=new THREE.Object3D(),dir=new THREE.Vector3();
+  for(let i=0;i<edges.length;i++){
+    const [a,b]=edges[i];dir.subVectors(b,a);rig.scale.set(1,dir.length(),1);
+    rig.quaternion.setFromUnitVectors(axis,dir.normalize());rig.position.addVectors(a,b).multiplyScalar(.5);
+    rig.updateMatrix();pathTube.setMatrixAt(i,rig.matrix);
+  }
+  pathTip=new THREE.Mesh(pathTube.geometry,tubeMaterial);
+  pathTip.renderOrder=2;pathTip.visible=false;drawables.add(pathTip);
+  pathTube.computeBoundingSphere();
+  pathTube.renderOrder=2;drawables.add(pathTube);
+  const size=Math.max(1,Math.max(...info.span)*.011);
+  const samples=[];let prev=-Infinity;
+  const frustumScale=Math.min(1.5,Math.max(.25,Math.max(...info.span)*.008));
+  frustumCounts=new Uint32Array(poses.length);
+  for(const [i,pose] of poses.entries()){
+    frustumCounts[i]=samples.length;
+    if(pose.t-prev<Math.max(.32,info.duration/42))continue;
+    prev=pose.t;const rot=new THREE.Quaternion(...pose.q),pos=v(pose.c);
+    for(const x of frustumShape)samples.push(x.clone().multiplyScalar(frustumScale).applyQuaternion(rot).add(pos));
+    frustumCounts[i]=samples.length;
+  }
+  frustums=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(samples),lineMaterial('#f29158',.87));
+  marker=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(frustumShape),lineMaterial('#fff1a1'));
+  marker.scale.setScalar(1.8*frustumScale);
+  sensorPlane=new THREE.Mesh(new THREE.PlaneGeometry(1.12,.84),
+    new THREE.MeshBasicMaterial({map:thermalTexture,side:THREE.DoubleSide,toneMapped:false}));
+  sensorPlane.rotation.x=Math.PI;
+  sensorPlane.position.z=.8;
+  marker.add(sensorPlane);
+  sensorPlane.visible=false;
+  body=new THREE.Mesh(new THREE.SphereGeometry(.13*size,10,8),new THREE.MeshBasicMaterial({color:'#fff1a1',depthTest:false}));
+  frustums.renderOrder=3;marker.renderOrder=5;body.renderOrder=5;drawables.add(frustums,marker,body);
+  const bounds=new THREE.Box3().setFromObject(points).expandByObject(track);focus=bounds.getCenter(new THREE.Vector3());
+  const extent=bounds.getSize(new THREE.Vector3()).length();
+  controls.minDistance=.3;controls.maxDistance=Math.max(30,extent*3.5);
+  camera.far=Math.max(450,extent*8);camera.updateProjectionMatrix();
+  const gridSpan=Math.max(10,Math.ceil(extent*.9/10)*10);
+  ground=new THREE.GridHelper(gridSpan,Math.min(120,Math.ceil(gridSpan/5)),0x34323f,0x282934);
+  ground.rotation.x=Math.PI/2;ground.position.set(focus.x,focus.y,bounds.min.z-.2);
+  ground.material.transparent=true;ground.material.opacity=.58;drawables.add(ground);toggleLayers();
+}
+function toggleLayers(){
+  dirty=true;
+  if(!points)return;
+  points.visible=el('show-cloud').checked;track.visible=pathTube.visible=el('show-path').checked;
+  frustums.visible=marker.visible=body.visible=el('show-poses').checked;
+  if(selected>=0 && selected<poses.length){poseAtTime();applyRanges();}
+}
+function markerHeading(){
+  cameraForward.set(0,0,1).applyQuaternion(marker.quaternion);
+  return Math.hypot(cameraForward.x,cameraForward.y)>1e-5
+    ?Math.atan2(cameraForward.y,cameraForward.x):followYaw;
+}
+function centerFollow(){
+  followYaw=markerHeading();
+  followPivot.copy(marker.position);
+  cameraForward.set(Math.cos(followYaw),Math.sin(followYaw),0);
+  cameraRight.crossVectors(cameraForward,camera.up);
+  camera.position.copy(followPivot).addScaledVector(cameraForward,-8).addScaledVector(cameraRight,4.5);
+  camera.position.z+=4.5;
+  controls.target.copy(followPivot).addScaledVector(cameraForward,3.8);
+  controls.update();dirty=true;
+}
+function chase(alpha=1){
+  const delta=markerHeading()-followYaw;
+  const turn=Math.atan2(Math.sin(delta),Math.cos(delta))*alpha;
+  followYaw+=turn;
+  previousPivot.copy(followPivot);
+  followPivot.lerp(marker.position,alpha);
+  // Move the chosen viewpoint and its orbit target together with the rig.
+  camera.position.sub(previousPivot).applyAxisAngle(camera.up,turn).add(followPivot);
+  controls.target.sub(previousPivot).applyAxisAngle(camera.up,turn).add(followPivot);
+  dirty=true;
+}
+function fit(mode){
+  if(!points)return;
+  viewing=mode;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+  // Consume any remaining gesture inertia before setting an explicit view.
+  controls.enableDamping=false;controls.update();controls.enableDamping=true;
+  if(mode==='follow'){centerFollow();return;}
+  const dir=(mode==='top'?v([0,-.001,1]):v(record.direction||[.54,-.95,.68])).normalize();
+  const right=new THREE.Vector3().crossVectors(camera.up,dir).normalize(),up=new THREE.Vector3().crossVectors(dir,right).normalize();
+  const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),vec=new THREE.Vector3();
+  let radius=1;
+  function include(x,y,z){
+    vec.set(x,y,z).sub(focus);const depth=vec.dot(dir);
+    radius=Math.max(radius, depth+1.09*Math.abs(vec.dot(right))/(tan*camera.aspect),depth+1.22*Math.abs(vec.dot(up))/tan);
+  }
+  for(let i=0;i<pointsData.length;i+=3)include(pointsData[i],pointsData[i+1],pointsData[i+2]);
+  for(const p of poses)include(...p.p);
+  controls.target.copy(focus);camera.position.copy(focus).addScaledVector(dir,radius*(HERO?.8:1));controls.update();
+}
+function exposureAt(time){
+  const times=info.previewTimes;
+  let lo=0,hi=times.length;
+  while(lo+1<hi){
+    const mid=(lo+hi)>>>1;
+    if(times[mid]<=time)lo=mid;else hi=mid;
+  }
+  return lo;
+}
+function filmSheet(sheet){
+  if(!films.has(sheet)){
+    const im=new Image();im.decoding='async';im.src=photo(sourceFolders.get(record.id)+'/film-'+sheet+'.webp');films.set(sheet,im);
+    im.decode().catch(()=>{});
+    if(films.size>5)films.delete(films.keys().next().value);
+  }
+  return films.get(sheet);
+}
+function thumbnail(time){
+  const tile=exposureAt(time);
+  if(tile===lastPreview)return;
+  lastPreview=tile;
+  const sheet=Math.floor(tile/64),sub=tile%64,serial=sceneVersion;
+  previewNumber=sheet;
+  function paint(img){
+    if(serial!==sceneVersion || sheet!==previewNumber || tile!==lastPreview)return;
+    frameCanvas.drawImage(img,(sub%8)*176,Math.floor(sub/8)*140,176,140,0,0,176,140);
+    thermalTexture.needsUpdate=true;sensorPlane.visible=true;dirty=true;
+    el('frame-time').textContent=clock(info.previewTimes[tile]);
+  }
+  const im=filmSheet(sheet);
+  if(sub>=48 && (sheet+1)*64<info.previewTimes.length)filmSheet(sheet+1);
+  if(im.complete && im.naturalWidth)paint(im);
+  else {im.onload=()=>paint(im);im.onerror=()=>{if(serial===sceneVersion && sheet===previewNumber)el('frame-time').textContent='Preview unavailable';};}
+}
+function select(idx){
+  selected=idx;
+  el('pose-count').textContent='Pose '+(idx+1).toLocaleString()+' / '+poses.length.toLocaleString();
+}
+function prepareTimeline(){
+  // Sparse samples within one run still share a coordinate frame.
+  motionBreaks=new Set(record.breaks||[]);
+  previousBurst=new Int32Array(poses.length).fill(-1);
+  burstDuration=new Float32Array(poses.length);
+  let prior=-1;
+  for(let i=0;i<poses.length;i++){
+    if(replay.counts[i]>(i?replay.counts[i-1]:0)){
+      if(prior>=0)burstDuration[prior]=Math.min(.14,poses[i].t-poses[prior].t);
+      prior=i;
+    }
+    previousBurst[i]=prior;
+  }
+  if(prior>=0)burstDuration[prior]=Math.min(.14,info.duration-poses[prior].t);
+}
+function poseAtTime(){
+  const a=poses[selected],b=poses[selected+1];
+  marker.position.fromArray(a.c);body.position.fromArray(a.p);marker.quaternion.fromArray(a.q);
+  pathTip.visible=false;
+  if(b && !motionBreaks.has(selected+1)){
+    const u=THREE.MathUtils.clamp((elapsed-a.t)/(b.t-a.t),0,1);
+    marker.position.lerp(nextPosition.fromArray(b.c),u);
+    body.position.lerp(nextPosition.fromArray(b.p),u);
+    marker.quaternion.slerp(nextRotation.fromArray(b.q),u);
+    if(!fullMap && track.visible && u>0){
+      tipStart.fromArray(a.p);tipDelta.subVectors(body.position,tipStart);
+      const length=tipDelta.length();
+      if(length>.00001){
+        pathTip.scale.set(1,length,1);
+        pathTip.quaternion.setFromUnitVectors(tipAxis,tipDelta.multiplyScalar(1/length));
+        pathTip.position.addVectors(tipStart,body.position).multiplyScalar(.5);
+        pathTip.visible=true;
+      }
+    }
+  }
+  dirty=true;
+}
+function revealCount(){
+  const i=previousBurst[selected];
+  if(i<0)return 0;
+  const n=replay.counts[i],before=i?replay.counts[i-1]:0;
+  // The first exposure provides an opening view. Later points appear only
+  // after their source exposure, over at most 140 ms of recording time.
+  if(!before || !burstDuration[i])return n;
+  const u=Math.min(1,(elapsed-poses[i].t)/burstDuration[i]);
+  return before+Math.round((n-before)*u*u*(3-2*u));
+}
+function applyRanges(){
+  const end=fullMap?poses.length-1:selected;
+  const count=fullMap?info.count:revealCount();
+  drawCloud(count);
+  track.geometry.setDrawRange(0,pathCounts[end]);
+  pathTube.count=tubeCounts[end];
+  frustums.geometry.setDrawRange(0,frustumCounts[end]);
+  const readout=(points.visible?count:0).toLocaleString()+' pts';
+  if(el('drawn').textContent!==readout)el('drawn').textContent=readout;
+  dirty=true;
+}
+function transportState(){
+  const atEnd=poses.length && selected===poses.length-1;
+  el('run-state').textContent=fullMap?'Full map':running?'Run replay':atEnd?'Replay complete':'Replay paused';
+  el('run-dot').classList.toggle('on',running && !fullMap);
+}
+function setMapMode(showAll){
+  fullMap=showAll;
+  el('full-mode').setAttribute('aria-pressed',String(showAll));
+  el('replay-mode').setAttribute('aria-pressed',String(!showAll));
+  if(points){poseAtTime();applyRanges();fit(showAll?'orbit':'follow');}
+  transportState();
+}
+function seek(time,snap=false){
+  elapsed=Math.max(0,Math.min(time,info.duration));
+  let a=0,b=poses.length;
+  while(a+1<b){
+    const mid=(a+b)>>1;
+    if(poses[mid].t<=elapsed)a=mid;else b=mid;
+  }
+  if(selected!==a)select(a);
+  thumbnail(elapsed);poseAtTime();applyRanges();
+  const label=clock(elapsed);
+  if(el('clock').textContent!==label)el('clock').textContent=label;
+  el('scrub').value=Math.round(elapsed*1000);
+  if(snap && viewing==='follow'){chase();controls.update();}
+}
+function play(on){
+  if(on){clearTimeout(back);back=0;}
+  if(on && fullMap){turn(false);seek(0,true);setMapMode(false);}
+  if(on && poses.length && selected===poses.length-1)seek(0,true);
+  running=on;slowTime=fastTime=0;prevTime=0;
+  if(points && selected>=0)applyRanges();
+  el('play').setAttribute('aria-pressed',String(on));
+  el('play').innerHTML=on?'<span aria-hidden="true">Ⅱ</span> Pause':'<span aria-hidden="true">▶</span> Play';
+  transportState();
+}
+async function loadScene(id,swap=true){
+  const next=catalog.find(c=>c.id===id)||(id==='hawkins_2'&&catalog.find(c=>c.id==='hawkins_2a'))||catalog[0];
+  const serial=++sceneVersion;
+  controller?.abort();controller=new AbortController();const signal=controller.signal;
+  play(false);dispose();poses=[];record=next;el('scene').value=next.id;
+  el('export-ply').disabled=el('play').disabled=el('scrub').disabled=true;
+  el('place').textContent=next.run;el('title').textContent=next.place;el('conditions').textContent=next.conditions;
+  el('pose-source').textContent=next.source;el('depth-source').textContent=next.depth;
+  el('frames').textContent=next.frames.toLocaleString();el('coverage').textContent=next.coverage;el('note').textContent=next.note||'';
+  for(const id of ['drawn','points','path','pose-count','duration','clock','frame-time'])el(id).textContent='—';
+  el('status').hidden=false;el('status').textContent='Loading '+next.label+'…';
+  const url=new URL(location.href);url.hash='scene='+encodeURIComponent(next.id);if(swap)history.pushState(null,'',url);
+  const folder='maps/'+next.id;sourceFolders.set(next.id,folder);
+  try{
+    const [meta,rows,buffer,timing]=await Promise.all([request(folder+'/geometry.json',signal,true),request(folder+'/poses.json',signal,true),request(folder+'/surface.bin',signal),request(folder+'/replay.bin',signal)]);
+    const [data,history]=await Promise.all([decode(buffer,meta),decodeReplay(timing,meta)]);if(serial!==sceneVersion)return;
+    replay=history;
+    info=meta;poses=rows;info.previewTimes=meta.exposureTimes??info.thumbIndex.map(i=>rows[i].t);pointsData=data.xyz;intensity=data.gray;
+    if(!rows.length||rows.length!==meta.poses)throw Error('Invalid pose data');
+    selected=-1;prepareTimeline();addLayers();viewing='orbit';
+    el('scrub').max=Math.round(info.duration*1000);
+    const first=replay.counts.findIndex(n=>n>0);
+    seek(rows[Math.min(first,rows.length-1)].t);
+    setMapMode(true);turn(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    el('duration').textContent=clock(info.duration);
+    el('depth-track').replaceChildren();
+
+    for(const [lo,hi] of record.intervals||[]){
+      const band=document.createElement('i'),left=lo/info.duration;
+      band.style.left=(left*100)+'%';band.style.width=Math.max(.3,(hi/info.duration-left)*100)+'%';
+      el('depth-track').appendChild(band);
+    }
+    el('points').textContent=info.total.toLocaleString();el('points').title=info.count.toLocaleString()+' points in the web view';
+    const breaks=new Set(record.breaks||[]);
+    const gapLength=[...breaks].reduce((d,i)=>d+(poses[i] && poses[i-1]?v(poses[i].p).distanceTo(v(poses[i-1].p)):0),0);
+    el('path').textContent=Math.max(0,info.path-gapLength).toFixed(1)+' m';el('play').disabled=el('scrub').disabled=rows.length<2;
+    const timed=replay.counts[rows.length-1],remaining=meta.count-timed;
+    el('timing-note').textContent=(next.id==='frick_3'?
+      'Replay reveals each voxel at its first contributing stereo exposure.':
+      'Replay reveals each surface point at its first matching recorded depth.')+
+      (remaining?' Full map includes '+remaining.toLocaleString()+' additional points without a timing match.':'');
+    el('export-ply').disabled=false;el('status').hidden=true;window.mapReady=true;document.title=next.label+' · field atlas';
+  }catch(e){if(serial===sceneVersion){el('status').textContent='Unable to open this recording. '+e.message;console.error(e);}}
+}
+function resize(){
+  dirty=true;
+  renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+  camera.aspect=stage.clientWidth/Math.max(1,stage.clientHeight);
+  const w=stage.clientWidth,h=stage.clientHeight;if(HERO && w>940)camera.setViewOffset(w,h,-.19*w,.07*h,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();
+}
+function updateScale(){
+  const perPixel=2*camera.position.distanceTo(controls.target)*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/stage.clientHeight;
+  if(!perPixel)return;
+  const ideal=perPixel*70,base=10**Math.floor(Math.log10(ideal));
+  const n=(ideal/base>=5?5:ideal/base>=2?2:1)*base;
+  const scale=el('distance-scale');scale.querySelector('i').style.width=(n/perPixel)+'px';scale.querySelector('b').textContent=Number(n.toPrecision(2))+' m';
+}
+let lastScale=0;
+controls.addEventListener('change',()=>{
+  dirty=true;
+  const now=performance.now();
+  if(viewing!=='follow' || now-lastScale>150){updateScale();lastScale=now;}
+});
+new ResizeObserver(()=>{resize();if(points && viewing!=='follow')fit(viewing);}).observe(stage);resize();
+el('export-ply').onclick=()=>{
+  if(!points)return;
+  const n=intensity.length, buffer=new ArrayBuffer(n*15), data=new DataView(buffer);
+  for(let i=0;i<n;i++){
+    const off=i*15;
+    for(let a=0;a<3;a++)data.setFloat32(off+a*4,pointsData[i*3+a],true);
+    for(let a=12;a<15;a++)data.setUint8(off+a,intensity[i]);
+  }
+  const header=['ply','format binary_little_endian 1.0','comment Metric coordinates and relative thermal intensity',
+    'element vertex '+n,'property float x','property float y','property float z','property uchar red',
+    'property uchar green','property uchar blue','end_header',''].join('\n');
+  const url=URL.createObjectURL(new Blob([header,buffer],{type:'application/octet-stream'}));
+  const link=document.createElement('a');link.href=url;link.download=record.id+'.ply';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+el('fit').onclick=()=>fit('orbit');el('play').onclick=()=>play(!running);
+el('scrub').oninput=e=>{
+  if(!points)return;
+  play(false);
+  const ms=Number(e.target.value);
+  seek(ms===Number(e.target.max)?info.duration:ms/1000,true);
+  transportState();
+};
+el('full-mode').onclick=()=>setMapMode(true);
+el('replay-mode').onclick=()=>setMapMode(false);
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space' && !e.repeat && points && !el('gallery').open &&
+     !e.target.closest('button,input,select,a,textarea')){
+    e.preventDefault();play(!running);
+  }
+});
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>fit(b.dataset.view);
+for(const b of document.querySelectorAll('[data-palette]'))b.onclick=()=>{activePalette=b.dataset.palette;recolor();};
+for(const id of ['show-cloud','show-poses','show-path'])el(id).onchange=toggleLayers;
+el('point-size').oninput=e=>{if(points){lastDetail=-1;applyRanges();}};
+el('scene').onchange=e=>loadScene(e.target.value);
+el('browse').onclick=()=>{
+  for(const b of el('gallery-items').children)b.setAttribute('aria-current',String(b.dataset.id===record.id));
+  el('gallery').showModal();
+};
+el('close-gallery').onclick=()=>el('gallery').close();
+el('gallery').onclick=e=>{if(e.target===el('gallery'))el('gallery').close();};
+
+function cycle(step){const n=catalog.findIndex(r=>r.id===record?.id);loadScene(catalog[(n+step+catalog.length)%catalog.length].id);}
+el('next').onclick=()=>cycle(1);el('prev').onclick=()=>cycle(-1);
+window.onpopstate=()=>loadScene(selectedScene(),false);
+document.addEventListener('visibilitychange',()=>{prevTime=0;});
+renderer.setAnimationLoop(ms=>{
+  if(document.hidden||!seen){prevTime=0;return;}
+  const dt=prevTime?Math.max(0,(ms-prevTime)/1000):0;
+  if(HERO)heroStep(dt);
+  if(running && poses.length && !heroHeld){
+    if(prevTime && dt>0 && points.visible)adjustDetail(dt);
+    // A delayed render should not teleport the replay and chase camera forward.
+    const step=Math.min(dt,.08);
+    seek(elapsed+step*(HERO?info.duration/24:Number(el('speed').value)));
+    if(viewing==='follow')chase(1-Math.exp(-step*8));
+    if(selected===poses.length-1)play(false);
+  }
+  prevTime=ms;controls.update();if(dirty){renderer.render(scene,camera);dirty=false;}
+});
+async function start(){
+  catalog=await request('recordings.json',undefined,true);
+  for(const entry of catalog){
+    el('scene').appendChild(new Option(entry.label,entry.id));
+    const button=document.createElement('button'),image=new Image(),name=document.createElement('strong'),method=document.createElement('small');
+    button.dataset.id=entry.id;image.src=photo('maps/'+entry.id+'/preview.webp');image.alt='';image.loading='lazy';
+    name.textContent=entry.label;method.textContent=entry.depth;
+    button.append(image,name,method);el('gallery-items').appendChild(button);
+    button.onclick=()=>{el('gallery').close();loadScene(entry.id);};
+  }
+  await loadScene(selectedScene(),false);
+}
+start().catch(e=>{el('status').textContent=e.message;});
+
+}
+</script>
+</body></html>

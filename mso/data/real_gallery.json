@@ -1,0 +1,177 @@
+[
+{
+"id": "subt13_into",
+"dataset": "SubT-MRS",
+"title": "Corridor into smoke",
+"line": "Handheld, run 13",
+"rgb": true
+},
+{
+"id": "d2_piles",
+"dataset": "CART",
+"title": "Between the pilings",
+"line": "Aerial, Duck D2",
+"rgb": true
+},
+{
+"id": "wf_flare",
+"dataset": "Wildfire flight",
+"title": "A burning flare",
+"line": "Aerial, night",
+"rgb": true
+},
+{
+"id": "tartan_trail",
+"dataset": "AnyThermal",
+"title": "Riverside trail",
+"line": "Handheld, TartanRGBT",
+"rgb": true
+},
+{
+"id": "subt15_dense",
+"dataset": "SubT-MRS",
+"title": "A trolley in thick smoke",
+"line": "Handheld, run 15",
+"rgb": true
+},
+{
+"id": "c3_strata",
+"dataset": "CART",
+"title": "Layered rock",
+"line": "Aerial, Castaic Lake C3",
+"rgb": true
+},
+{
+"id": "frick1_park",
+"dataset": "FIReStereo",
+"title": "Park path at dusk",
+"line": "Thermal only, Frick Park",
+"rgb": false
+},
+{
+"id": "subt14_room",
+"dataset": "SubT-MRS",
+"title": "Lit room through smoke",
+"line": "Handheld, run 14",
+"rgb": true
+},
+{
+"id": "d2_pier",
+"dataset": "CART",
+"title": "Under the pier",
+"line": "Aerial, Duck D2",
+"rgb": true
+},
+{
+"id": "tartan_road",
+"dataset": "AnyThermal",
+"title": "Urban road",
+"line": "Handheld, TartanRGBT",
+"rgb": true
+},
+{
+"id": "subt10_haze",
+"dataset": "SubT-MRS",
+"title": "Doorway into haze",
+"line": "Handheld, run 10",
+"rgb": true
+},
+{
+"id": "subt11_smoke",
+"dataset": "SubT-MRS",
+"title": "Shelves in dense smoke",
+"line": "Handheld, run 11",
+"rgb": true
+},
+{
+"id": "subt12_corridor",
+"dataset": "SubT-MRS",
+"title": "Long corridor, clear air",
+"line": "Handheld, run 12",
+"rgb": true
+},
+{
+"id": "subt12_dock",
+"dataset": "SubT-MRS",
+"title": "Loading dock",
+"line": "Handheld, run 12",
+"rgb": true
+},
+{
+"id": "d1_surf",
+"dataset": "CART",
+"title": "Surf on the beach",
+"line": "Aerial, Duck D1",
+"rgb": true
+},
+{
+"id": "d1_glare",
+"dataset": "CART",
+"title": "Sun glare on the sea",
+"line": "Aerial, Duck D1",
+"rgb": true
+},
+{
+"id": "c1_cliff",
+"dataset": "CART",
+"title": "Cliff edge and surf",
+"line": "Aerial, Castaic Lake C1",
+"rgb": true
+},
+{
+"id": "c3_headland",
+"dataset": "CART",
+"title": "Headland over water",
+"line": "Aerial, Castaic Lake C3",
+"rgb": true
+},
+{
+"id": "wf_plume",
+"dataset": "Wildfire flight",
+"title": "Smoke rises at dusk",
+"line": "Aerial, night",
+"rgb": true
+},
+{
+"id": "wf_thick",
+"dataset": "Wildfire flight",
+"title": "Flying into the smoke",
+"line": "Aerial, night",
+"rgb": true
+},
+{
+"id": "frick1_forest",
+"dataset": "FIReStereo",
+"title": "Forest trail",
+"line": "Thermal only, Frick Park",
+"rgb": false
+},
+{
+"id": "tartan_office",
+"dataset": "AnyThermal",
+"title": "Open-plan office",
+"line": "Handheld, TartanRGBT",
+"rgb": true
+},
+{
+"id": "tartan_offroad",
+"dataset": "AnyThermal",
+"title": "Off-road loop",
+"line": "Handheld, TartanRGBT",
+"rgb": true
+},
+{
+"id": "tartan_garage",
+"dataset": "AnyThermal",
+"title": "Parking garage",
+"line": "Handheld, TartanRGBT",
+"rgb": true
+},
+{
+"id": "tartan_evening",
+"dataset": "AnyThermal",
+"title": "Open field, off-road",
+"line": "Handheld, TartanRGBT",
+"rgb": true
+}
+]

@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why More Sensors Can Hurt: Active Bundle Adjustment for Resilient Multispectral Odometry</title>
+<meta name="description" content="Visual-inertial odometry with RGB and thermal cameras and an IMU. Active Bundle Adjustment solves how far to trust each sensor while the robot moves, with 3D maps through smoke.">
+<meta property="og:title" content="Why More Sensors Can Hurt">
+<meta property="og:description" content="Active Bundle Adjustment for resilient multispectral visual-inertial odometry: an interactive guide with 3D maps.">
+<meta property="og:image" content="img/maps/hero.jpg?v=9aa0d3f3">
+<script>try{if(localStorage.getItem('mso-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d11'/%3E%3Ccircle cx='11' cy='16' r='6' fill='%233987e5'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%23d95926'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/site.css?v=9aa0d3f3">
+</head>
+<body>
+<nav class="nav top" id="nav" aria-label="Sections">
+  <a class="brand" href="#top">MSO</a>
+  <ul>
+    <li><a href="#maps">3D maps</a></li>
+    <li><a href="#compare">Vs LingBot</a></li>
+    <li><a href="#paths">Trajectories</a></li>
+    <li><a href="#questions">Research questions</a></li>
+    
+    <li><a href="#smoke">Blind camera</a></li>
+    <li><a href="#numbers">Evaluation</a></li>
+    <li><a href="#shorts">Short films</a></li>
+    <li><a href="#deep">Deep dive</a></li>
+  </ul>
+  <a class="nav-cta" href="paper.pdf">Paper</a>
+  <div class="seg theme" id="theme" role="group" aria-label="Colour theme"><button data-v="light" aria-label="Bright theme" aria-pressed="true">&#9728;&#xFE0E; <span>Bright</span></button><button data-v="dark" aria-label="Dark theme" aria-pressed="false">&#9790;&#xFE0E; <span>Dark</span></button></div>
+  <div class="progress" id="progress"></div>
+</nav>
+<div id="tt" role="tooltip"></div>
+
+<header class="hero" id="top">
+  <div class="hero-films">
+    <video id="hero-room" poster="img/maps/hero_room.jpg?v=9aa0d3f3" width="840" height="960" muted loop playsinline preload="none" aria-label="RGB camera inside a building. It moves around a trolley and a red crate in thick smoke."></video>
+    <video id="hero-vid" poster="img/maps/hero.jpg?v=9aa0d3f3" width="1920" height="1080" muted loop playsinline preload="none" aria-label="RGB camera on a drone at night. Smoke rises, then fills the whole picture."></video>
+  </div>
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>Why More<br>Sensors<br>Can Hurt <small>Active Bundle Adjustment for Resilient Multispectral Odometry (MSO)</small></h1>
+      <p class="sub">MSO is visual-inertial odometry for RGB and thermal cameras. One bad camera can drag down a good one, so MSO works out how far to trust each camera, and the IMU, as the robot moves.</p>
+      <div class="pills">
+        <a class="pill primary" href="#maps">See 50 live 3D maps</a>
+        <a class="pill" href="#sc-clips">Browse 25 camera clips</a>
+        <a class="pill" href="#intro"><span class="pill-play" aria-hidden="true"></span>Watch overview</a>
+        <a class="pill" href="paper.pdf">Paper</a>
+      </div>
+      <p class="hero-paper">Author names omitted for anonymous review.</p>
+    </div>
+    <div class="hero-side" id="hero-side">
+      <div class="hero-cams">
+        <div><figure><video id="hero-room-th" poster="img/maps/hero_room_th.jpg?v=9aa0d3f3" width="480" height="384" muted loop playsinline preload="none" aria-label="Thermal camera in the same room at the same moment."></video><figcaption>Thermal</figcaption></figure><p><b>SubT-MRS, run 14</b>Left: smoke-filled building</p></div>
+        <div><figure><video id="hero-th" poster="img/maps/hero_th.jpg?v=9aa0d3f3" width="480" height="384" muted loop playsinline preload="none" aria-label="Thermal camera on the same drone. Trees and ground stay visible through the smoke."></video><figcaption>Thermal</figcaption></figure><p><b>Wildfire drone data</b>Right: night flight into smoke</p></div>
+      </div>
+      <p class="hero-cap"><span>The same moments, seen in thermal</span><button type="button" id="hero-play" aria-label="Pause the film">Pause</button></p>
+    </div>
+  </div>
+</header>
+
+<div class="tour-top">
+  <div class="h2-in">
+    <section class="film" id="intro" aria-labelledby="film-title">
+      <div class="film-box" id="film-box">
+        <video id="film-v" preload="none" muted playsinline poster="img/film_poster.jpg?v=9aa0d3f3" aria-label="Overview film, 1 minute 41 seconds, no sound. Captions are part of the picture."></video>
+        <button type="button" class="film-play" id="film-play" aria-label="Play the overview film"><span class="fp-ring" aria-hidden="true"><i></i></span><span class="fp-lab">Watch overview</span></button>
+      </div>
+      <div class="film-head"><h2 id="film-title">Overview</h2><a class="film-hd" href="video/overview_hd.mp4" target="_blank" rel="noopener">Open HD &#8599;</a></div>
+      <p class="film-kick">Jump to a chapter</p>
+      <ol class="film-ch" id="film-ch"><li><button type="button" data-t="0"><span class="fc-t">&#9654; 0:00</span><b>Into the smoke</b><span class="fc-l">A drone flies into smoke. RGB goes blind.</span></button></li><li><button type="button" data-t="14.6"><span class="fc-t">&#9654; 0:14</span><b>Every camera fails</b><span class="fc-l">Smoke, night, glare and open water.</span></button></li><li><button type="button" data-t="25.2"><span class="fc-t">&#9654; 0:25</span><b>Fixed weights fail</b><span class="fc-l">One bad camera drags the estimate off course.</span></button></li><li><button type="button" data-t="37.2"><span class="fc-t">&#9654; 0:37</span><b>Results: 3D maps in a forest</b><span class="fc-l">Frick Park at night, mapped from thermal alone.</span></button></li><li><button type="button" data-t="56.6"><span class="fc-t">&#9654; 0:56</span><b>Nine flights</b><span class="fc-l">Every FIReStereo flight, mapped in thermal.</span></button></li><li><button type="button" data-t="82.3"><span class="fc-t">&#9654; 1:22</span><b>Results in numbers</b><span class="fc-l">97% less excess error, 14× lower than LingBot-Map.</span></button></li></ol>
+    </section>
+  </div>
+</div>
+
+<main>
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="st-wrap">
+    <div class="st-head"><h2 id="story-title">Explore the project</h2><p>Eight parts. Jump to any one.</p></div>
+    <ol class="st-row">
+      <li><a href="#scenes"><span class="st-img"><img src="img/story/maps.jpg?v=9aa0d3f3" alt="FIReStereo forest map in thermal colours, with the path as a loop" loading="lazy" width="640" height="360"></span><span class="st-n">1</span><b>See it in 3D</b><span class="st-l">50 live maps, 25 camera clips</span></a></li>
+      <li><a href="#compare"><span class="st-img"><img src="img/story/compare.jpg?v=9aa0d3f3" alt="LingBot and MSO maps side by side" loading="lazy" width="640" height="360"></span><span class="st-n">2</span><b>Vs LingBot</b><span class="st-l">14× lower error</span></a></li>
+      <li><a href="#paths"><span class="st-img"><img src="img/story/paths.jpg?v=9aa0d3f3" alt="A wildfire flight path coloured by camera" loading="lazy" width="640" height="360"></span><span class="st-n">3</span><b>Trajectories</b><span class="st-l">18 runs, replayed</span></a></li>
+      <li><a href="#questions"><span class="st-img"><img src="img/story/questions.jpg?v=9aa0d3f3" alt="RGB plus thermal from the same pier, and a question mark: does the second camera help?" loading="lazy" width="640" height="360"></span><span class="st-n">4</span><b>Research questions</b><span class="st-l">Can adding a camera hurt?</span></a></li>
+      <li><a href="#smoke"><span class="st-img"><img src="img/story/smoke.jpg?v=9aa0d3f3" alt="A smoky room, half thermal and half RGB" loading="lazy" width="640" height="360"></span><span class="st-n">5</span><b>Blind camera</b><span class="st-l">The other camera takes over</span></a></li>
+      <li><a href="#numbers"><span class="st-img"><img src="img/story/numbers.jpg?v=9aa0d3f3" alt="Position error over the CART D2 flight: Passive BA climbs to several metres, Active BA stays near zero" loading="lazy" width="640" height="360"></span><span class="st-n">6</span><b>Evaluation</b><span class="st-l">97% less harm</span></a></li>
+      <li><a href="#shorts"><span class="st-img"><img src="img/story/shorts.jpg?v=9aa0d3f3" alt="The cartoon Thermal camera shouting over real thermal footage under a pier" loading="lazy" width="640" height="360"></span><span class="st-n">7</span><b>Short films</b><span class="st-l">Six episodes, in order</span></a></li>
+      <li><a href="#deep"><span class="st-img"><img src="img/story/deep.jpg?v=9aa0d3f3" alt="Diagram of the method" loading="lazy" width="640" height="360"></span><span class="st-n">8</span><b>Deep dive</b><span class="st-l">How Active BA works</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band rg" id="scenes" aria-labelledby="scenes-title">
+  <div class="wrap wrap-wide">
+    <div class="b-head"><h2 id="scenes-title">See it in 3D. <em>50 maps, and the camera clips behind them.</em></h2><nav class="sc-jump" aria-label="In this section"><a href="#maps">50 live 3D maps</a><a href="#sc-clips">25 camera clips</a></nav></div>
+    <div class="sc-maps" id="maps">
+      <div class="m3d" id="m3d"><iframe id="m3d-frame" title="3D maps from 50 recordings: replay along the estimated path, with RGB and thermal video" allow="fullscreen"></iframe></div>
+    </div>
+    <div class="sc-strip" id="sc-clips">
+      <div class="ss-head">
+        <h3 class="sc-h">Camera clips <em>RGB and thermal from the same moments</em></h3>
+        <div class="rg-sets" id="rg-sets" role="group" aria-label="Filter by dataset"></div>
+        <div class="ss-nav"><span class="ss-count" id="ss-count" aria-live="polite"></span><button type="button" id="ss-prev" aria-label="Earlier clips">&#8592;</button><button type="button" id="ss-next" aria-label="More clips">&#8594;</button></div>
+      </div>
+      <ul class="rg-grid rg-strip" id="rg-grid" aria-label="Clips from the datasets"></ul>
+      <p class="rg-note"><span class="h-mouse">Drag across a clip to compare RGB and thermal; click to open it.</span><span class="h-touch">Slide across a clip to compare RGB and thermal; tap to open it.</span> Thermal shows heat: yellow is warmest, purple coolest, scaled per clip.</p>
+    </div>
+</div>
+  <dialog class="rg-view" id="rg-view" aria-labelledby="rg-title">
+    <div class="rg-box">
+      <div class="rg-stage" id="rg-stage" data-mode="wipe">
+        <video id="rg-vr" muted loop playsinline></video>
+        <video id="rg-vt" muted loop playsinline></video>
+        <button type="button" class="rg-div" id="rg-div" role="slider" aria-label="Divider between RGB and thermal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></button>
+        <span class="rg-tag l">Thermal</span><span class="rg-tag r">RGB</span>
+      </div>
+      <div class="rg-bar">
+        <div><h3 id="rg-title"></h3><p id="rg-line"></p></div>
+        <div class="seg" id="rg-modes" role="group" aria-label="View"><button data-v="wipe" aria-pressed="true">Wipe</button><button data-v="side" aria-pressed="false">Side by side</button><button data-v="rgb" aria-pressed="false">RGB</button><button data-v="th" aria-pressed="false">Thermal</button></div>
+        <div class="rg-nav"><button type="button" id="rg-prev" aria-label="Previous clip">&#8592;</button><span id="rg-count"></span><button type="button" id="rg-next" aria-label="Next clip">&#8594;</button><button type="button" id="rg-close" aria-label="Close">Close</button></div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+
+
+<section class="band tint" id="compare">
+  <div class="wrap">
+    <div class="b-center"><h2>Same smoke. <em>14× lower error than LingBot‑Map.</em></h2>
+      <p>LingBot-Map 2.0 is a strong open-source model that builds 3D maps from RGB video. We ran it on two smoke runs.</p></div>
+    <div class="vs-rows">
+      <div class="vs-key"><span></span><span class="c-ac">MSO</span><span class="c-lb">LingBot-Map 2.0</span></div>
+      <div class="vs-row"><p><b>14×</b>lower trajectory error on SubT 10</p><p class="vs-v c-ac"><b>0.148 m</b><i style="width:7%"></i></p><p class="vs-v c-lb"><b>2.12 m</b><i style="width:100%"></i></p></div>
+      <div class="vs-row"><p><b>17×</b>lower trajectory error on SmokeRoom</p><p class="vs-v c-ac"><b>0.437 m</b><i style="width:6%"></i></p><p class="vs-v c-lb"><b>7.31 m</b><i style="width:100%"></i></p></div>
+    </div>
+    <div class="map-bar">
+      <div class="seg" id="vs-tabs" role="group" aria-label="Choose a sequence"><button data-v="run10" aria-pressed="true">SubT 10</button><button data-v="smokeroom" aria-pressed="false">SmokeRoom</button></div>
+      <p class="hands"><span class="h-mouse">Drag to rotate. Click, then scroll to zoom.</span><span class="h-touch">Swipe sideways to rotate. Pinch to zoom.</span></p>
+    </div>
+    <div class="stage" id="vs-stage"></div>
+    <div class="map-meta" id="vs-info"></div>
+    <details><summary>Map accuracy against the laser scan</summary>
+  <div class="tbl-wrap"><table><thead><tr><th>Run and method</th><th>Trajectory error (ATE, m)</th><th>Map to laser (cm)</th></tr></thead><tbody>
+    <tr><td>SubT 10 · LingBot-Map 2.0</td><td>2.12</td><td>16.0</td></tr>
+    <tr><td>SubT 10 · <span class="c-ac">MSO</span>, RGB map</td><td class="best">0.148</td><td class="best">8.6</td></tr>
+    <tr><td>SubT 10 · <span class="c-ac">MSO</span>, thermal map</td><td class="best">0.148</td><td>11.3</td></tr>
+    <tr><td>SmokeRoom · LingBot-Map 2.0</td><td>7.31</td><td>59.0</td></tr>
+    <tr><td>SmokeRoom · <span class="c-ac">MSO</span>, RGB map</td><td class="best">0.437</td><td class="best">30.9</td></tr>
+    <tr><td>SmokeRoom · <span class="c-ac">MSO</span>, thermal map</td><td class="best">0.437</td><td>39.3</td></tr>
+  </tbody></table></div>
+  <p class="note">LingBot's path is aligned with a free scale, because RGB alone does not fix scale; MSO's is aligned without one. Map distances are medians to the nearest laser point. They are for the maps as built, before any points are removed. MSO's 0.148 m is from the run behind this map; the paper's Table I gives 0.141 m for SubT 10.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="paths">
+  <div class="wrap">
+    <div class="b-center"><h2>Trajectory gallery. <em>Eighteen runs, replayed.</em></h2>
+      <p>See each estimate against its reference path: six runs through smoke, one over the coast and eleven in clear air.</p></div>
+  <div class="demo" id="demo-gallery">
+    <p class="tag real">Real data · SubT-MRS, CART D2 and EuRoC</p>
+    <h3>Pick a run and press play</h3>
+    <p class="how">The map, both cameras and both plots share one clock: drag the slider, click along the Active BA path or click a plot to jump. Colour the path by its error or by how far the second camera was trusted.</p>
+    <div class="presets"><div class="seg" id="g-ds" role="group" aria-label="Dataset"><button data-v="subt" aria-pressed="true">SubT-MRS · 6</button><button data-v="cart" aria-pressed="false">CART D2</button><button data-v="euroc" aria-pressed="false">EuRoC · 11</button></div><div class="seg" id="g-cfg" role="group" aria-label="Cameras" hidden><button data-v="two" aria-pressed="true">2 mono</button><button data-v="mono" aria-pressed="false">Mono</button></div><div class="seg" id="g-tab" role="group" aria-label="Gallery view"><button data-v="seq" aria-pressed="true">One sequence</button><button data-v="all" aria-pressed="false">All sequences</button></div></div>
+    <div class="gal">
+      <div class="gal-rail" id="g-rail" role="group" aria-label="Choose a sequence"></div>
+      <div class="gal-main">
+        <div id="g-one">
+          <div class="gal-head"><div><h4 id="g-name"></h4><div class="gal-chips" id="g-chips"></div></div><div class="gal-nav"><button class="btn" id="g-prev" aria-label="Previous sequence">← Previous</button><button class="btn" id="g-next" aria-label="Next sequence">Next →</button></div></div>
+          <div class="gal-stage">
+            <div class="gal-map" id="g-mapwrap"><canvas id="g-map" role="img" aria-label="Top-down trajectories for the selected sequence. The numbers are in the score row and in the results table further down."></canvas>
+              <div class="gal-tools"><div class="seg" id="g-view" role="group" aria-label="Map view"><button data-v="fit" aria-pressed="true">Fit</button><button data-v="follow" aria-pressed="false">Follow</button></div><button class="btn" id="g-zin" aria-label="Zoom in">+</button><button class="btn" id="g-zout" aria-label="Zoom out">−</button><button class="btn" id="g-full">Enlarge</button></div>
+            </div>
+            <div class="gal-cams">
+              <div class="frame"><div class="im" id="g-rgb" style="aspect-ratio:4/3" role="img" aria-label="RGB camera frame at the current time"></div><span class="lbl c-rgb">RGB</span><span class="wt" id="g-rgbw"></span></div>
+              <div class="frame"><div class="im" id="g-th" style="aspect-ratio:5/4" role="img" aria-label="Thermal camera frame at the current time"></div><span class="lbl c-th">Thermal</span><span class="wt" id="g-thw"></span></div>
+            </div>
+          </div>
+          <div class="transport"><button class="btn" id="g-play">Play</button><input id="g-scrub" type="range" min="0" max="284" step=".1" value="0" aria-label="Time in run"><span class="t" id="g-t"></span></div>
+          <div class="gal-ctl">
+            <div class="seg gal-show" id="g-show" role="group" aria-label="Show trajectories"></div>
+            <div class="gal-ctl-r"><span>Colour Active BA by</span><div class="seg" id="g-colour" role="group" aria-label="Colour the Active BA path by"><button data-v="solid" aria-pressed="true">Single colour</button><button data-v="err" aria-pressed="false">Error</button><button data-v="trust" aria-pressed="false">Thermal trust</button></div><span>Speed</span><div class="seg" id="g-speed" role="group" aria-label="Playback speed"><button data-v="5" aria-pressed="false">5×</button><button data-v="10" aria-pressed="true">10×</button><button data-v="20" aria-pressed="false">20×</button></div></div>
+          </div>
+          <div class="gal-ramp" id="g-ramp" hidden></div>
+          <div class="readout" id="g-read" aria-live="polite"></div>
+          <div class="grid2">
+            <div class="plot"><p class="plot-title">How far each estimate is from the reference</p><p class="plot-sub">Position error after aligning the whole run to the reference</p><div class="legend" id="g-errleg" style="margin:0"></div><div id="g-err"></div></div>
+            <div class="plot"><p class="plot-title">How much each camera is trusted</p><p class="plot-sub">Solved weight a² in the Active BA run. Gaps mean no measurements</p><div class="legend" style="margin:0"><span><i style="color:var(--rgb)"></i><span id="g-leg0">RGB</span></span><span><i style="color:var(--thermal)"></i><span id="g-leg1">Thermal</span></span></div><div id="g-trust"></div></div>
+          </div>
+          <div class="kpis gal-score" id="g-score"></div>
+        </div>
+        <div id="g-many" hidden><p class="gal-many-key"><span><i style="background:linear-gradient(90deg,rgb(78,62,168),rgb(238,232,255))"></i>Active BA, brighter means more error (0 to 0.8 m)</span><span><i style="background:var(--passive)"></i>Passive BA</span><span><i style="background:var(--c-ref)"></i>Reference</span></p><div class="gal-all" id="g-all"></div></div>
+      </div>
+    </div>
+    <p class="note">Each trajectory is aligned to the reference over the whole run with an SE(3) fit.</p>
+  </div>
+  </div>
+</section>
+
+<section class="band tint" id="questions">
+  <div class="wrap">
+    <div class="b-center"><h2>Four research questions <em>we set out to answer</em></h2></div>
+    <ol class="rqs">
+      <li><a href="#q1"><span class="rq-n">RQ1</span><h3>Can adding a camera hurt?</h3><p class="rq-a">Yes.</p><p>With fixed weights, two cameras did worse than the better one alone on <b>3 of 12</b> runs. On CART D2 the error grew from 0.59 m to <b>5.96 m</b>.</p><span class="rq-more">See the evidence</span></a></li>
+      <li><a href="#q2"><span class="rq-n">RQ2</span><h3>Does Active BA reduce the excess error?</h3><p class="rq-a">Yes, by 97%.</p><p>The extra error from adding a camera falls from 0.457 m to <b>0.014 m</b>. Three runs still lose to the better camera, by at most 0.12 m.</p><span class="rq-more">See the evidence</span></a></li>
+      <li><a href="#q3"><span class="rq-n">RQ3</span><h3>What does the amplitude measure?</h3><p class="rq-a">Trust in a whole sensor.</p><p>On SubT 12, thermal looks fine one measurement at a time, with a weight of 0.86. Counting the whole camera, it drops to <b>0.18</b>.</p><span class="rq-more">See the evidence</span></a></li>
+      <li><a href="#q4"><span class="rq-n">RQ4</span><h3>Does the robust form matter?</h3><p class="rq-a">Mainly to prevent new failures.</p><p>A simpler Huber loss already helps, with 0.068 m of extra error. But it makes CART C2, which Passive BA handled, <b>0.62 m</b> worse than the better camera.</p><span class="rq-more">See the evidence</span></a></li>
+    </ol>
+  </div>
+</section>
+
+
+
+<section class="band" id="smoke">
+  <div class="wrap">
+    <div class="b-center"><h2>One camera goes blind. <em>The other takes over.</em></h2>
+      <p>Three moments from SubT 10, from clear air to dense smoke. The bar shows how much of the visual estimate rests on each camera.</p></div>
+    <ol class="moments">
+    <li>
+      <h3>Clear air</h3>
+      <div class="mo-pair"><figure><img width="640" height="480" src="img/moments/clear_rgb.jpg?v=9aa0d3f3" alt="RGB view of a clear room with a chair and a robot" loading="lazy"><figcaption>RGB</figcaption></figure><figure><img width="640" height="512" src="img/moments/clear_th.jpg?v=9aa0d3f3" alt="Thermal view of the same room" loading="lazy"><figcaption>Thermal</figcaption></figure></div>
+      <div class="mo-bar" role="img" aria-label="RGB 97%, thermal 3%"><i style="width:97%"></i></div>
+      <p class="mo-num"><b class="c-rgb">97%</b><b class="c-th">3%</b></p>
+      <p>RGB sees the room well and does nearly all the work.</p>
+    </li>
+    <li>
+      <h3>Smoke rolls in</h3>
+      <div class="mo-pair"><figure><img width="640" height="480" src="img/moments/haze_rgb.jpg?v=9aa0d3f3" alt="RGB view of shelves with smoke covering the right half" loading="lazy"><figcaption>RGB</figcaption></figure><figure><img width="640" height="512" src="img/moments/haze_th.jpg?v=9aa0d3f3" alt="Thermal view showing a person beyond the shelves" loading="lazy"><figcaption>Thermal</figcaption></figure></div>
+      <div class="mo-bar" role="img" aria-label="RGB 56%, thermal 44%"><i style="width:56%"></i></div>
+      <p class="mo-num"><b class="c-rgb">56%</b><b class="c-th">44%</b></p>
+      <p>Half the RGB image is gone. The work is split.</p>
+    </li>
+    <li>
+      <h3>Dense smoke</h3>
+      <div class="mo-pair"><figure><img width="640" height="480" src="img/moments/dense_rgb.jpg?v=9aa0d3f3" alt="RGB view that is almost entirely grey smoke" loading="lazy"><figcaption>RGB</figcaption></figure><figure><img width="640" height="512" src="img/moments/dense_th.jpg?v=9aa0d3f3" alt="Thermal view showing a seated person and warm objects" loading="lazy"><figcaption>Thermal</figcaption></figure></div>
+      <div class="mo-bar" role="img" aria-label="RGB 13%, thermal 87%"><i style="width:13%"></i></div>
+      <p class="mo-num"><b class="c-rgb">13%</b><b class="c-th">87%</b></p>
+      <p>RGB sees a grey wall. Thermal still sees a person in a chair.</p>
+    </li>
+    </ol>
+    <p class="b-more"><a href="#demo-time">Play the whole run, second by second</a></p>
+    <div class="how3">
+      <div><b>1</b><h3>Both cameras track the motion</h3><p>RGB, thermal and the IMU feed one estimate. When smoke hides the scene, RGB finds fewer points to follow and thermal carries more.</p></div>
+      <div><b>2</b><h3>Every sensor gets a trust score</h3><p>The score is solved together with the motion, again and again, instead of being fixed before the run.</p></div>
+      <div><b>3</b><h3>A camera that disagrees is turned down</h3><p>If its measurements stop fitting the motion, its whole vote shrinks, so a bad camera pulls the path far less.</p></div>
+    </div>
+    <div class="fire"><figure><button class="paper" aria-label="Enlarge Figure 1"><img width="1738" height="883" src="img/fig/wildfire.jpg" alt="Wildfire flight path coloured by dominant sensor, with the drone flying in smoke" loading="lazy"></button><figcaption>Paper Fig. 1.</figcaption></figure><div><h3>Flown through wildfire smoke</h3><p class="fire-n"><b>173 m</b> of flight, <b>4.08 m</b> from the true end point.</p><p>The path is coloured by the camera doing the work: green for RGB, red for thermal, blue for both. The lead camera changes with the light and the smoke.</p></div></div>
+  </div>
+</section>
+
+<section class="band tint" id="numbers">
+  <div class="wrap">
+    <div class="b-center"><h2>More sensors can hurt. <em>Active&nbsp;BA cuts the harm by 97%.</em></h2>
+      <p>Adding a second camera can make a robot’s position estimate worse than using the better camera alone. We measured that extra error on twelve runs.</p></div>
+    <div class="vs-rows">
+      <div class="vs-key"><span></span><span class="c-ac">Active BA (ours)</span><span class="c-pa">Passive BA (fixed weights)</span></div>
+      <div class="vs-row"><p><b>97%</b>less extra error from adding a camera</p><p class="vs-v c-ac"><b>0.014 m</b><i style="width:3%"></i></p><p class="vs-v c-pa"><b>0.457 m</b><i style="width:100%"></i></p></div>
+      <div class="vs-row"><p><b>53%</b>lower mean error on six CART flights</p><p class="vs-v c-ac"><b>0.817 m</b><i style="width:47%"></i></p><p class="vs-v c-pa"><b>1.739 m</b><i style="width:100%"></i></p></div>
+    </div>
+    <p class="b-note">All twelve runs use the same settings. Three still do worse than the better camera alone, by at most 0.12 m, where Passive BA lost as much as 5.36 m. <a href="#results">See every run</a></p>
+  </div>
+</section>
+
+<section class="band shorts" id="shorts" aria-labelledby="shorts-title">
+  <div class="wrap">
+    <div class="b-head"><h2 id="shorts-title">Short films. <em>Made from our real recordings.</em></h2></div>
+    <p class="sh-intro">Six short episodes with the same two cameras, in order. Each one explains one idea, with real footage and real numbers. The robot also carries an IMU, a motion sensor.</p>
+    <ol class="sh-row sh-series">
+      <li class="sh-card">
+        <button type="button" class="sh-play" data-src="video/shorts/ep1_two_cameras.mp4" aria-label="Play episode 1, Two Cameras, 44 seconds">
+          <span class="sh-media"><img src="img/shorts/ep1_two_cameras.jpg?v=9aa0d3f3" alt="Two cartoon cameras below a bar: in dense smoke RGB does 13% of the work and Thermal 87%" loading="lazy" width="960" height="540"><span class="sh-ep">Episode 1</span><span class="sh-dur">0:44</span><span class="sh-btn" aria-hidden="true"></span></span>
+        </button>
+        <h3><span class="sh-num">1</span>Two Cameras</h3>
+        <p>Meet RGB and Thermal. Who sees what in daylight, at night and in smoke, and who does the work when the smoke gets thick.</p>
+      </li>
+      <li class="sh-card">
+        <button type="button" class="sh-play" data-src="video/shorts/ep2_loud_camera.mp4" aria-label="Play episode 2, The Loud Camera, 47 seconds">
+          <span class="sh-media"><img src="img/shorts/ep2_loud_camera.jpg?v=9aa0d3f3" alt="The Thermal cartoon shouts Definitely LEFT over real thermal footage under a pier" loading="lazy" width="960" height="540"><span class="sh-ep">Episode 2</span><span class="sh-dur">0:47</span><span class="sh-btn" aria-hidden="true"></span></span>
+        </button>
+        <h3><span class="sh-num">2</span>The Loud Camera</h3>
+        <p>A blind camera goes quiet on its own. The dangerous one keeps talking, and it is wrong. A real flight under a pier.</p>
+      </li>
+      <li class="sh-card">
+        <button type="button" class="sh-play" data-src="video/shorts/ep3_bouncer.mp4" aria-label="Play episode 3, The Biased Camera, 47 seconds">
+          <span class="sh-media"><img src="img/shorts/ep3_bouncer.jpg?v=9aa0d3f3" alt="Blue and orange dots on a ruler: many thermal measurements pull the combined guess away from the true length" loading="lazy" width="960" height="540"><span class="sh-ep">Episode 3</span><span class="sh-dur">0:47</span><span class="sh-btn" aria-hidden="true"></span></span>
+        </button>
+        <h3><span class="sh-num">3</span>The Biased Camera</h3>
+        <p>Sometimes a camera is off in a steady way, so all its measurements lean the same direction. Each one still looks normal, so checking them one by one never catches it. Active BA notices that the whole camera is off and trusts it less.</p>
+      </li>
+      <li class="sh-card">
+        <button type="button" class="sh-play" data-src="video/shorts/ep4_trust_score.mp4" aria-label="Play episode 4, The Trust Score, 49 seconds">
+          <span class="sh-media"><img src="img/shorts/ep4_trust_score.jpg?v=9aa0d3f3" alt="A dial showing Thermal’s trust pulled down by misfit and up by a prior, with a floor at one seventh" loading="lazy" width="960" height="540"><span class="sh-ep">Episode 4</span><span class="sh-dur">0:49</span><span class="sh-btn" aria-hidden="true"></span></span>
+        </button>
+        <h3><span class="sh-num">4</span>The Trust Score</h3>
+        <p>How Active BA decides how much to listen: two pulls on one dial, a floor so nobody is muted, and the real weights from a smoke run.</p>
+      </li>
+      <li class="sh-card">
+        <button type="button" class="sh-play" data-src="video/shorts/ep5_the_map.mp4" aria-label="Play episode 5, The Map, 55 seconds">
+          <span class="sh-media"><img src="img/shorts/ep5_the_map.jpg?v=9aa0d3f3" alt="A replay from the 3D maps section: Frick Park from TartanRGBT, with the map, the RGB and thermal views and their weights" loading="lazy" width="960" height="540"><span class="sh-ep">Episode 5</span><span class="sh-dur">0:55</span><span class="sh-btn" aria-hidden="true"></span></span>
+        </button>
+        <h3><span class="sh-num">5</span>The Map</h3>
+        <p>What a good path is for. Put every picture in its place and you get a 3D map; let the path drift and the walls double. Then four real replays from SubT-MRS, TartanRGBT, CART and FIReStereo, with both cameras and their weights.</p>
+      </li>
+      <li class="sh-card">
+        <button type="button" class="sh-play" data-src="video/shorts/ep6_recap.mp4" aria-label="Play episode 6, The Recap, 51 seconds">
+          <span class="sh-media"><img src="img/shorts/ep6_recap.jpg?v=9aa0d3f3" alt="Two piles of blocks: 46 cm of extra error with fixed weights against 1 cm with Active BA, 97% less" loading="lazy" width="960" height="540"><span class="sh-ep">Episode 6</span><span class="sh-dur">0:51</span><span class="sh-btn" aria-hidden="true"></span></span>
+        </button>
+        <h3><span class="sh-num">6</span>The Recap</h3>
+        <p>The whole story as one sum. Two cameras should beat one, but not always. Then the results in blocks, and the honest bit.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="deep" id="deep">
+  <div class="wrap">
+    <h2>Deep dive</h2>
+    <p>The theory, the experiments and every number, with demos you can drag.</p>
+    <ol class="toc">
+      <li><a href="#datasets"><b>Data</b>Five datasets, clear air to dense smoke</a></li>
+      <li><a href="#problem"><b>The problem</b>How a camera goes wrong quietly</a></li>
+      <li><a href="#why"><b>The mechanism</b>When fusion starts to hurt</a></li>
+      <li><a href="#robust"><b>Robust losses</b>Why they are not enough</a></li>
+      <li><a href="#active"><b>Active BA</b>Solving for trust</a></li>
+      <li><a href="#results"><b>All results</b>Every run, every table</a></li>
+      <li><a href="#findings"><b>Evidence</b>Behind RQ1 to RQ4</a></li>
+      <li><a href="#limits"><b>Limits</b>What this does not show</a></li>
+      <li><a href="#paper"><b>Paper</b>Read it, cite it</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s" id="datasets" aria-labelledby="datasets-title">
+  <div class="s-head"><p class="eyebrow"><span class="eb-n">1</span>Data</p><h2 id="datasets-title">From coastline to wildfire smoke</h2></div>
+  <p class="prose">Five datasets, from clear air to dense smoke. Every mark is one sequence, all on the same error axis. Hover a mark for its score.</p>
+  <div class="demo ds">
+    <div class="ds-key"><div class="legend"><span><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0,-6.5L6.5,0L0,6.5L-6.5,0Z" fill="var(--active)"/></svg>Active BA</span><span><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="5.5" fill="var(--passive)"/></svg>Passive BA</span></div><p>Position RMSE in metres, log scale. Further left is better.</p></div>
+    <div class="ds-grid">
+      <article class="ds-card">
+        <div class="ds-info"><h3>CART</h3><p>Over water, low texture · aerial · Castaic Lake (C1–C4), Duck (D1–D2) · 65–310 m</p><p class="ds-cfg">Active BA · <b class="num" id="dsm-cart"></b></p></div>
+        <div class="ds-pics"><figure><img width="420" height="280" loading="lazy" src="img/datasets/cart_castaic_rgb.jpg" alt="RGB aerial view of the layered shore at Castaic Lake"><figcaption>Castaic Lake, RGB</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/cart_castaic_th.jpg" alt="Thermal view of the same shore at Castaic Lake"><figcaption>Castaic Lake, thermal</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/cart_c2_th.jpg" alt="Thermal frame from the C2 sequence at Castaic Lake"><figcaption>C2 sequence, thermal</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/cart_duck_rgb.jpg" alt="RGB aerial view of the beach at Duck, North Carolina"><figcaption>Duck, RGB</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/cart_duck_th.jpg" alt="Thermal view of the same beach at Duck"><figcaption>Duck, thermal</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/cart_duck_night.jpg" alt="Thermal view of the coast at Duck at night"><figcaption>Duck, thermal at night</figcaption></figure></div>
+        <p class="ds-credit">Site images from the <a href="https://arxiv.org/abs/2403.08997" rel="noopener">CART dataset paper</a>.</p>
+        <div class="plot ds-plot" id="ds-cart"></div>
+      </article>
+      <article class="ds-card">
+        <div class="ds-info"><h3>SubT-MRS</h3><p>Smoke, aggressive motion · handheld · 6 sequences, 89–230 m · Super Odometry</p><p class="ds-cfg">Active BA · <b class="num" id="dsm-subt"></b></p></div>
+        <div class="ds-pics"><figure><img width="420" height="280" loading="lazy" src="img/datasets/subt_clear_rgb.jpg?v=9aa0d3f3" alt="RGB view of a clear room"><figcaption>RGB, clear</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/subt_haze_rgb.jpg?v=9aa0d3f3" alt="RGB view of a hazy room"><figcaption>RGB, haze</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/subt_dense_rgb.jpg?v=9aa0d3f3" alt="RGB view in dense smoke"><figcaption>RGB, dense smoke</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/subt_clear_th.jpg?v=9aa0d3f3" alt="Thermal view of the clear room"><figcaption>Thermal, same moment</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/subt_haze_th.jpg?v=9aa0d3f3" alt="Thermal view of the hazy room"><figcaption>Thermal, same moment</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/subt_dense_th.jpg?v=9aa0d3f3" alt="Thermal view through dense smoke"><figcaption>Thermal, same moment</figcaption></figure></div>
+        <div class="plot ds-plot" id="ds-subt"></div>
+      </article>
+      <article class="ds-card">
+        <div class="ds-info"><h3>Wildfire flight</h3><p>Dense wildfire smoke · aerial · one 173 m flight · endpoint only</p><p class="ds-cfg">MSO</p></div>
+        <div class="ds-pics"><figure><img width="420" height="280" loading="lazy" src="img/datasets/wf_plume_rgb.jpg" alt="RGB fisheye view of rising smoke at dusk"><figcaption>RGB, rising smoke</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/wf_smoke_rgb.jpg" alt="RGB fisheye view of a large smoke cloud"><figcaption>RGB, dense smoke</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/wf_flare_rgb.jpg" alt="RGB fisheye view of a bright flare and smoke"><figcaption>RGB, flare</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/wf_plume_th.jpg" alt="Thermal view at the same moment as the rising smoke"><figcaption>Thermal, same moment</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/wf_smoke_th.jpg" alt="Thermal view at the same moment as the dense smoke"><figcaption>Thermal, same moment</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/wf_flare_th.jpg" alt="Thermal view at the same moment as the flare"><figcaption>Thermal, same moment</figcaption></figure></div>
+        <div class="ds-noate"><b class="num">4.08 m</b> endpoint error<small>Not plotted: with only an endpoint reference, ATE cannot be measured.</small></div>
+      </article>
+      <article class="ds-card">
+        <div class="ds-info"><h3>EuRoC MAV</h3><p>Clean air · aerial · 11 sequences · Vicon or laser tracker</p><p class="ds-cfg">Active BA · <b class="num" id="dsm-euroc"></b></p></div>
+        <div class="ds-pics"><figure><img width="420" height="280" loading="lazy" src="img/datasets/euroc_m1.jpg" alt="EuRoC machine hall camera view"><figcaption>Machine hall</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/euroc_m2.jpg" alt="EuRoC machine hall camera view"><figcaption>Machine hall</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/euroc_m3.jpg" alt="EuRoC machine hall camera view"><figcaption>Machine hall</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/euroc_v1.jpg" alt="EuRoC Vicon room camera view"><figcaption>Vicon room</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/euroc_v2.jpg" alt="EuRoC Vicon room camera view"><figcaption>Vicon room</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/euroc_v3.jpg" alt="EuRoC Vicon room camera view"><figcaption>Vicon room</figcaption></figure></div>
+        <p class="ds-credit">Mono uses camera 0. 2 mono uses both cameras as independent inputs.</p>
+        <div class="plot ds-plot" id="ds-euroc"></div>
+      </article>
+      <article class="ds-card">
+        <div class="ds-info"><h3>FIReStereo</h3><p>Forest, rainy night and daylight · aerial · 9 recordings · Faster-LIO</p><p class="ds-cfg">Stereo thermal-inertial · <b class="num" id="dsm-fire"></b></p></div>
+        <div class="ds-pics"><figure><img width="420" height="280" loading="lazy" src="img/datasets/fs_frick_1.jpg" alt="Thermal camera view from Frick 1"><figcaption>Frick 1</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/fs_frick_2.jpg" alt="Thermal camera view from Frick 2"><figcaption>Frick 2</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/fs_frick_3.jpg" alt="Thermal camera view from Frick 3"><figcaption>Frick 3</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/fs_hawkins_1_1.jpg" alt="Thermal camera view from Hawkins 1.1"><figcaption>Hawkins 1.1</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/fs_hawkins_3.jpg" alt="Thermal camera view from Hawkins 3"><figcaption>Hawkins 3</figcaption></figure><figure><img width="420" height="280" loading="lazy" src="img/datasets/fs_hawkins_4.jpg" alt="Thermal camera view from Hawkins 4"><figcaption>Hawkins 4</figcaption></figure></div>
+        <p class="ds-credit">Thermal images from the <a href="https://firestereo.github.io/" rel="noopener">FIReStereo dataset</a>.</p>
+        <div class="plot ds-plot" id="ds-fire"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="problem">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">2</span>The problem</p>
+    <h2>A camera can be wrong in a way no single measurement reveals</h2>
+  </div>
+  <p class="lead">Add a thermal camera to a robot flying through smoke and you would expect better odometry. On three of twelve sequences the opposite happened: fusing both cameras was less accurate than using the better camera alone. On one of them, CART D2, it was <strong>ten times worse</strong>: 5.96 m instead of 0.59 m.</p>
+  <p class="prose">The paper calls this <strong>negative transfer</strong>. A degraded camera produces many measurements that each look plausible, yet all lean the same way. Standard estimators fix each sensor's influence before the run starts. We call them <strong>passive</strong>: a robust loss can turn down one measurement, but nothing can turn down the whole camera. <strong>Active Bundle Adjustment</strong> solves for a reliability weight per sensor during the optimization itself.</p>
+
+  <div class="demo" id="demo-time">
+    <p class="tag real">Real data · SubT 10</p>
+    <h3>Watch one camera go blind</h3>
+    <p class="how">Drag through the run. Left to right: the RGB frame, the thermal frame at the same moment, and where the robot is on the floor plan. Each frame's label gives how many measurements that camera had and the weight the solver gave it.</p>
+    <div class="presets"><span>Jump to:</span><button class="btn" data-t="60">Clear air</button><button class="btn" data-t="108">Dense smoke</button><button class="btn" data-t="180">Leaving smoke</button></div>
+    <div class="frames">
+      <div class="frame"><div class="im" id="t-rgb" style="aspect-ratio:4/3;background-image:url(img/subt10_rgb_atlas.jpg?v=9aa0d3f3)" role="img" aria-label="RGB camera frame"></div><span class="lbl c-rgb">RGB</span><span class="wt" id="t-rgbw"></span></div>
+      <div class="frame"><div class="im" id="t-th" style="aspect-ratio:5/4;background-image:url(img/subt10_thermal_atlas.jpg?v=9aa0d3f3)" role="img" aria-label="Thermal camera frame"></div><span class="lbl c-th">Thermal</span><span class="wt" id="t-thw"></span></div>
+      <div class="frame floor" id="t-floor"><span class="lbl" style="z-index:2;color:#ffd23f">Path</span></div>
+    </div>
+    <div class="transport"><button class="btn" id="t-play">Play</button><input id="t-scrub" type="range" min="34" max="209.6" step=".1" value="108" aria-label="Time in run"><span class="t" id="t-clock">108 s</span></div>
+    <div class="legend"><span class="c-rgb"><i style="color:var(--rgb)"></i><span style="color:var(--ink-2)">RGB</span></span><span class="c-th"><i style="color:var(--thermal)"></i><span style="color:var(--ink-2)">Thermal</span></span><span class="c-imu"><i style="color:var(--imu)"></i><span style="color:var(--ink-2)">IMU</span></span></div>
+    <div class="grid2">
+      <div class="plot"><p class="plot-title">Who the estimate is listening to</p><p class="plot-sub">Each camera's share of total visual weight: observations × observation weight × camera weight</p><div id="t-share"></div></div>
+      <div class="plot"><p class="plot-title">How much each sensor is trusted</p><p class="plot-sub">Solved weight a². Gaps mean that camera had no measurements in that solve</p><div id="t-wt"></div></div>
+    </div>
+    <div class="readout" id="t-read" aria-live="polite"></div>
+    <p class="takeaway">Two different things are happening. In the smoke, RGB falls to a handful of measurements, so thermal takes over the share. The trust weight is a separate signal: thermal's residuals fit the motion less well, so its weight stays lower than RGB's through most of the run, even while it carries the estimate.</p>
+    <p class="note">Active BA, one run, weights binned to 0.5 s; shares smoothed over ±2.5 s. The first 34 s are left out: the sensor stands still until the estimator starts.</p>
+  </div>
+
+  <figure class="wheel"><button class="paper" aria-label="Enlarge condition wheel"><img width="636" height="628" src="img/fig/fig2.jpg" alt="Wheel of photos showing smoke, darkness, low light, overexposure and low texture" loading="lazy"></button><figcaption>Smoke, darkness, low light, overexposure and low texture: no single camera handles them all.</figcaption></figure>
+</section>
+
+<section class="s" id="why">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">3</span>The mechanism</p>
+    <h2>Noise averages out. A shared error does not.</h2>
+  </div>
+  <p class="prose">Picture two people measuring the length of a room. One uses a good tape. The other has a tape stretched by 10%. Letting the second person measure 100 more times removes their hand-shake, not the stretch, and the room's estimated length keeps moving toward their wrong answer. More data made them <em>louder</em>, not more correct.</p>
+  <p class="prose">The paper turns this into a formula. Take one number to estimate, a reliable group with information <span class="m">G</span>, and a second group with information <span class="m">B</span> whose measurements all share an error <span class="m">b</span>. The estimator counts the second group with weight <span class="m">u</span>:</p>
+  <div class="eq">$$\mathrm{MSE}(u)=\frac{G+u^{2}B}{(G+uB)^{2}}+\Big(\frac{uB}{G+uB}\Big)^{2}b^{2},\qquad \text{fusion hurts exactly when}\quad b^{2}>\frac{1}{G}+\frac{2/u-1}{B}$$<small>Eqs. (1) and (2). The first term is noise and shrinks with more data. The second is bias, and it <em>grows</em> as the degraded camera contributes more. Passive BA is u = 1. A smaller u raises the point where fusion starts to hurt.</small></div>
+
+  <div class="demo" id="demo-bias">
+    <p class="tag">Interactive · exact formula</p>
+    <h3>Can you make fusion lose?</h3>
+    <p class="how">Each dot is one measurement. Blue comes from a reliable camera, centred on the truth. Orange comes from a degraded camera, centred on its shared error. Raise the shared error, then add orange measurements, and watch the fused diamond leave the truth.</p>
+    <div class="presets"><span>Try:</span><button class="btn" data-bias="0,60,120">Independent noise only</button><button class="btn" data-bias="0.25,60,12">Shared error, few features: helps</button><button class="btn" data-bias="0.25,60,240">Same error, many features: hurts</button><button class="btn" data-bias="0.25,60,120,0.25">Turned down to ¼: helps again</button></div>
+    <div class="plot"><p class="plot-title">The measurements</p><div class="legend" style="margin-bottom:0"><span><i class="dot" style="color:var(--rgb)"></i>reliable camera</span><span><i class="dot" style="color:var(--thermal)"></i>degraded camera</span></div><div id="b-strip"></div></div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="plot"><p class="plot-title">More data does not remove a shared error</p><p class="plot-sub">Averaging a growing number of measurements</p><div id="b-run"></div></div>
+      <div class="plot"><p class="plot-title">When fusion loses</p><p class="plot-sub">Solid curve: fused error. Dashed: equal influence (u = 1). Shaded: worse than the reliable camera alone</p><div id="b-mse"></div></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="b-b">Shared error b <output for="b-b"></output></label><input id="b-b" type="range" min="0" max="1.5" step=".01" value="0.25"></div>
+      <div class="ctl"><label for="b-G">Reliable camera's information G <output for="b-G"></output></label><input id="b-G" type="range" min="10" max="300" step="1" value="60"></div>
+      <div class="ctl"><label for="b-B">Degraded camera's information B <output for="b-B"></output></label><input id="b-B" type="range" min="0" max="300" step="1" value="240"></div>
+      <div class="ctl"><label for="b-u">Degraded camera's influence u <output for="b-u"></output></label><input id="b-u" type="range" min="0.05" max="1" step=".05" value="1"></div>
+    </div>
+    <div class="readout" id="b-read" aria-live="polite"></div>
+    <p class="takeaway">A degraded camera becomes harmful as it contributes more information, not less. Turning the whole camera down moves the danger point further away, but does not remove it: with enough biased data, fusion still hurts.</p>
+  </div>
+</section>
+
+<section class="s" id="robust">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">4</span>The gap</p>
+    <h2>A robust loss judges each measurement alone</h2>
+  </div>
+  <p class="prose">Robust losses are the standard defence against bad data. They look at one measurement's error and decide how much it counts. Huber keeps full weight up to 1 px, then fades slowly. Dynamic Covariance Scaling (DCS) uses the same 1 px cutoff but cuts larger errors much faster. Neither one asks which camera a measurement came from.</p>
+  <div class="eq">$$w_{\mathrm{Huber}}(q)=\begin{cases}1&q\le 1\\ 1/\sqrt{q}&q>1\end{cases}\qquad w_{\mathrm{DCS}}(q)=\min\!\Big(1,\frac{2\Phi}{\Phi+q}\Big)^{2}\qquad w^{\text{combined}}_{cj}=a_c^{2}\,w(q_{cj})$$<small>Here q = (error / 1 px)² and Φ = 1. The middle term is Eq. (3). The right-hand term is Active BA's weight, Eq. (4).</small></div>
+  <div class="demo" id="demo-weights">
+    <p class="tag">Interactive · analytical curves</p>
+    <h3>Same error, different camera</h3>
+    <p class="how">Each curve shows how much a measurement counts for a given error size. Pick an error, then look along all three panels. In the middle panel RGB and thermal sit on one curve, so the estimator cannot tell them apart. On the right they separate.</p>
+    <div class="legend"><span><i style="color:var(--passive)"></i>Huber</span><span><i style="color:var(--active)"></i>DCS</span><span><i style="color:var(--rgb)"></i>RGB</span><span><i style="color:var(--thermal)"></i>Thermal</span><span><i class="dash" style="color:var(--axis,#4a505b)"></i>Least squares</span></div>
+    <div class="grid3">
+      <div class="plot"><p class="plot-title">(a) Observation weights</p><p class="plot-sub">Huber against DCS</p><div id="w-a"></div></div>
+      <div class="plot"><p class="plot-title">(b) Passive BA</p><p class="plot-sub">Weight depends on the error only</p><div id="w-b"></div></div>
+      <div class="plot"><p class="plot-title">(c) Active BA</p><p class="plot-sub">DCS weight × a solved camera weight</p><div id="w-c"></div></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="w-p">Inspect an error of <output for="w-p"></output></label><input id="w-p" type="range" min="0" max="5" step=".05" value="0.8"></div>
+      <div class="ctl"><label for="w-r"><span><span class="c-rgb">RGB</span> camera weight</span> <output for="w-r"></output></label><input id="w-r" type="range" min="0.02" max="1" step=".005" value="0.64"></div>
+      <div class="ctl"><label for="w-t"><span><span class="c-th">Thermal</span> camera weight</span> <output for="w-t"></output></label><input id="w-t" type="range" min="0.02" max="1" step=".005" value="0.25"></div>
+      <div class="ctl" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><button class="btn" id="w-reset">Paper example</button><button class="btn" id="w-health">Healthy cameras</button></div>
+    </div>
+    <div class="readout" id="w-read" aria-live="polite"></div>
+    <p class="note" id="w-note"></p>
+    <p class="takeaway">The shaded zone in (c) is the point: there, DCS gives full weight to every measurement, and Active BA can still turn a camera down.</p>
+    <details><summary>Definitions and how to read this</summary>
+      <p>The plotted value is a gradient-equivalent scalar multiplier relative to the base whitening model, not a posterior covariance or the full robust Hessian. The sliders set a<sub>c</sub>², not a<sub>c</sub>. Their lower limit is the approximate camera-multiplier floor [η/(η + 3Φ)]² = (1/7)² ≈ 0.02 for η = 0.5. Each multiplier is held fixed along the error axis, and symbols are illustrative rather than recorded observations. This panel shows conditional weights, so moving a slider does not re-solve states or residuals.</p>
+    </details>
+  </div>
+</section>
+
+<section class="s" id="active">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">5</span>The method</p>
+    <h2>Solve for the sensor's reliability along with the motion</h2>
+  </div>
+  <p class="prose">Measurement consistency is judged against an estimated motion, and that motion depends on how much each sensor is trusted. Because each depends on the other, Active BA estimates them together. It adds <strong>one scalar per camera and one for the IMU</strong>, optimized in the same solve as the poses, with a prior pulling each amplitude toward 1.</p>
+  <div class="eq">$$\min_{\mathcal X,\{a_c\},a_I}\; E_m(\mathcal X)+E_{\rm aux}(\mathcal X)+\frac12\sum_{c:N_c>0}\Big[a_c^{2}E_c(\mathcal X)+N_c\eta(1-a_c)^{2}\Big]+\frac12\Big[a_I^{2}E_I(\mathcal X)+\lambda(1-a_I)^{2}\Big]$$<small>Eq. (5). Setting a sensor to zero would erase its cost, so the prior makes that expensive. The IMU amplitude stays within [0.1, 1].</small></div>
+  <p class="prose">For a fixed state, the objective is quadratic in each amplitude, so the best value has a closed form. This explains how the trade-off behaves. It is not a separate step: the solver updates amplitudes and states jointly.</p>
+  <div class="eq">$$a_c^\star=\frac{\eta}{\eta+\bar E_c},\qquad \bar E_c=\frac{E_c}{N_c},\qquad a_c^\star\ge\frac{\eta}{\eta+3\Phi}$$<small>Eqs. (6) and (7). Higher mean energy means lower amplitude. DCS energy is bounded by 3Φ, which sets the floor: 1/7 for η = 0.5 and Φ = 1.</small></div>
+
+  <div class="demo" id="demo-amp">
+    <p class="tag">Interactive · Eq. (6)</p>
+    <h3>Where the amplitude settles</h3>
+    <p class="how">Two costs pull against each other. The dotted curve is the camera's residual cost, which falls as the amplitude falls. The dashed curve is the prior, which wants the amplitude at 1. The solid curve is their sum, and the dot marks its lowest point. Make the camera worse and that point slides left.</p>
+    <div class="presets"><span>Try:</span><button class="btn" data-amp="0.35,0">Healthy camera</button><button class="btn" data-amp="0.95,100">Every error just inside the cutoff</button><button class="btn" data-amp="0.9,55">Typical thermal, a near 0.5</button></div>
+    <div class="grid2">
+      <div class="plot"><p class="plot-title">The trade-off for this camera</p><p class="plot-sub">½[a²Ē + η(1 − a)²] per observation</p><div id="a-obj"></div></div>
+      <div class="plot"><p class="plot-title">Worse camera, lower amplitude</p><p class="plot-sub">Large dot: your settings. Blue and orange: the example amplitudes in paper Fig. 3</p><div id="a-curve"></div></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="a-px">Error of affected measurements <output for="a-px"></output></label><input id="a-px" type="range" min="0" max="5" step=".01" value="0.9"></div>
+      <div class="ctl"><label for="a-f">Share of measurements affected <output for="a-f"></output></label><input id="a-f" type="range" min="0" max="100" step=".1" value="55"></div>
+      <div class="ctl"><label for="a-n">Number of observations N <output for="a-n"></output></label><input id="a-n" type="range" min="10" max="400" step="1" value="62"></div>
+      <div class="ctl"><label for="a-eta">Prior strength η <output for="a-eta"></output></label><input id="a-eta" type="range" min="0.1" max="3" step=".05" value="0.5"></div>
+    </div>
+    <button class="btn" id="a-dup">Double the observations</button>
+    <div class="readout" id="a-read" aria-live="polite" style="margin-top:12px"></div>
+    <p class="note">Unaffected measurements are given a 0.35 px error. The paper uses η = 0.5 on every sequence, after a short start-up with a wider cutoff and η = 20.</p>
+  </div>
+
+  <h3>Same graph, one new control per sensor</h3>
+  <p class="prose">Active BA never removes a factor and never changes the graph's topology. Each window resets the amplitudes to 1, solves them with the state, then freezes the solved values into the marginalization prior.</p>
+  <div class="demo fg" id="demo-graph">
+    <p class="tag">Interactive · illustrative errors, real weighting rules</p>
+    <h3>Inside one sliding window</h3>
+    <p class="how">Circles in the middle are robot poses, with the marginalization prior on their left. Upper circles are RGB landmarks and lower circles are thermal landmarks. <strong>A line's thickness is how much that measurement counts.</strong> Hover a line for its numbers. Pick a scenario, then switch between Passive and Active.</p>
+    <div class="presets"><div class="seg" id="g-mode" role="group" aria-label="Estimator"><button data-v="passive" aria-pressed="false">Passive BA</button><button data-v="active" aria-pressed="true">Active BA</button></div></div>
+    <div class="presets"><div class="seg" id="g-scen" role="group" aria-label="Scenario"><button data-v="nominal" aria-pressed="false">Nominal</button><button data-v="outlier" aria-pressed="false">One outlier</button><button data-v="quiet" aria-pressed="false">Quiet shared error</button><button data-v="thermal" aria-pressed="true">Thermal degraded</button><button data-v="smoke" aria-pressed="false">RGB in smoke</button></div><button class="btn" id="g-run">Replay the solve</button></div>
+    <div id="fg-svg"></div>
+    <div class="gauges">
+      <div class="gauge"><b id="g-r-v"></b><span class="c-rgb">RGB</span> camera weight a²<div class="bar"><i id="g-r-b"></i></div></div>
+      <div class="gauge"><b id="g-t-v"></b><span class="c-th">Thermal</span> camera weight a²<div class="bar"><i id="g-t-b"></i></div></div>
+      <div class="gauge"><b id="g-i-v"></b><span class="c-imu">IMU</span> weight a²<div class="bar"><i id="g-i-b"></i></div></div>
+    </div>
+    <div class="share" aria-hidden="true"><i id="g-share-r"></i><i id="g-share-t"></i></div>
+    <p class="note" id="g-share-txt" style="margin-top:6px"></p>
+    <div class="readout" id="g-note" aria-live="polite"></div>
+    <ol class="steps" id="g-steps">
+      <li><b>1. Reset</b>All amplitudes start at 1.</li>
+      <li><b>2. Joint solve</b>The solver updates states and amplitudes together.</li>
+      <li><b>3. Freeze</b>Solved amplitudes are held fixed.</li>
+      <li><b>4. Marginalize</b>Old states enter the prior at their assigned influence.</li>
+      <li><b>5. Update IMU prior</b>Evidence is committed only after success.</li>
+    </ol>
+    <p class="note">Camera amplitudes use Eq. (6) at a fixed state, and the IMU shows its nominal 0.99 amplitude. A real solve also moves the state.</p>
+  </div>
+
+  <figure><button class="paper" aria-label="Enlarge Figure 2"><img width="2600" height="1357" src="img/fig/pipeline.jpg" alt="MSO system diagram: patch optical flow frontend, reliability across degradation modes, and the passive and Active BA factor graphs" loading="lazy"></button><figcaption><b>Paper Fig. 2.</b> (A) Features are detected and tracked by patch optical flow in each camera. (B) Which camera degrades changes with the scene. (C) The same window under both estimators: Active BA adds one solved amplitude per sensor. Weights illustrative.</figcaption></figure>
+
+  <h3>Run a solve yourself</h3>
+  <div class="demo" id="demo-solve">
+    <p class="tag">Interactive · a real, tiny optimization</p>
+    <h3>Estimate one number from two cameras</h3>
+    <p class="how">This solver runs in your browser. RGB measurements centre on the truth (0). Thermal measurements centre on a shared error. Passive BA minimizes Huber cost. Active BA updates the estimate and both camera amplitudes together, using the DCS objective above.</p>
+    <div class="presets"><span>Try:</span><button class="btn" data-solve="4,90,30">Gross thermal error</button><button class="btn" data-solve="1.5,90,30">Moderate thermal error</button><button class="btn" data-solve="3,30,30">Balanced cameras</button></div>
+    <div class="presets"><span>Start the estimate:</span><div class="seg" id="s-start" role="group" aria-label="Initial estimate"><button data-v="truth" aria-pressed="true">Near the truth</button><button data-v="biased" aria-pressed="false">Already pulled toward thermal</button></div></div>
+    <div class="legend"><span><i style="color:var(--passive)"></i>Passive BA</span><span><i style="color:var(--active)"></i>Active BA</span><span><i style="color:var(--rgb)"></i>RGB weight</span><span><i style="color:var(--thermal)"></i>Thermal weight</span></div>
+    <div class="grid2">
+      <div class="plot"><p class="plot-title">How far the estimate ends up from the truth</p><p class="plot-sub">0 is the truth; the dashed line is where thermal points</p><div id="s-state"></div></div>
+      <div class="plot"><p class="plot-title">What Active BA decided about each camera</p><p class="plot-sub">Solved a² at each iteration</p><div id="s-wts"></div></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="s-b">Thermal shared error <output for="s-b"></output></label><input id="s-b" type="range" min="0" max="8" step=".1" value="4"></div>
+      <div class="ctl"><label for="s-nt">Thermal measurements <output for="s-nt"></output></label><input id="s-nt" type="range" min="5" max="300" step="1" value="90"></div>
+      <div class="ctl"><label for="s-nr">RGB measurements <output for="s-nr"></output></label><input id="s-nr" type="range" min="5" max="300" step="1" value="30"></div>
+    </div>
+    <div class="readout" id="s-read" aria-live="polite"></div>
+    <p class="takeaway">Active BA is not magic. Try the moderate error, or start the estimate on the thermal side: the bad camera then looks consistent and the good one looks wrong. Amplitudes express consistency with the fitted state, which is not the same thing as fault detection.</p>
+    <p class="note">A toy: one scalar state, with the state and amplitudes updated simultaneously using the same residuals. MSO solves the real problem over poses, velocities, biases and landmarks.</p>
+  </div>
+
+  <h3>What the amplitude sees in a real run</h3>
+  <p class="prose">On SubT 12, local weights alone find little wrong with thermal: a typical thermal measurement keeps 0.86 of its weight, against 0.99 for RGB. The solved camera weight tells them apart. Once it is included, thermal keeps <strong>0.18</strong> and RGB keeps <strong>0.62</strong>.</p>
+  <div class="tbl-wrap" style="max-width:var(--col)"><table><thead><tr><th>SubT 12, median over 5,052 windows</th><th>Local weight</th><th>Combined weight</th></tr></thead><tbody><tr><td><span class="c-rgb">RGB</span></td><td>0.99</td><td>0.62</td></tr><tr><td><span class="c-th">Thermal</span></td><td>0.86</td><td>0.18</td></tr></tbody></table></div>
+  <p class="prose">The same holds across all six SubT runs. Over 55,931 camera and window pairs, thermal's robust energy per observation is 4.15 times that of RGB, and the solved amplitudes match Eq. (6) to a median difference of 0.00001. The IMU amplitude stays near one.</p>
+</section>
+
+<section class="s" id="results">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">6</span>Results</p>
+    <h2>97% less excess error, one fixed configuration</h2>
+  </div>
+  <p class="prose">Every sequence uses the same configuration (Φ = 1, η = 0.5, nominal IMU amplitude 0.99). No loop closure. Errors are ATE RMSE against the reference, one run per sequence.</p>
+  <div class="demo" id="demo-res">
+    <p class="tag">Interactive · SubT-MRS and CART results</p>
+    <h3>Does adding a camera help, sequence by sequence?</h3>
+    <p class="how">Each row is one sequence. Under <strong>Fusion vs best camera</strong>, a marker right of the vertical line means fusing two cameras did worse than the better camera alone. Hover a marker for its numbers.</p>
+    <div class="presets"><div class="seg" id="r-ds" role="group" aria-label="Dataset"><button data-v="all" aria-pressed="true">All twelve</button><button data-v="subt" aria-pressed="false">SubT-MRS (smoke)</button><button data-v="cart" aria-pressed="false">CART (aerial)</button></div><div class="seg" id="r-view" role="group" aria-label="View"><button data-v="ratio" aria-pressed="true">Fusion vs best camera</button><button data-v="abs" aria-pressed="false">Error in metres</button></div></div>
+    <div class="presets" id="r-ests"><span>Show:</span><div class="seg"><button data-e="passive" aria-pressed="true">Passive BA</button><button data-e="joint" aria-pressed="false">Joint Huber</button><button data-e="active" aria-pressed="true">Active BA</button></div></div>
+    <div class="legend" id="r-leg"></div>
+    <div class="plot" id="r-chart"></div>
+    <div class="kpis" id="r-kpi"></div>
+    <details><summary>Show the numbers</summary><div class="tbl-wrap" id="r-table"></div><p class="note">ATE RMSE in metres. † marks negative transfer: worse than the better single camera in that row. Bold marks the lowest fused error in each row. Joint Huber solves camera weights like Active BA but keeps the Huber loss. SubT 12 has no thermal-only score because that run failed.</p></details>
+    <p class="takeaway">Passive BA beats the best single camera on nine of twelve sequences, but when it fails it can fail badly: CART D2 is ten times worse. Active BA still loses to the better camera on the same three sequences, but the mean excess falls by 97%, from 0.457 m to 0.014 m.</p>
+  </div>
+
+  <figure><button class="paper" aria-label="Enlarge Figure 4"><img width="1859" height="890" src="img/fig/evidence.jpg" alt="Four panels: fused over best single error, SubT 12 sensor amplitudes, CART D2 position error, and SubT 12 observation weights" loading="lazy"></button><figcaption><b>Paper Fig. 4.</b> (a) When fusion hurts, per sequence. (b) Solved amplitudes over SubT 12. (c) Position error on CART D2 over 378 matched poses: Passive BA drifts metres away while Active BA stays close to RGB alone. (d) Local and combined weights on SubT 12.</figcaption></figure>
+
+  <h3>Wildfire flight: shifting in dense smoke</h3>
+  <p class="prose">An outdoor flight with changing light and smoke. The estimate leans on RGB, then thermal, then both as conditions change. It covers <strong>173 m with a 4.08 m endpoint error</strong>. Only the endpoint is available as a reference, so this flight is a qualitative result.</p>
+
+  <h3>Against other RGB-thermal odometry on CART</h3>
+  <p class="prose">An existing RGB-thermal method, ROVTIO, is worse with both cameras than with RGB alone on four of six sequences, so negative transfer is not specific to our estimator. MSO completes all six sequences.</p>
+  <details open><summary>CART, paper Table II (ATE RMSE, m; “—” failed)</summary><div class="tbl-wrap" id="tbl-cart"></div><p class="note">Bold marks the best in each column within a modality group.</p></details>
+  <details><summary>EuRoC (ATE RMSE, m)</summary><div class="tbl-wrap" id="tbl-euroc"></div><p class="note">A check in clean air, with two grey cameras and no degraded sensor. Passive BA and Active BA stay close: mean error is 0.108 m for both with one camera, and 0.087 and 0.090 m with two. Baselines are published numbers from each method's paper.</p></details>
+
+  <h3 id="mapping">From poses to a dense map</h3>
+  <ol class="pipe">
+    <li><b>Record</b>Keyframe images and their poses.</li>
+    <li><b>Depth</b>GPU plane sweep with semi-global matching, once per camera.</li>
+    <li><b>Fuse</b>TSDF at 1.5 cm keeps surfaces that several depth maps agree on.</li>
+    <li><b>View</b>Time-ordered points stream to the browser.</li>
+  </ol>
+  <p class="note">These steps describe the SubT-MRS and EuRoC maps. The FIReStereo maps use the depth released with that dataset.</p>
+</section>
+
+<section class="s" id="findings">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">7</span>Evidence</p>
+    <h2>The evidence behind the four answers</h2>
+  </div>
+
+  <article class="finding" id="q1">
+    <div><h3><span>RQ1:</span> Can adding a camera hurt?</h3>
+      <p>Sometimes, and badly. With fixed weights, fusing RGB and thermal loses to the better single camera on <strong>three of twelve</strong> sequences. On CART D2 the error grows from 0.59 m to 5.96 m. On SubT 11, in smoke, it grows by 44%.</p></div>
+    <div class="plot"><p class="plot-title">Passive BA, where it lost to the better camera</p><div id="f1-chart"></div></div>
+  </article>
+
+  <article class="finding" id="q2">
+    <div><h3><span>RQ2:</span> Does Active BA reduce the excess error?</h3>
+      <p>Yes. Mean excess error falls by <strong>97%</strong>, from 0.457 m to 0.014 m. On CART D2 alone it falls from 5.36 m to 0.12 m, which is most of the gain. Mean error drops 53% on CART and 4% on SubT.</p>
+      <p>It is not a win everywhere: Active BA beats Passive BA on four of six sequences in each dataset, and three sequences still show negative transfer.</p></div>
+    <div class="plot"><p class="plot-title">Active BA error against Passive BA</p><p class="plot-sub">Left of zero means Active BA is more accurate</p><div id="f2-chart"></div></div>
+  </article>
+
+  <article class="finding" id="q3">
+    <div><h3><span>RQ3:</span> What does the amplitude measure?</h3>
+      <p>Trust that per-measurement weights miss. On SubT 12 a thermal measurement looks nearly fine on its own, with a median local weight of 0.86. With the solved camera weight included it counts for 0.18.</p></div>
+    <div class="plot"><p class="plot-title">SubT 12: weight per observation</p><p class="plot-sub">Local: robust loss only. Combined: robust loss × camera weight</p><div id="f3-chart"></div></div>
+  </article>
+
+  <article class="finding" id="q4">
+    <div><h3><span>RQ4:</span> Does the robust form matter?</h3>
+      <p>Mainly to prevent new failures. Solving camera weights already helps with a Huber loss: mean excess falls to 0.068 m. But Joint Huber adds a new failure on CART C2, 0.62 m worse than the better camera. Active BA avoids it.</p>
+      <p class="note">On CART D2, Joint Huber is slightly better: 0.683 m against 0.710 m.</p></div>
+    <div class="plot"><p class="plot-title">Mean excess error, all twelve sequences</p><div id="f4-chart"></div></div>
+  </article>
+</section>
+
+<section class="s" id="limits">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">8</span>Limits</p>
+    <h2>What this work does not show</h2>
+  </div>
+  <p class="prose">The paper is explicit about these, and they matter as much as the headline numbers.</p>
+  <div class="limits">
+    <div><b>Reduced, not eliminated</b>Three sequences still do worse than the better camera: CART D2, SubT 11 and SubT 12.</div>
+    <div><b>One run per sequence</b>The scores are point estimates. Repeated runs are still needed.</div>
+    <div><b>Most of the gain is one sequence</b>CART D2 supplies 95% of the CART improvement. On SubT the mean error falls by only 4%.</div>
+    <div><b>Is trust really a state?</b>Frozen weights, variance-component and image-quality weighting have not been compared yet. If a frozen weight matches, one calibration would be enough.</div>
+    <div><b>Consistency is not truth</b>A biased camera can bend the trajectory to fit itself and then look reliable. No internal check can see that.</div>
+    <div><b>The loss is not always better</b>Joint Huber is slightly more accurate than Active BA on CART D2.</div>
+    <div><b>Real-time flight untested</b>Onboard tests with a LiDAR-inertial reference remain to be done.</div>
+    <div><b>Cameras and IMU only</b>The same rule could extend to LiDAR, radar and leg odometry, but that is future work.</div>
+  </div>
+</section>
+
+<section class="s" id="paper">
+  <div class="s-head">
+    <p class="eyebrow"><span class="eb-n">9</span>Paper</p>
+    <h2>Read it, cite it</h2>
+  </div>
+  <p class="prose">The paper covers the derivations, the experiments behind each question and the next steps.</p>
+  <div class="pills" style="margin:0 0 22px"><a class="pill primary" href="paper.pdf">Paper (PDF, 2 MB)</a><span class="pill" aria-disabled="true">Code: not linked yet</span></div>
+<div class="cite"><div class="cite-head"><h3>Citation</h3><button class="btn" id="cite-copy" aria-label="Copy BibTeX citation">Copy citation</button></div><p class="cite-status" id="cite-status" role="status"></p><pre id="cite-text">@unpublished{active_ba_mso,
+  title  = {Why More Sensors Can Hurt: Active Bundle Adjustment
+            for Resilient Multispectral Odometry},
+  author = {Anonymous},
+  note   = {Under anonymous review}
+}</pre></div>
+  <details><summary>Datasets used</summary><p>SubT-MRS (handheld, smoke, runs 10–15 and SmokeRoom), CART (aerial RGB-thermal, C1–C4 and D1–D2), one wildfire flight with an endpoint reference, EuRoC MAV and <a href="https://firestereo.github.io/" rel="noopener">FIReStereo</a>.</p></details>
+</section>
+</main>
+<footer>Figures marked “Paper Fig.” are from the manuscript. Interactive demos compute the paper's equations in your browser and label anything illustrative. No data leaves this page. Interactive maps need WebGL.</footer>
+
+<script src="js/vendor/three.r128.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script type="module" src="js/main.js?v=9aa0d3f3"></script>
+</body>
+</html>

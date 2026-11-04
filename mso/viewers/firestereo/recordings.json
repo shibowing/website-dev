@@ -1,0 +1,205 @@
+[
+  {
+    "id": "frick_1",
+    "label": "Frick 1",
+    "run": "Frick 01",
+    "place": "Frick Park",
+    "conditions": "Rainy night \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 443,
+    "coverage": "0:08\u20131:15",
+    "intervals": [
+      [
+        8.5,
+        74.866666752
+      ]
+    ],
+    "breaks": [],
+    "note": "Position RMSE 0.87 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "frick_2",
+    "label": "Frick 2",
+    "run": "Frick 02",
+    "place": "Frick Park",
+    "conditions": "Rainy night \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 1410,
+    "coverage": "0:00\u20131:34 \u00b7 1:36\u20131:53",
+    "intervals": [
+      [
+        0.0,
+        93.766666662
+      ],
+      [
+        96.466666676,
+        112.60000001200001
+      ]
+    ],
+    "breaks": [],
+    "note": "Position RMSE 1.36 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "frick_3",
+    "label": "Frick 3",
+    "run": "Frick 03",
+    "place": "Frick Park",
+    "conditions": "Rainy night \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "Thermal stereo disparity",
+    "frames": 559,
+    "coverage": "0:00\u20133:34 (8 intervals)",
+    "intervals": [
+      [
+        0.0,
+        16.833333330000002
+      ],
+      [
+        19.066666668,
+        93.533333344
+      ],
+      [
+        97.23333333800001,
+        99.033333334
+      ],
+      [
+        102.400000008,
+        166.23333333800002
+      ],
+      [
+        168.400000008,
+        169.69999999400002
+      ],
+      [
+        171.73333332800001,
+        189.266666672
+      ],
+      [
+        191.69999999400002,
+        192.266666672
+      ],
+      [
+        198.400000008,
+        214.200000004
+      ]
+    ],
+    "breaks": [],
+    "note": "Frick 3 derives depth from thermal stereo. The release includes the raw bag for this recording. Position RMSE 1.02 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "hawkins_1_1",
+    "label": "Hawkins 1.1",
+    "run": "Hawkins 1.1",
+    "place": "Hawkins",
+    "conditions": "Overcast daylight \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 392,
+    "coverage": "0:00\u20133:40",
+    "intervals": [
+      [
+        0.0,
+        219.865
+      ]
+    ],
+    "breaks": [],
+    "note": "Position RMSE 1.12 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "hawkins_1_2",
+    "label": "Hawkins 1.2",
+    "run": "Hawkins 1.2",
+    "place": "Hawkins",
+    "conditions": "Overcast daylight \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 420,
+    "coverage": "0:00\u20133:54",
+    "intervals": [
+      [
+        0.0,
+        233.531
+      ]
+    ],
+    "breaks": [],
+    "note": "Position RMSE 0.69 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "hawkins_2a",
+    "label": "Hawkins 2 \u00b7 A",
+    "run": "Hawkins 2 \u00b7 A",
+    "place": "Hawkins",
+    "conditions": "Overcast daylight \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 338,
+    "coverage": "0:00\u20133:33",
+    "intervals": [
+      [
+        0.268,
+        212.9
+      ]
+    ],
+    "breaks": [],
+    "note": "The two Hawkins 2 intervals are separated by 65 s and each has its own coordinate frame. Position RMSE 0.88 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "hawkins_2b",
+    "label": "Hawkins 2 \u00b7 B",
+    "run": "Hawkins 2 \u00b7 B",
+    "place": "Hawkins",
+    "conditions": "Overcast daylight \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 242,
+    "coverage": "0:00\u20132:33",
+    "intervals": [
+      [
+        0.396,
+        153.066
+      ]
+    ],
+    "breaks": [],
+    "note": "The two Hawkins 2 intervals are separated by 65 s and each has its own coordinate frame. Position RMSE 0.69 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "hawkins_3",
+    "label": "Hawkins 3",
+    "run": "Hawkins 03",
+    "place": "Hawkins",
+    "conditions": "Overcast daylight \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 457,
+    "coverage": "0:00\u20134:15",
+    "intervals": [
+      [
+        0.0,
+        255.483
+      ]
+    ],
+    "breaks": [],
+    "note": "Position RMSE 1.70 m against Faster-LIO after rigid alignment."
+  },
+  {
+    "id": "hawkins_4",
+    "label": "Hawkins 4",
+    "run": "Hawkins 04",
+    "place": "Hawkins",
+    "conditions": "Overcast daylight \u00b7 Thermal stereo",
+    "source": "Stereo visual-inertial odometry",
+    "depth": "FIReStereo LiDAR depth",
+    "frames": 276,
+    "coverage": "0:00\u20132:02",
+    "intervals": [
+      [
+        0.0,
+        122.402
+      ]
+    ],
+    "breaks": [],
+    "note": "Position RMSE 0.35 m against Faster-LIO after rigid alignment."
+  }
+]
