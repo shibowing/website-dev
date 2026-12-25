@@ -418,6 +418,11 @@ hide_hero: true
             </a>
           </span>
           <span class="link-block">
+            <a href="https://huggingface.co/datasets/JonathanGLi/Supermap" class="paper-link" target="_blank">
+              <span class="icon"><img src="/img/logos/huggingface-logo.png" alt="Hugging Face"></span><span>Dataset</span>
+            </a>
+          </span>
+          <span class="link-block">
             <a href="https://www.youtube.com/watch?v=TQjTTqEewNQ" class="paper-link" target="_blank">
               <span class="icon"><i class="fab fa-youtube"></i></span><span>Summary Video</span>
             </a>
