@@ -24,14 +24,13 @@
   link: /supermap
   link_text: "Visit the project page"
 - date: "Jul 2026"
-  tag: "Open Source"
+  tag: "SuperMap"
   text: >-
-    SuperMap is now fully open source! Code, the change-detection benchmark,
-    ablations, and the real-robot visual-language navigation pipeline are all
-    released on GitHub. Plug in any detection + segmentation stack and build
-    your own persistent semantic world model.
+    The SuperMap paper, video and interactive campus demo are public. The code
+    is not released yet. We are preparing it and will publish it in the GitHub
+    repository.
   link: https://github.com/superxslam/SuperMap
-  link_text: "Get the code on GitHub"
+  link_text: "Follow the repository on GitHub"
 - date: "2026"
   tag: "Science Robotics"
   text: >-

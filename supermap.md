@@ -414,7 +414,7 @@ hide_hero: true
           </span>
           <span class="link-block">
             <a href="https://github.com/superxslam/SuperMap" class="paper-link" target="_blank">
-              <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+              <span class="icon"><i class="fab fa-github"></i></span><span>GitHub &middot; code to follow</span>
             </a>
           </span>
           <span class="link-block">
@@ -625,8 +625,8 @@ hide_hero: true
           </div>
           <div class="insight">
             <div class="num">03</div>
-            <h4>Fully online, open-source</h4>
-            <p>High-frequency geometric SLAM fused with asynchronous open-vocabulary perception runs onboard in real time — released as a deployable baseline.</p>
+            <h4>Fully online</h4>
+            <p>High-frequency geometric SLAM fused with asynchronous open-vocabulary perception runs onboard in real time.</p>
           </div>
         </div>
 
@@ -676,8 +676,8 @@ hide_hero: true
             <p>A 4D scene graph that incorporates spatial and temporal information for each object, equipping robots with instance-level reasoning — e.g., locating moved objects, recalling past scenes.</p>
           </div>
           <div class="contrib-item">
-            <h4>Open-Source Framework</h4>
-            <p>Full release of the change-detection benchmark, comprehensive ablations, runtime profiling, and the real-robot visual–language navigation pipeline to facilitate reproducible research.</p>
+            <h4>Open-Source Framework (release pending)</h4>
+            <p>Planned release of the change-detection benchmark, comprehensive ablations, runtime profiling, and the real-robot visual–language navigation pipeline to facilitate reproducible research.</p>
           </div>
         </div>
       </div>
