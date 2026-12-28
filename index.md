@@ -16,10 +16,8 @@ hero_buttons:
     link: https://discord.com/invite/Huf2GJx32y
     icon: fab fa-discord
     color: "#5865F2"
-  - text: Join WeChat
-    link: /img/social/wechat_communities_2026.png
-    icon: fab fa-weixin
-    color: "#07C160"
+  # WeChat button hidden: its group QR code expired on September 12, 2026. To bring it back, add a new QR image,
+  # restore the button (text: Join WeChat, icon: fab fa-weixin, color: "#07C160") and remove the comment tags around the dialog.
   - text: Follow on X
     link: https://x.com/ShiboZhaoSLAM
     icon: fab fa-twitter
@@ -147,6 +145,7 @@ hero_buttons:
   }
 </style>
 
+{% comment %} Hidden until there is a new WeChat QR code.
 <dialog class="home-wechat-dialog" id="home-wechat-dialog" aria-labelledby="home-wechat-title" aria-describedby="home-wechat-description">
   <button class="home-wechat-close" type="button" id="home-wechat-close" aria-label="Close WeChat dialog" title="Close">
     <i class="fas fa-times" aria-hidden="true"></i>
@@ -196,6 +195,7 @@ hero_buttons:
     });
   });
 </script>
+{% endcomment %}
 
 <!-- CSS for VIRAL-style layout -->
 <style>
