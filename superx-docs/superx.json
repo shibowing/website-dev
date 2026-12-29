@@ -205,6 +205,7 @@ permalink: /superx-docs/superx.json
       "docs": "https://superodometry.com/superx-docs/imu-odometry.html",
       "repository": "https://github.com/superxslam/TartanIMU",
       "weights": "https://huggingface.co/Tartan-IMU/TartanIMU",
+      "blog": "https://superodometry.com/blog/imu-foundation-model/",
       "purpose": "3D body-frame velocity from an IMU alone, for cars, quadrupeds, drones and people.",
       "ros": {
         "node": null,
@@ -247,8 +248,8 @@ permalink: /superx-docs/superx.json
       },
       "example_data": [
         {
-          "name": "TartanIMU challenge data (you may need to request access)",
-          "url": "https://huggingface.co/datasets/Tartan-IMU/IROS-Tartan-IMU-Challenge"
+          "name": "TartanIMU challenge data (needs a free Kaggle account)",
+          "url": "https://www.kaggle.com/competitions/tartan-imu-challenge-iros2026/data"
         }
       ],
       "expected_output": {

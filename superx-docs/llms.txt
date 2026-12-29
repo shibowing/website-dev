@@ -22,7 +22,7 @@ Checked: 2026-12-28
 ## Packages
 
 - [Super Odometry](https://superodometry.com/superx-docs/super-odometry.html): {{ pk.so.status }}. Pose and map from lidar, with or without an IMU. ROS 2 Humble. Code: https://github.com/superxslam/SuperOdom
-- [TartanIMU](https://superodometry.com/superx-docs/imu-odometry.html): {{ pk.imu.status }}. Body-frame velocity from an IMU alone. Python and PyTorch. Code: https://github.com/superxslam/TartanIMU
+- [TartanIMU](https://superodometry.com/superx-docs/imu-odometry.html): {{ pk.imu.status }}. Body-frame velocity from an IMU alone. Python and PyTorch. Code: https://github.com/superxslam/TartanIMU. Research blog: https://superodometry.com/blog/imu-foundation-model/
 - [SuperMap](https://superodometry.com/superx-docs/supermap.html): {{ pk.supermap.status }}. A map of objects over time. {{ pk.supermap.note }}
 - [SuperX navigation](https://superodometry.com/superx-docs/navigation.html): {{ pk.nav.status }}. From a sentence to a place in the map. {{ pk.nav.note }}
 - Camera odometry: {{ pk.cmo.status }}. {{ pk.cmo.note }}

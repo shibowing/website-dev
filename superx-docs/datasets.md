@@ -18,7 +18,7 @@ links:
 | Super Odometry | [Demo bags](https://drive.google.com/drive/folders/1oA0kRFIH0_8oyD32IW1vZitfxYunzdBr) for Livox Mid-360, OS1-128 and VLP-16 |
 | Super Odometry, localization | [Demo bag with map](https://drive.google.com/drive/folders/1WOTj4j9t5LkKkdajFlj6bZcdmPcsJipz) |
 | Multi-sensor odometry | [SubT-MRS](#subt-mrs) |
-| IMU odometry | [TartanIMU challenge data](https://huggingface.co/datasets/Tartan-IMU/IROS-Tartan-IMU-Challenge). You may need to request access |
+| IMU odometry | [TartanIMU challenge data](https://www.kaggle.com/competitions/tartan-imu-challenge-iros2026/data) on Kaggle. You need a free account |
 
 ## SubT-MRS
 
@@ -50,5 +50,6 @@ Eight sequences with bags, calibration, ground-truth maps and trajectories, incl
 One model, four kinds of motion: car, legged robot, drone and human. Given one second of IMU data (200 frames), predict the mean body-frame velocity.
 
 - [Setup guide](https://superodometry.com/imuchallenge/setup/)
-- [Live data explorer](https://superodometry.com/imuchallenge/data/explorer/)
+- [Research blog: what 131 teams found out](/blog/imu-foundation-model/)
+- [Data explorer](https://superodometry.com/imuchallenge/data/explorer/)
 - [Kaggle page](https://www.kaggle.com/competitions/tartan-imu-challenge-iros2026)

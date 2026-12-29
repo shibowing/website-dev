@@ -1,0 +1,552 @@
+---
+sitemap: false
+layout: null
+permalink: /blog/imu-foundation-model/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>How far are we from an IMU foundation model?</title>
+<meta name="description" content="An open benchmark for models that feel their own motion, on wheels, on legs, in the hand and in the air. What 131 teams found out, what does not work yet, and how to test your own model.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How far are we from an IMU foundation model?">
+<meta property="og:description" content="An open benchmark for models that feel their own motion, on wheels, on legs, in the hand and in the air. What 131 teams found out, what does not work yet, and how to test your own model.">
+<meta property="og:url" content="https://superodometry.com/blog/imu-foundation-model/">
+<meta property="og:image" content="https://superodometry.com/blog/imu-foundation-model/assets/media/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://superodometry.com/assets/css/app.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,600,700|Noto+Sans:400,500,600,700">
+<link rel="stylesheet" href="assets/blog.css">
+<script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+</head>
+<body>
+<nav class="navbar is-primary " >
+    <div class="container">
+        <div class="navbar-brand">
+            <a href="https://superodometry.com/" class="navbar-item navbar-logo navbar-logo--superx">
+                <img src="https://superodometry.com/img/logos/superx-wordmark-white.png" alt="SuperX" class="navbar-superx-wordmark">
+            </a>
+<div class="navbar-item site-navbar-socials site-navbar-socials--compact" aria-label="Follow us on social media">
+  <a
+    class="site-navbar-social-link site-navbar-social-link--twitter"
+    href="https://x.com/ShiboZhaoSLAM"
+    target="_blank"
+    rel="noopener"
+    aria-label="Follow us on Twitter"
+    title="Follow us on Twitter"
+  >
+    <i class="fab fa-twitter" aria-hidden="true"></i>
+  </a>
+  <a
+    class="site-navbar-social-link site-navbar-social-link--rednote"
+    href="https://www.xiaohongshu.com/user/profile/6466589d000000001f032fbc"
+    target="_blank"
+    rel="noopener"
+    aria-label="Follow us on RedNote"
+    title="Follow us on RedNote"
+  >
+    <img src="https://superodometry.com/img/logos/rednote-logo.png" alt="" aria-hidden="true">
+  </a>
+  <a
+    class="site-navbar-social-link site-navbar-social-link--discord"
+    href="https://discord.com/invite/Huf2GJx32y"
+    target="_blank"
+    rel="noopener"
+    aria-label="Join Discord"
+    title="Join Discord"
+  >
+    <i class="fab fa-discord" aria-hidden="true"></i>
+  </a>
+</div>
+            <a href="https://theairlab.org/" class="navbar-item navbar-airlab navbar-airlab--compact" target="_blank" rel="noopener" aria-label="CMU AirLab">
+                <img src="https://superodometry.com/img/logos/StackedInvert.png" alt="CMU AirLab">
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu" id="navMenu">
+            <div class="navbar-start">
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a href="https://superodometry.com/" class="navbar-link ">Super Odometry</a>
+                        <div class="navbar-dropdown">
+                            <a href="https://superodometry.com/" class="navbar-item ">Home</a>
+                            <a href="https://superodometry.com/superodom_v1" class="navbar-item ">SuperOdomV1</a>
+                        </div>
+                    </div>
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a href="https://superodometry.com/interoception/" class="navbar-link ">Workshop</a>
+                        <div class="navbar-dropdown">
+                            <a href="https://superodometry.com/interoception/" class="navbar-item ">IROS'26 Workshop</a>
+                            <a href="https://superodometry.com/iccv23" class="navbar-item ">ICCV Workshop</a>
+                        </div>
+                    </div>
+                    <a href="https://superodometry.com/imuchallenge" class="navbar-item ">IMU Odometry Challenge</a>
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a href="https://superodometry.com/datasets" class="navbar-link ">ICCV SLAM Challenge</a>
+                        <div class="navbar-dropdown">
+                            <a href="https://superodometry.com/iccv23_challenge_VI" class="navbar-item ">Visual Inertial Track</a>
+                            <a href="https://superodometry.com/iccv23_challenge_LiI" class="navbar-item ">LiDAR Inertial Track</a>
+                            <a href="https://superodometry.com/iccv23_challenge_Mul" class="navbar-item ">Sensor Fusion Track</a>
+                        </div>
+                    </div>
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a href="https://superodometry.com/research/" class="navbar-link">Research</a>
+                        <div class="navbar-dropdown">
+                            <a href="https://superodometry.com/research/" class="navbar-item">All Research</a>
+                            <a href="https://superodometry.com/tartanimu" class="navbar-item ">TartanIMU</a>
+                            <a href="https://superodometry.com/superloc" class="navbar-item ">SuperLoc</a>
+                            <a href="https://superodometry.com/tptio" class="navbar-item ">TP-TIO</a>
+                            <a href="https://superodometry.com/supermap" class="navbar-item ">SuperMap</a>
+                        </div>
+                    </div>
+                    <a href="https://superodometry.com/team" class="navbar-item ">Team</a>
+            </div>
+            <div class="navbar-end">
+<div class="navbar-item site-navbar-socials site-navbar-socials--main" aria-label="Follow us on social media">
+  <a
+    class="site-navbar-social-link site-navbar-social-link--twitter"
+    href="https://x.com/ShiboZhaoSLAM"
+    target="_blank"
+    rel="noopener"
+    aria-label="Follow us on Twitter"
+    title="Follow us on Twitter"
+  >
+    <i class="fab fa-twitter" aria-hidden="true"></i>
+  </a>
+  <a
+    class="site-navbar-social-link site-navbar-social-link--rednote"
+    href="https://www.xiaohongshu.com/user/profile/6466589d000000001f032fbc"
+    target="_blank"
+    rel="noopener"
+    aria-label="Follow us on RedNote"
+    title="Follow us on RedNote"
+  >
+    <img src="https://superodometry.com/img/logos/rednote-logo.png" alt="" aria-hidden="true">
+  </a>
+  <a
+    class="site-navbar-social-link site-navbar-social-link--discord"
+    href="https://discord.com/invite/Huf2GJx32y"
+    target="_blank"
+    rel="noopener"
+    aria-label="Join Discord"
+    title="Join Discord"
+  >
+    <i class="fab fa-discord" aria-hidden="true"></i>
+  </a>
+</div>
+                <a href="https://theairlab.org/" class="navbar-item navbar-airlab navbar-airlab--full" target="_blank" rel="noopener" aria-label="CMU AirLab">
+                    <img src="https://superodometry.com/img/logos/StackedInvert.png" alt="CMU AirLab">
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+<main class="bp" lang="en">
+<header class="cover">
+  <video id="cover-video" muted loop playsinline poster="assets/media/cover_poster.jpg" aria-hidden="true" tabindex="-1" data-src="assets/media/cover_"></video>
+  <span class="corner" style="--c:var(--car)">Wheeled robot</span>
+  <span class="corner" style="--c:var(--handheld)">Handheld sensor</span>
+  <span class="corner" style="--c:var(--quadruped)">Legged robot</span>
+  <span class="corner" style="--c:var(--aerial)">Drone</span>
+  <div class="headline">
+    <h1>How far are we from an IMU&nbsp;foundation&nbsp;model?</h1>
+    <span class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <p>Lessons from the TartanIMU Challenge</p>
+  </div>
+  <div class="note"><button type="button" id="cover-pause" aria-label="Pause the video"></button><span>Twelve recordings from the training data, replayed in real time</span></div>
+</header>
+
+<section class="bp-night">
+
+<p class="meta"><span>December 29, 2026</span><span>17 min read</span><a href="#yours">Test your own model</a></p>
+
+<h2 class="chapter" id="benchmark">One test for everyone</h2>
+
+<p class="lead">Almost every robot carries a small motion sensor, an IMU, like the one that tells your phone which way is up. Could one model read it on every robot, and tell how fast the robot is moving and in which direction? That would be an IMU foundation model. Many labs have taken first steps, ours included. But each tested its model on its own data, so nobody could compare them.</p>
+
+<p class="lead">So we built one test for everyone, the <a href="https://superodometry.com/imuchallenge/">TartanIMU Challenge</a>, and opened it in the summer of 2026.</p>
+
+<figure class="full arena" id="exam">
+  <div class="stage"><canvas class="space" role="img" aria-label="Threads of light, one for each of the 564 recordings, form a wheeled robot, a person with a sensor, a legged robot and a drone. A plane of light passes over them and leaves only their signals. The signals run through one network, and four paths come out. Then the true paths appear next to them."></canvas><div class="said stack"><p class=on><b><output>564</output> recordings, <output>37.9</output> hours</b><span>Every thread of light is one recording. 475 of them come with the answers, for a model to learn from. The white ones are the test.</span></p><p><b>The test shows only the signal</b><span>What was moving, how fast and where to: all of that is taken away. What is left is what the sensor felt.</span></p><p><b>One model for all four</b><span>Second by second, it has to say how fast it is moving and in which direction. Nobody tells it what it is riding on.</span></p><p><b>Then we uncover the answers</b><span>White is where each one really went. The smaller the gap, the better the score.</span></p></div><span class="spot" style="--c:var(--car)"><b>56</b> on wheels</span><span class="spot" style="--c:var(--handheld)"><b>33</b> in the hand</span><span class="spot" style="--c:var(--quadruped)"><b>49</b> on legs</span><span class="spot" style="--c:var(--aerial)"><b>337</b> in the air</span><span class="spot"><b>89</b> for the test</span><span class="spot" style="--c:var(--car)"><b>5</b> cm/s off</span><span class="spot" style="--c:var(--handheld)"><b>20</b> cm/s off</span><span class="spot" style="--c:var(--quadruped)"><b>9</b> cm/s off</span><span class="spot" style="--c:var(--aerial)"><b>17</b> cm/s off</span><div class="desk"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span role="group" class="reel"><button type="button" aria-pressed="true">Recordings</button><button type="button" aria-pressed="false">Signal</button><button type="button" aria-pressed="false">Model</button><button type="button" aria-pressed="false">Answer</button></span></div></div>
+  <figcaption>The threads have their true proportions, from 12 seconds to more than an hour; those of the test are drawn with their average length. Signals and paths are 12 seconds of real recordings that our own test model did not train on; the numbers at the end are its average velocity errors. Each path has its own scale, and the robots are 3D models. Drag to turn it.</figcaption>
+</figure>
+
+<p>The rule is strict: one model with one set of weights for all four, and no label that says where a recording comes from. In the end, every model gets one score. It puts two errors together: how wrong the speed is, second by second, and how far the path strays within 20 meters. Each of the four kinds of motion counts for a quarter, so nobody can win by being good on wheels alone.</p>
+
+<h3>What it is for</h3>
+
+<p>Image recognition has had ImageNet, and self-driving cars have had KITTI: shared tests, where every new model gets the same data and is scored in the same way, so everyone can see what works. For models that feel motion on several kinds of robots there was, as far as we know, nothing like it. Our benchmark has three purposes.</p>
+
+<ul class="wide short jobs">
+  <li><svg class="pict compare" aria-hidden="true" viewBox="0 0 260 86"><path class="line" d="M20 6V80"/><g class="grow"><path class="bar" style="--c:#8A909B" d="M20 24H176"/></g><g class="grow late"><path class="bar" style="--c:var(--accent)" d="M20 62H104"/></g><path class="ghost" d="M104 6V80"/></svg><b>Compare fairly.</b> Same recordings, same rules, same yardstick. Two models from two labs can finally be put side by side.</li>
+  <li><svg class="pict change" aria-hidden="true" viewBox="0 0 260 86"><rect class="slot" x="16" y="24" width="78" height="38" rx="19"/><circle class="knob" cx="75" cy="43" r="13"/><path class="way" d="M112 43H146"/><path class="run late" style="--c:var(--accent)" pathLength="100" d="M112 43H146"/><path class="ring" d="M166 70A38 38 0 0 1 242 70"/><path class="fill" pathLength="100" d="M166 70A38 38 0 0 1 242 70"/><path class="needle" d="M204 70V42"/><circle class="ink" cx="204" cy="70" r="5"/></svg><b>Find out what works.</b> Change one thing, take the test again, and see if the score moves. Most of what you read below was found this way.</li>
+  <li><svg class="pict missing" aria-hidden="true" viewBox="0 0 260 86"><g class="disk d1"><rect class="full" style="--c:var(--car)" x="14" y="18" width="50" height="50" rx="9"/></g><g class="disk d2"><rect class="full" style="--c:var(--handheld)" x="75" y="18" width="50" height="50" rx="9"/></g><g class="disk d3"><rect class="full" style="--c:var(--quadruped)" x="136" y="18" width="50" height="50" rx="9"/></g><rect class="ghost" x="198" y="19" width="48" height="48" rx="9"/><g class="answer"><path class="query" d="M214 37a8 8 0 1 1 12 7c-3 1.800-4 3.200-4 6"/><circle class="ink" cx="222" cy="57" r="2.400"/></g></svg><b>Show what is missing.</b> Where every model fails, new data and new ideas are needed most.</li>
+</ul>
+
+<h3>131 teams took it on</h3>
+
+<p>This is how far they came. 100% is the error of a model that always answers “not moving”. 0% would be perfect.</p>
+
+<figure class="full arena" id="field">
+  <div class="stage"><canvas class="space" role="img" aria-label="131 comets, one for each team, fly from an error of 100% towards a ring at 0%. Each one stops at the score of its team. Most stop between 55% and 20%, the best one at 16%. Nobody reaches the ring."></canvas><div class="said"><p class="count"><output>100</output>%</p><p class="stack going"><span class="on"><output>131</output> teams still going</span><span>about place <output>1</output> of 132</span><span>the best score so far</span></p><p class="stack told"><span data-from="100" class="on">Always answering “not moving” is an error of 100%. This is where everybody starts.</span><span data-from="100" data-own>It has learned nothing yet. Always answering “not moving” is just as good.</span><span data-from="98">Ahead is the gate of Tartan IMU, our earlier model. That one was told which platform it was on.</span><span data-from="98" data-own>It has learned something, but Tartan IMU, our earlier model, is still ahead.</span><span data-from="53.80">Past Tartan IMU. About nine out of ten teams make it through, and nobody tells them the platform.</span><span data-from="53.80" data-own>It beats Tartan IMU, although that one is told which platform it is on.</span><span data-from="27.52">Now they reach the ten awarded teams, in orange. These end between 16 and 28%.</span><span data-from="27.52" data-own>It is level with the ten awarded models. This is where the field stands today.</span><span data-from="16.01">Nobody has been any further. The ring, no error at all, is still a long way off.</span><span data-from="16.01" data-own>It beats every model so far. Please write to us.</span></p></div><span class="spot" style="--c:var(--ink)"><b>100%</b> always “not moving”</span><span class="spot" style="--c:var(--ink)"><b>54%</b> Tartan IMU, our earlier model</span><span class="spot" style="--c:var(--hot)"><b>16 to 28%</b> ten awarded teams</span><span class="spot" style="--c:var(--gold)"><b>0%</b> no error</span><span class="spot mark">75%</span><span class="spot mark">50%</span><span class="spot mark">25%</span><span class="spot"><b>Your model</b></span><div class="desk"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><label for="mine">Your model</label><input id="mine" type="range" min="0" max="100" step="0.5" value="0"></div></div>
+  <figcaption>Every comet is one team and stops at its final score. The brighter it is, the more often the team tried. For the ten awarded teams, this is the score on the whole test; for the others, it is put together from the scores that Kaggle shows for its two halves. Move the slider to see where a model of your own would stand, or drag to turn it.</figcaption>
+</figure>
+
+<p>This is also what we mean by “how far”. The distance to an IMU foundation model used to be a feeling. Now part of it can be measured.</p>
+
+<ul class="wide tiles"><li><b>131</b> teams</li><li><b>2,306</b> entries</li><li><b>4</b> kinds of motion</li><li><b>1</b> model for all</li></ul>
+
+<p>The ten awarded teams wrote detailed reports on what they had built. None of them needed a big computer: each model was trained on a single graphics card, most of them in a few hours.</p>
+
+<p>Afterwards we tested the most important ideas again ourselves, under equal conditions. We trained every version five times, and we call one version better only if all five of its runs beat all five runs of the other.</p>
+
+<h2>The short answer</h2>
+
+<ul class="wide short" aria-label="What the benchmark has shown">
+  <li><svg class="pict all" aria-hidden="true" viewBox="0 0 260 86"><g style="--c:var(--car)"><path class="way" d="M26 10C70 10 72 43 104 43"/><path class="run" pathLength="100" d="M26 10C70 10 72 43 104 43"/><circle class="own" cx="18" cy="10" r="8"/></g><g style="--c:var(--handheld)"><path class="way" d="M26 32C70 32 72 43 104 43"/><path class="run" pathLength="100" d="M26 32C70 32 72 43 104 43"/><circle class="own" cx="18" cy="32" r="8"/></g><g style="--c:var(--quadruped)"><path class="way" d="M26 54C70 54 72 43 104 43"/><path class="run" pathLength="100" d="M26 54C70 54 72 43 104 43"/><circle class="own" cx="18" cy="54" r="8"/></g><g style="--c:var(--aerial)"><path class="way" d="M26 76C70 76 72 43 104 43"/><path class="run" pathLength="100" d="M26 76C70 76 72 43 104 43"/><circle class="own" cx="18" cy="76" r="8"/></g><g style="--c:var(--car)"><path class="way" d="M156 43C188 43 190 10 226 10"/><path class="run late" pathLength="100" d="M156 43C188 43 190 10 226 10"/><path class="tip" d="M226 3L240 10L226 17Z"/></g><g style="--c:var(--handheld)"><path class="way" d="M156 43C188 43 190 32 226 32"/><path class="run late" pathLength="100" d="M156 43C188 43 190 32 226 32"/><path class="tip" d="M226 25L240 32L226 39Z"/></g><g style="--c:var(--quadruped)"><path class="way" d="M156 43C188 43 190 54 226 54"/><path class="run late" pathLength="100" d="M156 43C188 43 190 54 226 54"/><path class="tip" d="M226 47L240 54L226 61Z"/></g><g style="--c:var(--aerial)"><path class="way" d="M156 43C188 43 190 76 226 76"/><path class="run late" pathLength="100" d="M156 43C188 43 190 76 226 76"/><path class="tip" d="M226 69L240 76L226 83Z"/></g><rect class="ink core" x="100" y="16" width="60" height="54" rx="12"/></svg><b>One model can handle all four.</b> On wheels, on legs, in the hand or in the air: nobody tells it which, and the best entry is off by only 12 centimeters per second.</li>
+  <li><svg class="pict scale" aria-hidden="true" viewBox="0 0 260 96"><path class="line" d="M130 18V88M104 88H156"/><g class="beam"><path class="line" d="M56 18H204"/><g class="pan left"><path class="line" d="M56 18L26 62M56 18L86 62"/><path class="ink" d="M20 62h72c-4 8-14 10-36 10s-32-2-36-10z"/><g class="net"><path d="M38 30L56 24M38 30L56 36M38 30L56 48M38 30L56 58M38 42L56 24M38 42L56 36M38 42L56 48M38 42L56 58M38 54L56 24M38 54L56 36M38 54L56 48M38 54L56 58M56 24L74 30M56 24L74 42M56 24L74 54M56 36L74 30M56 36L74 42M56 36L74 54M56 48L74 30M56 48L74 42M56 48L74 54M56 58L74 30M56 58L74 42M56 58L74 54"/><circle cx="38" cy="30" r="3.4"/><circle cx="38" cy="42" r="3.4"/><circle cx="38" cy="54" r="3.4"/><circle cx="56" cy="24" r="3.4"/><circle cx="56" cy="36" r="3.4"/><circle cx="56" cy="48" r="3.4"/><circle cx="56" cy="58" r="3.4"/><circle cx="74" cy="30" r="3.4"/><circle cx="74" cy="42" r="3.4"/><circle cx="74" cy="54" r="3.4"/></g></g><g class="pan right"><path class="line" d="M204 18L174 62M204 18L234 62"/><path class="ink" d="M168 62h72c-4 8-14 10-36 10s-32-2-36-10z"/><g class="disk d1"><path class="fillc" d="M189 49v8c0 3 6.7 5 15 5s15-2 15-5v-8z"/><ellipse class="lid" cx="204" cy="49" rx="15" ry="5"/></g><g class="disk d2"><path class="fillc" d="M189 38v8c0 3 6.7 5 15 5s15-2 15-5v-8z"/><ellipse class="lid" cx="204" cy="38" rx="15" ry="5"/></g><g class="disk d3"><path class="fillc" d="M189 27v8c0 3 6.7 5 15 5s15-2 15-5v-8z"/><ellipse class="lid" cx="204" cy="27" rx="15" ry="5"/></g></g></g><circle class="ink" cx="130" cy="18" r="6"/></svg><b>Good data beats a big network.</b> A network ten times larger did not help. Getting more out of the same recordings did, and where the data ran out, physics stepped in.</li>
+  <li><svg class="pict unknown" aria-hidden="true" viewBox="0 0 260 86"><path class="way" d="M44 43H104"/><path class="run gray" pathLength="100" d="M44 43H104"/><circle class="ghost" cx="24" cy="43" r="17"/><path class="query" d="M18.5 38.500a5.800 5.800 0 1 1 8.600 5c-2 1.200-3 2.300-3 4.800M24.100 53.400v.1"/><rect class="ink core" x="100" y="16" width="60" height="54" rx="12"/><g class="swing"><path class="line" d="M170 43H214"/><path class="ink" d="M212 36L226 43L212 50Z"/></g><path class="query answer" d="M204.5 36.500a8.5 8.5 0 1 1 12.600 7.400c-3 1.800-4.300 3.400-4.300 7M212.800 59v.1"/></svg><b>A new kind of robot still defeats it.</b> There, it is mostly no better than always answering “not moving”.</li>
+</ul>
+
+<h2>Meet the sensor</h2>
+
+<p>What does such a model have to work with? An inertial measurement unit, or IMU, measures acceleration and rotation, hundreds of times a second, and nothing else. No picture, no map, no speed.</p>
+
+<p>The trouble starts with a detail that sounds harmless: where the sensor sits. Every robot builder picks another place and another angle, and a model gets used to the way its sensor is mounted, just as you get used to your own glasses. So we turned the sensor and tested the model again.</p>
+
+</section>
+
+<figure class="vast film mount" id="turn">
+  <div class="stage"><video muted loop playsinline preload="none" poster="assets/media/mount.jpg" data-src="assets/media/mount" data-hevc role="img" aria-label="An orange motion sensor on a walking four-legged robot. It is shown in four places: on the back, on the neck, on the side and on a leg. Then the one on the back turns in steps up to 90 degrees."></video><div class="over">
+    <p><b>What the sensor reports</b></p><canvas aria-hidden="true"></canvas><p class="key"><i></i>gravity</p>
+  </div></div>
+  <div class="dials"><div><label for="angle">Turn the sensor by <output></output></label><div class="clock"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><div class="ticks"><input id="angle" type="range" min="0" max="4" step="1" value="0" data-angles="0,10,20,45,90"><p><span>0°</span><span>10°</span><span>20°</span><span>45°</span><span>90°</span></p></div></div></div><div><p class="note">Error score. 100% = always answering “not moving”</p><div class="plain" data-v="43,53,68,92,103"><span>never practiced turns</span><div class="track"><i></i></div><b></b></div><div class="practiced" data-v="41,42,43,48,73"><span>practiced with random turns</span><div class="track"><i></i></div><b></b></div></div></div>
+  <figcaption>The sensor is an Xsens MTi-100, one of the two types on our robots, modeled after the maker’s drawing and photos. The robot is a Unitree Go1. The curves are a real recording from a legged robot, turned by the same angle, not synchronized with the walk. The scores are averages over all four kinds of motion.</figcaption>
+</figure>
+
+<p>The dog walks on as before. But when the sensor turns, gravity moves from one channel into another, and the same walk looks like something else. A model that has never practiced this is soon lost: at 20 degrees its error has grown by more than half, and at 90 degrees it is no better than always answering “not moving”.</p>
+
+<p>The cure is practice. A model trained on randomly turned signals hardly notices 20 degrees.</p>
+
+<h2>Four ways to move</h2>
+
+<p>An IMU cannot see whether it rides on wheels, on legs, in a hand or on a drone. Can its signal tell?</p>
+
+<p>We took 6,055 seconds from our training data and let a computer sort them by likeness. Nobody told it where a second came from.</p>
+
+<figure class="vast map" id="map">
+  <div class="stage"><canvas class="space" role="img" aria-label="A map of 6,055 dots. Colored by platform, the dots form separate regions: wheeled robot, handheld sensor, legged robot and drone. Raised to their true speed, the dots form hills."></canvas><button type="button" class="name" style="--c:var(--car-text)">Wheeled robot</button><button type="button" class="name" style="--c:var(--handheld-text)">Handheld sensor</button><button type="button" class="name" style="--c:var(--quadruped-text)">Legged robot</button><button type="button" class="name" style="--c:var(--aerial-text)">Drone</button><p class="tally"><b></b> seconds</p><i class="ring">5 m/s</i><i class="ring">10 m/s</i></div><div class="guide"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span role="group"><button type="button" aria-pressed="false">Only the signal</button><button type="button" aria-pressed="true">Who is who</button><button type="button" aria-pressed="false">How fast</button></span><p class="stack says"><span class="">Each dot is one second. Seconds that look alike sit close together.</span><span class="on">The same dots, now with the answer. Nobody had given it to the computer.</span><span class="">Each dot rises to its true speed, up to 11 meters per second. Neighbors mostly share it.</span></p></div>
+  <figcaption>Drag the picture to turn it. Tap a name to single out one platform.</figcaption>
+</figure>
+
+<p>The four kinds of motion mostly separate on their own. Take a new second, find the ones most like it, and you name the right platform 95 times out of 100. So nobody has to tell a model what it is riding on. It can hear it in the signal.</p>
+
+<p>And there is a second message in the map. Seconds that look alike mostly move at a similar speed, too. A little of the speed can be heard as well.</p>
+
+<p>These are the four. They could hardly move more differently:</p>
+
+<figure class="wide clips">
+  <div>
+    <div class="clip"><video muted loop playsinline preload="none" poster="assets/media/car.jpg" aria-label="A small wheeled robot drives down a corridor"><source src="assets/media/car.mp4" type="video/mp4"></video><span>On wheels</span></div>
+    <div class="clip"><video muted loop playsinline preload="none" poster="assets/media/handheld.jpg" aria-label="A person carries a sensor through a cave"><source src="assets/media/handheld.mp4" type="video/mp4"></video><span>In the hand</span></div>
+    <div class="clip"><video muted loop playsinline preload="none" poster="assets/media/quadruped.jpg" aria-label="A four-legged robot climbs stairs"><source src="assets/media/quadruped.mp4" type="video/mp4"></video><span>On legs</span></div>
+    <div class="clip"><video muted loop playsinline preload="none" poster="assets/media/aerial.jpg" aria-label="View from a racing drone"><source src="assets/media/aerial.mp4" type="video/mp4"></video><span>In the air</span></div>
+  </div>
+  <figcaption>The line in each clip is real signal from the same kind of platform. It is not synchronized with the picture, and some clips run at double speed.</figcaption>
+</figure>
+
+<h2>What the sensor cannot feel</h2>
+
+<p>Close your eyes in a moving car. You feel it pull away, turn and brake. But on a smooth, straight road at a steady speed, you feel nothing. At 30, at 100 or parked, it is all the same.</p>
+
+<p>An IMU has the same blind spot. In every other way it is a dream of a sensor: cheap, light and fast. It works in the dark, where cameras see nothing, and in smoke and dust, where lidar struggles too. A robot that could find its way with this sensor alone would keep going when it can see nothing at all. But it does not measure speed.</p>
+
+<p>You could add up its readings: acceleration adds up to speed, and speed adds up to distance. Here is what happens when a small wheeled robot does that for one minute.</p>
+
+<figure class="vast film" id="drift">
+  <div class="stage"><video muted loop playsinline preload="none" poster="assets/media/drive.jpg" data-src="assets/media/drive" data-hevc role="img" aria-label="A wheeled robot drives for one minute. A red copy of it follows the path that comes from adding up the sensor readings. It slides away at once, and after one minute the two are 38 meters apart."></video><div class="over">
+    <p class="big"><output>0.0</output> <span>m off</span></p>
+    <p class="key"><i style="--c:#33363D"></i>where the robot went</p>
+    <p class="key"><i style="--c:var(--aerial)"></i>adding up the readings</p>
+  </div></div>
+  <div class="clock"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><input type="range" min="0" max="60" step="0.1" value="0" aria-label="Time"><span>1 min</span></div>
+  <figcaption>One minute of a real recording: the black robot drives its recorded path, the red one follows the sum. Both start at the same place and speed, and the sum always knows which way the robot is facing. Only the robots are models, drawn larger as the picture zooms out.</figcaption>
+</figure>
+
+<h3>Why the sum runs away</h3>
+
+<p>The sensor is a good one, and the adding up is done correctly. It still goes wrong, because three small errors grow and grow:</p>
+
+<ul class="wide short jobs">
+  <li><svg class="pict offset" aria-hidden="true" viewBox="0 0 260 86"><path class="line" d="M34 56H226M50 56V46M70 56V46M90 56V46M110 56V46M150 56V46M170 56V46M190 56V46M210 56V46M130 56V32"/><ellipse class="line" cx="130" cy="17" rx="6" ry="8.500"/><g class="settle"><path class="fillc" d="M139 60l10 18h-20z"/></g></svg><b>The zero is never quite zero.</b> Even at rest, the sensor reports a tiny push. On our wheeled robot it is typically a four-hundredth of gravity. After a minute, that alone makes about 40 meters. <em>Bias: b · t² / 2</em></li>
+  <li><svg class="pict leak" aria-hidden="true" viewBox="0 0 260 86"><path class="ghost" d="M130 24V76"/><g class="tilt"><path class="line" d="M130 24V72"/><path class="ink" d="M123 68H137L130 82Z"/><rect class="ink" x="104" y="8" width="52" height="28" rx="6"/><circle class="warm" cx="146" cy="16" r="3"/></g><g class="side"><path class="bar" style="--c:var(--accent);stroke-width:5" d="M104 80H122"/><path class="fillc" d="M120 72L134 80L120 88Z"/></g></svg><b>Gravity leaks in.</b> The sensor feels gravity and motion as one. If it is wrong by a single degree about where down is, a bit of gravity looks like motion. After a minute: about 300 meters. <em>Tilt error: g · θ · t² / 2</em></li>
+  <li><svg class="pict runaway" aria-hidden="true" viewBox="0 0 260 86"><path class="line" d="M20 14H240"/><path class="ghost g1" d="M96 14V20"/><path class="ghost g2" d="M150 14V32"/><path class="ghost g3" d="M202 14V56"/><path class="fill" pathLength="100" d="M20 14C104 14 172 22 238 82"/><circle class="ink" cx="20" cy="14" r="6"/></svg><b>One error feeds the next.</b> To know where down is, you have to add up the turning, and that drifts as well. A hundredth of a degree per second is enough for another 60 meters. <em>Gyroscope drift: g · ω · t³ / 6</em></li>
+</ul>
+
+<p>In the formulas, b is the false push, g is gravity, θ is the wrong angle, ω is the drift of the turning, and t is the time. After one minute, t² is 3,600 and t³ is 216,000. That is how tiny errors become so large.</p>
+
+<p>The film was even kind to the sum. It told it at every moment which way the robot was facing, so most of what you saw is the first error alone. And it was not a bad minute. On wheels, the sum is typically 45 meters off after a minute, on legs 90, and in the hand 265.</p>
+
+<h3>A rule for every robot</h3>
+
+<p>Engineers have an answer to this, and it has worked for decades: rules. A wheel does not slide sideways. A foot on the ground stands still. A drone that leans gets pushed by the air. A Kalman filter compares the sum with such rules all the time and pulls it back when the two disagree.</p>
+
+<p>That works as long as the rules are true. We built one such filter for each kind of robot, and then sent every filter out on all four.</p>
+
+<figure class="vast" id="rules">
+  <div class="stage"><canvas class="space" data-smooth role="img" aria-label="Four towers, one for each platform, with a robot on top. A tower is as high as the error. With the filter that was made for a platform, its own tower is low and others grow through a net that hangs at 100%. With one network, all four stay far below the net."></canvas><p class="tower" style="--c:var(--car-text)"><b></b>Wheeled robot</p><p class="tower" style="--c:var(--handheld-text)"><b></b>Handheld sensor</p><p class="tower" style="--c:var(--quadruped-text)"><b></b>Legged robot</p><p class="tower" style="--c:var(--aerial-text)"><b></b>Drone</p><i class="ring">100% = always answering “not moving”</i></div><div class="choice"><p><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><b>The filter made for</b><span role="group" aria-label="The filter made for"><button type="button" aria-pressed="true">wheels</button><button type="button" aria-pressed="false">the hand</button><button type="button" aria-pressed="false">legs</button><button type="button" aria-pressed="false">the air</button><button type="button" aria-pressed="false">One network</button></span></p><p class="stack says"><span class="on">On wheels its rule holds. In the hand and in the air, nothing rolls.</span><span class="">A hand moves as it likes. Even at home, the rules we found hardly help.</span><span class="">A foot that stands still tells a lot. But only if there is a foot.</span><span class="">The air pushes a leaning drone. Nothing else flies, and there the towers grow out of the picture.</span><span class="">One network for all four, and nobody told it which one is which.</span></p></div>
+  <figcaption>The higher the tower, the larger the error; red is what lies above 100%. The plate marks the robot that a filter was made for. The filters get only the signal of the sensor, just as the network does. They are our own simple versions, tuned on the training recordings; a specialist could get more out of each at home. All were tested on the same recordings, which none of them had seen. Drag to turn it.</figcaption>
+  <details class="numbers"><summary>All numbers of this figure</summary><div><table><thead><tr><th scope="col">Error, %</th><th scope="col">On wheels</th><th scope="col">In the hand</th><th scope="col">On legs</th><th scope="col">In the air</th></tr></thead><tbody><tr><th scope="row">Filter made for wheels</th><td>17</td><td>198</td><td>39</td><td>157</td></tr><tr><th scope="row">Filter made for the hand</th><td>81</td><td>97</td><td>69</td><td>88</td></tr><tr><th scope="row">Filter made for legs</th><td>45</td><td>121</td><td>25</td><td>92</td></tr><tr><th scope="row">Filter made for the air</th><td>335</td><td>16,015</td><td>267</td><td>41</td></tr><tr><th scope="row">One network</th><td>18</td><td>38</td><td>15</td><td>31</td></tr></tbody></table></div></details>
+</figure>
+
+<section class="bp-night">
+
+<p>At home, three of the four do their job, and on wheels the filter even keeps up with our small network. Away from home, half of the results are worse than always answering “not moving”. And somebody has to say which robot it is. Now think of a robot that drives, then climbs, then is picked up and carried. It would need every rule, and a referee who picks the right one at every moment.</p>
+
+<p>Experience goes further than rules. If you know cars, you can guess the speed from the way the car sways and shakes, without being able to say how. A neural network can learn the same thing from recorded motion, and then the errors shrink to a few meters. Most of these networks know only one kind of robot, though. Train one on a car, put it on a drone, and it is lost. It has to learn from all of them, like the network behind the last button above. Nobody tells it which robot it is on, and yet its error stays below 40% on every one.</p>
+
+<p>Language and vision started that way too, with a small model for every task. Then came foundation models, which handle many. An IMU foundation model would be one model for every robot that carries the sensor, wherever it is mounted, even for robots it has never met. How far away is that?</p>
+
+<h2 class="chapter" id="reading">How a model reads motion</h2>
+
+<p class="lead">A language model reads words. A motion model gets six numbers, two hundred times a second: three for the push, three for the turning. Somewhere in there is the speed. Where?</p>
+
+<h3>Every motion has its own rhythm</h3>
+
+<p>A drone leans for seconds. A person takes two steps a second. Wheels rattle fifty times a second and faster. The sensor feels all of this at once, in one trembling line.</p>
+
+<p>A prism splits white light into its colors, from slow waves to fast ones. We did the same with the signal. Then we let a small model hear more and more of it, the slowest part first, and watched its error.</p>
+
+<figure class="full arena" id="prism">
+  <div class="stage"><canvas class="space" role="img" aria-label="A white beam, the signal of the sensor, enters a prism of light and leaves it as eight colored ribbons, from slow to fast. While a model hears more and more of the ribbons, its error falls."></canvas><div class="said"><p class="count"><output>100</output>%</p><p class="going" data-text="error {}, hearing everything up to {}&nbsp;Hz"></p><p class="stack told"><span class="on">The slowest ribbon does most of the work, and every one up to 16&nbsp;Hz adds a little.</span><span class="">It is the steps of the person, up to 2&nbsp;Hz. They cut the error almost in half.</span><span class="">It is the footfalls, 2 to 8 times a second. They cut the error in half.</span><span class="">Almost everything is in the slowest ribbon: how the drone leans, and how the air pushes back.</span></p></div><span class="spot band"><i>0–</i>0.5<i> Hz</i><b></b></span><span class="spot band"><i>0.5–</i>1<i> Hz</i><b></b></span><span class="spot band"><i>1–</i>2<i> Hz</i><b></b></span><span class="spot band"><i>2–</i>4<i> Hz</i><b></b></span><span class="spot band"><i>4–</i>8<i> Hz</i><b></b></span><span class="spot band"><i>8–</i>16<i> Hz</i><b></b></span><span class="spot band"><i>16–</i>32<i> Hz</i><b></b></span><span class="spot band"><i>32–</i>100<i> Hz</i><b></b></span><div class="desk"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span role="group" class="reel"><button type="button" aria-pressed="true">On wheels</button><button type="button" aria-pressed="false">In the hand</button><button type="button" aria-pressed="false">On legs</button><button type="button" aria-pressed="false">In the air</button></span><span class="upto"><label for="pitch">Hears up to <output>0.5 Hz</output></label><input id="pitch" type="range" min="0" max="7" step="1" value="0"></span></div></div>
+  <figcaption>Real up-and-down acceleration, about four times slower. Each ribbon is one range of pitch, in hertz, which means times per second. The higher the wave, the stronger that part of the signal; the brighter the ribbon, the more it helps. The numbers at the ends say how much the error changed when the ribbon was added. This is a very small model, trained again for each step and tested on recordings it had not seen. 100% = always answering “not moving”. Drag to turn it.</figcaption>
+</figure>
+<div class="aside"><details class="numbers"><summary>All numbers of this figure</summary><div><table><thead><tr><th scope="col">Error in %, hearing up to</th><th scope="col">0.5 Hz</th><th scope="col">1 Hz</th><th scope="col">2 Hz</th><th scope="col">4 Hz</th><th scope="col">8 Hz</th><th scope="col">16 Hz</th><th scope="col">32 Hz</th><th scope="col">100 Hz</th></tr></thead><tbody><tr><th scope="row">Wheeled robot</th><td>46</td><td>42</td><td>40</td><td>37</td><td>35</td><td>34</td><td>38</td><td>37</td></tr><tr><th scope="row">Handheld sensor</th><td>99</td><td>74</td><td>53</td><td>60</td><td>57</td><td>57</td><td>58</td><td>60</td></tr><tr><th scope="row">Legged robot</th><td>56</td><td>47</td><td>45</td><td>26</td><td>21</td><td>23</td><td>25</td><td>27</td></tr><tr><th scope="row">Drone</th><td>38</td><td>39</td><td>37</td><td>37</td><td>37</td><td>37</td><td>36</td><td>35</td></tr></tbody></table></div></details></div>
+
+<p>So each kind of motion gives its speed away at another pitch. And loud does not mean important. On wheels and on legs, the fastest ribbon is the loudest of all, and yet our small model does better when we leave out everything above 16&nbsp;hertz.</p>
+
+<p>How do the awarded models find the right pitch? All ten begin with filters of their own: the network learns for itself what to listen for. Three also measure how loud each pitch is, like the dancing bars on a music player. One is built from oscillators that learn which pitch to ring at. And two give the slow part, the lean and gravity, its own way through the network. Two teams measured what the look at the pitches brought them: about 3 to 4 percent less error.</p>
+
+<h3>One clock for every sensor</h3>
+
+<p>Fast and slow have a second meaning: how often the sensor reports. The phone in our benchmark gives 100 readings a second, sensors on racing drones up to 1,000. That matters more than it seems, because a network counts readings, not seconds. Give it half as many, and to the network everything happens twice as fast, like a song played at double speed.</p>
+
+<figure class="full arena" id="clock">
+  <div class="stage"><canvas class="space" role="img" aria-label="Three lanes of light with the same motion. In the middle, the readings of the sensor as dots. Above, the same readings packed together as if there were 200 a second: the motion looks many times faster. Below, every reading at its right time."></canvas><div class="said stack"><p class=on><b>200 readings a second</b><span>This is what the model has learned from: 200 readings are one second.</span></p><p><b>100 readings a second</b><span>It still counts 200 as one second. To the model, everything happens twice as fast.</span></p><p><b>50 readings a second</b><span>Now it is four times as fast. No robot moves like that.</span></p><p><b>25 readings a second</b><span>Eight times as fast. With the right time and some practice, even these few readings are almost enough.</span></p></div><span class="spot lane wrong">What the model believes</span><span class="spot lane true">What the sensor measured</span><span class="spot lane right">Every reading at its right time</span><span class="spot score wrong"><b></b>error if it counts readings</span><span class="spot score right"><b></b>error if it knows the time</span><span class="spot score right"><b></b>if it has practiced, too</span><div class="desk"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span role="group" class="reel"><button type="button" aria-pressed="true">200 a second</button><button type="button" aria-pressed="false">100 a second</button><button type="button" aria-pressed="false">50 a second</button><button type="button" aria-pressed="false">25 a second</button></span></div></div>
+  <figcaption>Up-and-down acceleration of a legged robot, slower than real. The errors belong to our very small model and are averages over all four platforms; 100% = always answering “not moving”. It learned from sensors that read 200 times a second. Only for the last number has it also practiced with 100, 50 and 25 readings a second. Drag to turn it.</figcaption>
+</figure>
+<div class="aside"><details class="numbers"><summary>All numbers of this figure</summary><div><table><thead><tr><th scope="col">Error in %, readings a second</th><th scope="col">200</th><th scope="col">100</th><th scope="col">50</th><th scope="col">25</th></tr></thead><tbody><tr><th scope="row">The model counts readings</th><td>42</td><td>116</td><td>188</td><td>242</td></tr><tr><th scope="row">It knows the time</th><td>42</td><td>45</td><td>58</td><td>90</td></tr><tr><th scope="row">It knows the time and has practiced with slow sensors</th><td>41</td><td>41</td><td>43</td><td>45</td></tr></tbody></table></div></details></div>
+
+<p>In the challenge, every signal came at the same 200 readings a second, so nobody had to solve this. A model for every robot will have to. The cure has two parts: put each reading at its right time, and let the model practice with slow sensors, too. After that, 25 readings a second are almost as good as 200. This fits what the prism showed: the fast part says little about the speed.</p>
+
+<h3>Guess what comes next</h3>
+
+<p>Language models learned to write by guessing the next word, again and again. They need no teacher for that, because the text itself holds the answer. Can a motion model learn the same way?</p>
+
+<p>First, the signal needs words. We cut it into pieces of a fifth of a second. Each piece is one token. Then we hide the next one and let a small model guess.</p>
+
+<figure class="full arena" id="next">
+  <div class="stage"><canvas class="space" role="img" aria-label="A row of glass tiles, each with a fifth of a second of the signal. Arcs of light run from the tiles that the model may see to a hidden one. Its guess appears in orange, then the truth in white."></canvas><div class="said"><p class="count"><output>0</output><span class="unit">%</span></p><p class="going" data-text="of the next piece can be guessed {}|of a hidden piece can be guessed {}|is the model’s answer {}"></p><p class="stack told"><span class="on">The model sees two seconds and guesses the piece that follows. Then the truth is uncovered.</span><span class="">Now it sees both sides. That helps, but a rattle stays a rattle.</span><span class="">This is what the awarded models do. They look at both sides as well, but they ask every piece: how fast was I?</span></p></div><span class="spot own"><b>the guess</b></span><span class="spot"><b>the truth</b></span><span class="spot"><b>?</b></span><div class="desk"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span role="group" class="reel three"><button type="button" aria-pressed="true">Guess the next</button><button type="button" aria-pressed="false">Fill a gap</button><button type="button" aria-pressed="false">Tell the speed</button></span><span role="group" class="riders"><button type="button" aria-pressed="true">Wheels</button><button type="button" aria-pressed="false">Hand</button><button type="button" aria-pressed="false">Legs</button><button type="button" aria-pressed="false">Air</button></span></div></div>
+  <figcaption>Each tile is a fifth of a second of real signal: the push on top, the turning below, every line with its own scale. 100% would be a perfect guess; 0% is no better than a flat line at the average of what the model sees. One small model guesses for all four platforms, and the percentages are averages over recordings that it had not seen. In the third part, the beams on the floor are speeds, orange from our own test model. The arcs only show which pieces a model may look at. Drag to turn it.</figcaption>
+</figure>
+<div class="aside"><details class="numbers"><summary>All numbers of this figure</summary><div><table><thead><tr><th scope="col">Guessed, %</th><th scope="col">On wheels</th><th scope="col">In the hand</th><th scope="col">On legs</th><th scope="col">In the air</th></tr></thead><tbody><tr><th scope="row">The next piece</th><td>4</td><td>60</td><td>16</td><td>66</td></tr><tr><th scope="row">A piece in a gap</th><td>15</td><td>80</td><td>28</td><td>72</td></tr></tbody></table></div></details></div>
+
+<p>How much can be guessed depends on the robot. In the air and in the hand, motion is smooth, and more than half of the next piece follows from what came before. On legs it is a sixth, mostly the rhythm of the steps. On wheels it is next to nothing: a rattle is noise, and nobody can guess noise.</p>
+
+<p>That is the catch. A model that has to guess everything works hardest on the rattle, the very part that says least about the speed.</p>
+
+<p>None of the ten awarded models guesses the next token. They do cut the signal into tokens, from one to twenty a second. But they ask another question: how fast was I moving in this piece, and in which direction? And since they have the whole recording, they look at the pieces after it as well as those before.</p>
+
+<p>Two of the ten did practice without any answers first. One had to fill in hidden pieces, the other had to recognize the same moment in two altered copies. The first gained a little, the second nothing. That may be a question of size. The challenge has 38 hours of recordings. A <a href="https://arxiv.org/abs/2611.07437">study that came out later</a> practiced on 11,600 hours from wearable sensors, again without answers, and there the larger networks did get better.</p>
+
+<p>So learning without answers may well be the way to a foundation model. It will take far more recordings than we have today, and an exercise that rewards the motion and not the rattle.</p>
+
+<h3>One box of bricks, ten machines</h3>
+
+<p>So what do the ten awarded models look like inside? Their reports read like ten different worlds. But take the models apart, and the same few kinds of bricks turn up again and again.</p>
+
+<p>Here they are, one after the other, from the smallest to the largest. The solid bricks are the machine. The glass bricks are its practice: most of them change the signal while the network learns, and afterwards all of them are gone.</p>
+
+<figure class="full arena" id="build">
+  <div class="stage"><canvas class="space" role="img" aria-label="Ten towers of colored bricks, one for each awarded model. Brick after brick flies in and snaps into place, from the entrance of the signal at the foot to the speed at the top, while the signal of the sensor runs through glass bricks into the machine."></canvas><div class="said"><p class="count" data-text="All ten|8 of 10|10 of 10|10 of 10|7 of 10|8 of 10|10 of 10"></p><p class="going" data-text="{} million learned numbers. Hears {} at once.|from 1.4 to 43.7 million learned numbers|practice with motion that nobody recorded|have filters that they learn by themselves|connect each moment with the others|adjust to the robot|have the laws of motion inside|look back and ahead"></p><p class="told" data-text="Choose a kind of brick to see who uses it, and where.|They replay a recording faster or slower, or make the motion larger or smaller, and change the right answers to match.|Nobody tells a network what to listen for. Four machines add a few measurements by hand, such as how loud each pitch is.|Seven have a memory that reads the signal in order. Four have attention, which looks at all moments at once. One has both.|No label says which robot a signal comes from. These machines work it out from the signal and turn their own knobs.|Some at the entrance, some in the middle, some at the end. The others use them only to practice.|Each answer also uses the seconds that follow. That is fine for a recording. A robot on the move needs a model that can do without."></p></div><svg class="ties" aria-hidden="true"></svg><span class="part"><b></b><i></i></span><span class="part"><b></b><i></i></span><span class="part"><b></b><i></i></span><span class="part"><b></b><i></i></span><span class="part"><b></b><i></i></span><span class="part"><b></b><i></i></span><span class="part"><b></b><i></i></span><span class="part gate"><b></b><i></i></span><span class="part gate"><b></b><i></i></span><span class="part gate"><b></b><i></i></span><span class="part gate"><b></b><i></i></span><span class="part stand"><b>Machine 1</b><i>1.4 million</i></span><span class="part stand"><b>Machine 2</b><i>2.2 million</i></span><span class="part stand"><b>Machine 3</b><i>3.5 million</i></span><span class="part stand"><b>Machine 4</b><i>3.9 million</i></span><span class="part stand"><b>Machine 5</b><i>5.4 million</i></span><span class="part stand"><b>Machine 6</b><i>5.4 million</i></span><span class="part stand"><b>Machine 7</b><i>8.0 million</i></span><span class="part stand"><b>Machine 8</b><i>12.9 million</i></span><span class="part stand"><b>Machine 9</b><i>41.3 million</i></span><span class="part stand"><b>Machine 10</b><i>43.7 million</i></span><div class="desk"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span role="group" class="riders"><button type="button" aria-pressed="false">Practice</button><button type="button" aria-pressed="false">Filters</button><button type="button" aria-pressed="false">Memory</button><button type="button" aria-pressed="false">Robot knobs</button><button type="button" aria-pressed="false">Physics</button><button type="button" aria-pressed="false">Answer</button></span><span role="group" class="reel"><button type="button" aria-pressed="true"><span>Machine 1</span></button><button type="button" aria-pressed="false"><span>Machine 2</span></button><button type="button" aria-pressed="false"><span>Machine 3</span></button><button type="button" aria-pressed="false"><span>Machine 4</span></button><button type="button" aria-pressed="false"><span>Machine 5</span></button><button type="button" aria-pressed="false"><span>Machine 6</span></button><button type="button" aria-pressed="false"><span>Machine 7</span></button><button type="button" aria-pressed="false"><span>Machine 8</span></button><button type="button" aria-pressed="false"><span>Machine 9</span></button><button type="button" aria-pressed="false"><span>Machine 10</span></button><button type="button" aria-pressed="false"><span>All ten</span></button></span></div></div>
+  <figcaption>Drawn from the reports of the ten teams, in the order of size, not of rank. One solid brick is one layer or one stage, as the team counts them. A taller one is a stack that the team does not count, or a part that runs along several layers. Bricks on top of each other work one after the other, bricks side by side work at the same time. Every point of light on the floor stands for 10,000 learned numbers. The signal is real, and what the glass bricks do to it is drawn larger than life. Click a brick, or drag to turn the machine.</figcaption>
+</figure>
+<div class="aside"><details class="numbers"><summary>All bricks of this figure</summary><dl><dt>Machine 1</dt><dd>In practice: other starts (each second cut at a new place), other speeds (flights up to 1.4 times as fast).<br>From the entrance to the answer: which way is down (the turning carries it on, the push corrects it), 4 layers of filters (one token for each second), 2 layers of memory (read forward and backward), knobs for the robot (32 numbers turn features up or down), the speed (once for every second).</dd><dt>Machine 2</dt><dd>In practice: hidden pieces (first exercise: fill the gaps), other speeds (flights 0.7 to 1.5 times as fast), turned sensor (some flights face a new way), other starts (cut at any moment).<br>From the entrance to the answer: two small helpers (one corrects the sensor, one keeps track of its tilt), 7 layers of filters (with wider and wider gaps, 5 tokens a second), 2 layers of memory (and beside them a slow view of 5 seconds), the speed (with a small nudge from the one before).</dd><dt>Machine 3</dt><dd>In practice: turned sensor (by small angles).<br>From the entrance to the answer: three ways to listen (filters, simple statistics, and how loud each pitch is), a network for the sensor (knows what is down; trained first, then frozen), 2 layers of memory (read forward and backward), one answer, four corrections (a small gate blends them), the laws of motion (find the speeds that fit network and sensor), overlapping pieces (a new one every 32 seconds, blended).</dd><dt>Machine 4</dt><dd>In practice: other speeds (from 1.3 times slower to 1.3 times faster), turned sensor (up to 15°, flights up to 45°), worse sensor (noise, offsets, wrong scale).<br>From the entrance to the answer: 2 layers of filters (20 tokens a second), sums by the textbook (tilt, push and speed, nothing learned), 8 layers with gaps (each token hears about 13 seconds), 3 layers of attention (every token looks at all others), the speed (20 times a second, then averaged), overlapping pieces (every second is answered 8 times).</dd><dt>Machine 5</dt><dd>In practice: other starts (82 thousand pieces became 16 million), other speeds (faster, with gravity as it is), worse sensor (stronger or weaker shaking).<br>From the entrance to the answer: 8 layers of arrows (turn the sensor and they turn along), how hard it shakes (in several ranges of pitch), speed from the turn (in a curve, the push tells the speed), 2 layers of memory (read forward and backward), 5 ways to line up the answer (softly mixed), the speed (once for every second), a check in steady curves (too slow for the curve? Then it is raised).</dd><dt>Machine 6</dt><dd>In practice: own teacher (own answers, improved by physics), other speeds (flights 0.85 to 2 times as fast), worse sensor (noise, offsets, wrong scale), mix of networks (the average of 11, to start from).<br>From the entrance to the answer: 3 layers of filters (the first look at the raw signal), 6 layers of oscillators (64 in each, every one at its own pitch), simple statistics (30 numbers added to every token), knobs for the robot (a guess of the robot turns them), 2 layers of memory (read the whole recording, both ways), 4 small adapters (mixed anew for each case), the speed (a blend of 64 speeds in each direction).</dd><dt>Machine 7</dt><dd>In practice: other sizes (0.6 to 1.5 times the motion), other starts (by up to half a second).<br>From the entrance to the answer: tower one hears it all (4 stages of filters), only the slow part (averaged over half a second, close to gravity), tower two hears the slow part (4 stages of filters), knobs in between (tower two tunes tower one, stage by stage), 2 layers of memory (read the whole recording, both ways), 3 answers and a gate (blended for each recording), the speed (12 times a second, then averaged).</dd><dt>Machine 8</dt><dd>In practice: other speeds (0.5 to 1.8 times as fast), other sizes (0.7 to 1.4 times the motion).<br>From the entrance to the answer: filters (8 tokens a second), how loud each pitch is (in windows of 0.25 to 2 seconds), 6 layers of attention (every token looks at all others), knobs at every layer (set by a summary of the piece), 3 layers that ask (four times a second: how fast?), the speed (the average of the four answers), overlapping pieces (a new one every 32 seconds, blended).</dd><dt>Machine 9</dt><dd>In practice: altered copies (first exercise: which two belong together?), other speeds (0.4 to 2.5 times as fast), turned sensor (by up to 13°), worse sensor (offsets, noise, clipping).<br>From the entrance to the answer: an upright copy (the signal again, turned so that gravity points down), 3 stages of filters (10 tokens a second), 12 layers of attention (with filters inside: far and near at once), 4 experts, three times (in layers 4, 8 and 12, blended), the speed (and how sure it is), overlapping pieces (a new one every 30 seconds, averaged), a fit to the laws of motion (over the whole recording, nothing learned).</dd><dt>Machine 10</dt><dd>In practice: other starts (in steps of 25 milliseconds), worse sensor (other offsets), turned sensor (in two of its three versions), mix of networks (its three versions, averaged).<br>From the entrance to the answer: filters (the first look at the raw signal), 4 layers of attention (inside each second), 8 memories side by side (each reads 64 seconds), one speed out of many (the middle of up to 16 views), a small referee (267 numbers weigh network against sums), the laws of motion (air drag or standing still, as the signal says).</dd></dl></details></div>
+
+<p>So the machines differ less in their bricks than in how they put them together. The largest has thirty times as many learned numbers as the smallest. But size is not everything: a machine of five million came out ahead of one eight times its size.</p>
+
+<p>And most of them share three habits. They listen to many seconds at once. They practice with motion that nobody recorded. And they do not make the network learn what physics already knows.</p>
+
+</section>
+
+<h2>What the benchmark showed</h2>
+
+<h3>One model can serve all four</h3>
+
+<p>The best entry is off by 12 centimeters per second on average. A model that always answers “not moving” would be six times worse. All ten awarded models also beat Tartan IMU, our earlier model, although that one is told which platform it is on.</p>
+
+<p>To see what this means, let one model run for a minute on each platform. This is our own small test model, which scores just behind the ten awarded ones. It did not train on any of these recordings.</p>
+
+<figure class="vast" id="paths">
+  <div class="stage"><canvas class="space" data-smooth role="img" aria-label="Wheeled robot: 0.84 m off; Handheld sensor: 2.14 m off; Legged robot: 1.14 m off; Drone: 3.32 m off"></canvas><div class="world" style="--c:var(--car-text)"><b>Wheeled robot</b><p><output>0.0</output> m off</p><small>Adding up the readings: <output>38</output>&nbsp;m&nbsp;off</small></div><div class="world" style="--c:var(--handheld-text)"><b>Handheld sensor</b><p><output>0.0</output> m off</p><small>Adding up the readings: <output>302</output>&nbsp;m&nbsp;off</small></div><div class="world" style="--c:var(--quadruped-text)"><b>Legged robot</b><p><output>0.0</output> m off</p><small>Adding up the readings: <output>72</output>&nbsp;m&nbsp;off</small></div><div class="world" style="--c:var(--aerial-text)"><b>Drone</b><p><output>0.0</output> m off</p><small>Adding up the readings: <output>16</output>&nbsp;m&nbsp;off</small></div><i class="ring">5 m</i><i class="ring">5 m</i><i class="ring">5 m</i><i class="ring">5 m</i></div>
+  <div class="clock"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><input type="range" min="0" max="60" step="0.1" value="0" aria-label="Time"><span>1 min</span></div>
+  <figcaption>Five times faster. Gray: where each platform really was. Color: the speeds and directions of the model, joined into a path with the help of the recorded orientation. The marked square shows the scale; the platforms are drawn larger than life, and their steps are animated. Drag to turn it.</figcaption>
+</figure>
+
+<p>The wheeled robot is the one that slid away earlier. Adding up its readings put it 38 meters away from where it was. The model misses by less than one.</p>
+
+<p>Specialists keep a small edge. In our tests, a set of models that were each trained for a single platform is still over a tenth better.</p>
+
+<h3>It has to listen for a while</h3>
+
+<p>One second is enough to tell which platform it is. It is not enough to tell how fast it goes. A second of signal shows how the speed changes, but not what the speed was before.</p>
+
+<figure class="wide listen" id="listen">
+  <p class="ask"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><b>How much does the model hear?</b><span role="group" aria-label="How much does the model hear?"><button type="button" data-s="1" aria-pressed="true">1 second</button><button type="button" data-s="4" aria-pressed="false">4 seconds</button><button type="button" data-s="16" aria-pressed="false">16 seconds</button><button type="button" data-s="64" aria-pressed="false">64 seconds</button></span></p><div class="strip"><i class="heard"></i><svg viewBox="0 -1.05 1 2.1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.2012L0 -0.502L0.002506 0.2622L0.002506 -0.1931L0.005013 0.1138L0.005013 -0.3374L0.007519 0.03455L0.007519 -0.3902L0.01003 0.0935L0.01003 -0.3963L0.01253 0.126L0.01253 -0.5102L0.01504 0.2236L0.01504 -0.3008L0.01754 0.2053L0.01754 -0.1768L0.02005 0.3333L0.02005 -0.2276L0.02256 0.2175L0.02256 -0.2378L0.02506 0.2663L0.02506 -0.3435L0.02757 0.248L0.02757 -0.2846L0.03008 0.1748L0.03008 -0.2012L0.03258 0.2602L0.03258 -0.3191L0.03509 0.2866L0.03509 -0.2439L0.03759 0.1402L0.03759 -0.1545L0.0401 0.185L0.0401 -0.2744L0.04261 0.1301L0.04261 -0.3008L0.04511 0.2703L0.04511 -0.248L0.04762 0.1809L0.04762 -0.2175L0.05013 0.187L0.05013 -0.3232L0.05263 0.124L0.05263 -0.189L0.05514 0.2195L0.05514 -0.1301L0.05764 0.2053L0.05764 -0.2967L0.06015 0.2033L0.06015 -0.1118L0.06266 0.2358L0.06266 -0.4614L0.06516 0.1301L0.06516 -0.3394L0.06767 0.1911L0.06767 -0.2236L0.07018 0.2866L0.07018 -0.2175L0.07268 0.185L0.07268 -0.2378L0.07519 0.2744L0.07519 -0.1951L0.07769 0.3232L0.07769 -0.3943L0.0802 0.248L0.0802 -0.3801L0.08271 0.3191L0.08271 -0.3394L0.08521 0.2886L0.08521 -0.2988L0.08772 0.2195L0.08772 -0.2175L0.09023 0.2622L0.09023 -0.1992L0.09273 0.2236L0.09273 -0.2256L0.09524 0.2033L0.09524 -0.1504L0.09774 0.2988L0.09774 -0.2297L0.1003 0.2297L0.1003 -0.3232L0.1028 0.2378L0.1028 -0.1829L0.1053 0.2663L0.1053 -0.0752L0.1078 0.2175L0.1078 -0.2154L0.1103 0.1423L0.1103 -0.1362L0.1128 0.1931L0.1128 -0.2317L0.1153 0.1667L0.1153 -0.248L0.1178 0.1687L0.1178 -0.1789L0.1203 0.3008L0.1203 -0.2297L0.1228 0.2419L0.1228 -0.3821L0.1253 0.2093L0.1253 -0.3232L0.1278 0.2459L0.1278 -0.2663L0.1303 0.2744L0.1303 -0.4695L0.1328 0.2419L0.1328 -0.1341L0.1353 0.1992L0.1353 -0.3496L0.1378 0.2236L0.1378 -0.315L0.1404 0.2988L0.1404 -0.372L0.1429 0.2663L0.1429 -0.2764L0.1454 0.2236L0.1454 -0.1626L0.1479 0.187L0.1479 -0.1829L0.1504 0.2439L0.1504 -0.07114L0.1529 0.3577L0.1529 -0.2419L0.1554 0.2744L0.1554 -0.2134L0.1579 0.2073L0.1579 -0.2439L0.1604 0.2439L0.1604 -0.2866L0.1629 0.2988L0.1629 -0.5285L0.1654 0.248L0.1654 -0.2622L0.1679 0.2114L0.1679 -0.2927L0.1704 0.2602L0.1704 -0.3191L0.1729 0.2439L0.1729 -0.3272L0.1754 0.2561L0.1754 -0.2663L0.1779 0.2602L0.1779 -0.252L0.1805 0.1646L0.1805 -0.2012L0.183 0.1362L0.183 -0.2012L0.1855 0.1748L0.1855 -0.2886L0.188 0.2419L0.188 -0.1341L0.1905 0.1484L0.1905 -0.08943L0.193 0.2256L0.193 -0.2236L0.1955 0.3089L0.1955 -0.2642L0.198 0.2703L0.198 -0.2988L0.2005 0.311L0.2005 -0.2236L0.203 0.2033L0.203 -0.1057L0.2055 0.2337L0.2055 -0.4289L0.208 0.252L0.208 -0.2358L0.2105 0.2744L0.2105 -0.1931L0.213 0.248L0.213 -0.3923L0.2155 0.2947L0.2155 -0.3659L0.218 0.2317L0.218 -0.2663L0.2206 0.2642L0.2206 -0.2012L0.2231 0.3455L0.2231 -0.248L0.2256 0.1199L0.2256 -0.1321L0.2281 0.185L0.2281 -0.128L0.2306 0.2602L0.2306 -0.06301L0.2331 0.1707L0.2331 -0.2012L0.2356 0.2215L0.2356 -0.1443L0.2381 0.2256L0.2381 -0.2114L0.2406 0.2195L0.2406 -0.08943L0.2431 0.2378L0.2431 -0.2642L0.2456 0.2459L0.2456 -0.2256L0.2481 0.3191L0.2481 -0.2724L0.2506 0.2439L0.2506 -0.1748L0.2531 0.189L0.2531 -0.1992L0.2556 0.2398L0.2556 -0.252L0.2581 0.1707L0.2581 -0.1606L0.2607 0.2622L0.2607 -0.2967L0.2632 0.2033L0.2632 -0.2724L0.2657 0.1606L0.2657 -0.2236L0.2682 0.1829L0.2682 -0.05894L0.2707 0.1748L0.2707 -0.4573L0.2732 0.252L0.2732 -0.8211L0.2757 0.2947L0.2757 -0.2053L0.2782 0.252L0.2782 -0.2581L0.2807 0.378L0.2807 -0.3557L0.2832 0.187L0.2832 -0.5366L0.2857 0.3333L0.2857 -0.3638L0.2882 0.2947L0.2882 -0.1911L0.2907 0.2419L0.2907 -0.07927L0.2932 0.2967L0.2932 -0.3841L0.2957 0.2642L0.2957 -0.2825L0.2982 0.185L0.2982 -0.2846L0.3008 0.2236L0.3008 -0.2724L0.3033 0.25L0.3033 -0.1077L0.3058 0.2927L0.3058 -0.189L0.3083 0.2033L0.3083 -0.439L0.3108 0.248L0.3108 -0.2988L0.3133 0.2683L0.3133 -0.1687L0.3158 0.09756L0.3158 -0.08333L0.3183 0.126L0.3183 -0.1951L0.3208 0.09553L0.3208 -0.2439L0.3233 0.1768L0.3233 -0.0935L0.3258 0.3171L0.3258 -0.2419L0.3283 0.252L0.3283 -0.2805L0.3308 0.2134L0.3308 -0.3049L0.3333 0.2033L0.3333 -0.2134L0.3358 0.2541L0.3358 -0.3455L0.3383 0.2541L0.3383 -0.1972L0.3409 0.3069L0.3409 -0.3415L0.3434 0.2398L0.3434 -0.439L0.3459 0.1992L0.3459 -0.3516L0.3484 0.2053L0.3484 -0.3171L0.3509 0.2378L0.3509 -0.3699L0.3534 0.2907L0.3534 -0.4126L0.3559 0.3618L0.3559 -0.2317L0.3584 0.2256L0.3584 -0.2215L0.3609 0.2256L0.3609 -0.1179L0.3634 0.1667L0.3634 -0.4106L0.3659 0.2785L0.3659 -0.3008L0.3684 0.2459L0.3684 -0.2785L0.3709 0.2744L0.3709 -0.2886L0.3734 0.2967L0.3734 -0.1402L0.3759 0.2398L0.3759 -0.1707L0.3784 0.189L0.3784 -0.2053L0.381 0.315L0.381 -0.2459L0.3835 0.2724L0.3835 -0.1016L0.386 0.2276L0.386 -0.2215L0.3885 0.248L0.3885 -0.2358L0.391 0.2642L0.391 -0.4228L0.3935 0.09959L0.3935 -0.2236L0.396 0.248L0.396 -0.3211L0.3985 0.2683L0.3985 -0.2703L0.401 0.1565L0.401 -0.2602L0.4035 0.2073L0.4035 -0.1951L0.406 0.2602L0.406 -0.2724L0.4085 0.2683L0.4085 -0.2988L0.411 0.1748L0.411 -0.04268L0.4135 0.2459L0.4135 -0.4167L0.416 0.128L0.416 -0.1402L0.4185 0.2642L0.4185 -0.08537L0.4211 0.2785L0.4211 -0.1159L0.4236 0.2154L0.4236 -0.09756L0.4261 0.2886L0.4261 -0.1179L0.4286 0.1809L0.4286 -0.1646L0.4311 0.2459L0.4311 -0.2073L0.4336 0.1606L0.4336 -0.311L0.4361 0.2683L0.4361 -0.3618L0.4386 0.187L0.4386 -0.1626L0.4411 0.25L0.4411 -0.2602L0.4436 0.2358L0.4436 -0.2033L0.4461 0.2459L0.4461 -0.0813L0.4486 0.1809L0.4486 -0.1992L0.4511 0.1911L0.4511 -0.2398L0.4536 0.1341L0.4536 -0.1037L0.4561 0.2073L0.4561 -0.2154L0.4586 0.3028L0.4586 -0.2785L0.4612 0.2947L0.4612 -0.2724L0.4637 0.09553L0.4637 -0.1199L0.4662 0.1138L0.4662 -0.2012L0.4687 0.2337L0.4687 -0.1504L0.4712 0.0874L0.4712 -0.07724L0.4737 0.124L0.4737 -0.08943L0.4762 0.126L0.4762 -0.2622L0.4787 0.2744L0.4787 -0.3394L0.4812 0.1768L0.4812 -0.1667L0.4837 0.1138L0.4837 -0.1057L0.4862 0.252L0.4862 -0.0874L0.4887 0.1382L0.4887 -0.3537L0.4912 0.2642L0.4912 -0.1118L0.4937 0.1768L0.4937 -0.1951L0.4962 0.2195L0.4962 -0.1402L0.4987 0.1748L0.4987 -0.1687L0.5013 0.2297L0.5013 -0.06911L0.5038 0.189L0.5038 -0.25L0.5063 0.1931L0.5063 -0.126L0.5088 0.2541L0.5088 -0.1951L0.5113 0.2317L0.5113 -0.1484L0.5138 0.1606L0.5138 -0.1382L0.5163 0.185L0.5163 -0.2154L0.5188 0.1646L0.5188 -0.04675L0.5213 0.1057L0.5213 -0.09756L0.5238 0.2967L0.5238 -0.1402L0.5263 0.1016L0.5263 -0.25L0.5288 0.187L0.5288 -0.06098L0.5313 0.1748L0.5313 -0.09959L0.5338 0.2785L0.5338 -0.1646L0.5363 0.1463L0.5363 -0.2154L0.5388 0.1667L0.5388 -0.1423L0.5414 0.2012L0.5414 -0.2398L0.5439 0.2134L0.5439 -0.3415L0.5464 0.2358L0.5464 -0.1463L0.5489 0.25L0.5489 -0.1098L0.5514 0.1748L0.5514 -0.2846L0.5539 0.3028L0.5539 -0.4085L0.5564 0.1911L0.5564 -0.0935L0.5589 0.2378L0.5589 -0.3028L0.5614 0.1484L0.5614 -0.1179L0.5639 0.1484L0.5639 -0.2297L0.5664 0.04472L0.5664 -0.2053L0.5689 -0.1931L0.5689 -0.6545L0.5714 -0.07317L0.5714 -1L0.5739 0.1667L0.5739 -0.5508L0.5764 0.2195L0.5764 -0.1301L0.5789 0.1504L0.5789 -0.1159L0.5815 0.1484L0.5815 -0.124L0.584 0.1667L0.584 -0.1077L0.5865 0.1565L0.5865 -0.09756L0.589 0.08943L0.589 -0.03455L0.5915 0.06911L0.5915 -0.1484L0.594 0.09959L0.594 -0.05081L0.5965 0.1199L0.5965 -0.02846L0.599 0.1504L0.599 -0.07724L0.6015 0.0874L0.6015 -0.1179L0.604 0.1789L0.604 -0.1626L0.6065 0.1118L0.6065 -0.1992L0.609 0.05691L0.609 -0.2805L0.6115 0.1321L0.6115 -0.3008L0.614 0.1199L0.614 -0.1992L0.6165 0.1728L0.6165 -0.2764L0.619 0.1524L0.619 -0.3415L0.6216 0.03049L0.6216 -0.1443L0.6241 0.189L0.6241 -0.248L0.6266 0.1524L0.6266 -0.07927L0.6291 0.1341L0.6291 -0.122L0.6316 0.1626L0.6316 -0.08943L0.6341 0.1707L0.6341 -0.07724L0.6366 0.07114L0.6366 -0.2398L0.6391 0.1423L0.6391 -0.1098L0.6416 0.08537L0.6416 -0.09959L0.6441 0.1098L0.6441 -0.09146L0.6466 0.2236L0.6466 -0.1992L0.6491 0.2093L0.6491 -0.1138L0.6516 0.126L0.6516 -0.2053L0.6541 0.1362L0.6541 -0.08333L0.6566 0.2276L0.6566 -0.07317L0.6591 0.124L0.6591 -0.1728L0.6617 0.1768L0.6617 -0.3394L0.6642 0.25L0.6642 -0.2053L0.6667 0.1545L0.6667 -0.4146L0.6692 0.09959L0.6692 -0.3211L0.6717 0.1728L0.6717 -0.1789L0.6742 0.124L0.6742 -0.08537L0.6767 0.2073L0.6767 -0.2378L0.6792 0.1748L0.6792 -0.1382L0.6817 0.1301L0.6817 -0.1951L0.6842 0.05894L0.6842 -0.0813L0.6867 0.03049L0.6867 -0.06098L0.6892 0.2134L0.6892 -0.248L0.6917 0.1098L0.6917 -0.0122L0.6942 0.2317L0.6942 -0.1423L0.6967 0.1484L0.6967 -0.1789L0.6992 0.122L0.6992 -0.0935L0.7018 0.1118L0.7018 -0.2154L0.7043 0.07317L0.7043 -0.2378L0.7068 0.1626L0.7068 -0.2785L0.7093 0.124L0.7093 -0.1707L0.7118 0.1159L0.7118 -0.2195L0.7143 0.185L0.7143 -0.1159L0.7168 0.2358L0.7168 -0.1972L0.7193 0.126L0.7193 -0.2561L0.7218 0.122L0.7218 -0.0813L0.7243 0.185L0.7243 -0.128L0.7268 0.1951L0.7268 -0.1789L0.7293 0.1118L0.7293 -0.07317L0.7318 0.0935L0.7318 -0.07927L0.7343 0.1179L0.7343 -0.0122L0.7368 0.1037L0.7368 -0.0935L0.7393 0.07724L0.7393 -0.187L0.7419 0.08943L0.7419 -0.2215L0.7444 0.2215L0.7444 -0.2073L0.7469 0.3008L0.7469 -0.248L0.7494 0.1667L0.7494 -0.02236L0.7519 0.2663L0.7519 -0.3963L0.7544 0.1179L0.7544 -0.1951L0.7569 0.1179L0.7569 -0.09146L0.7594 0.04472L0.7594 -0.1423L0.7619 -0.01016L0.7619 -0.2825L0.7644 0.128L0.7644 -0.2337L0.7669 0.25L0.7669 -0.1646L0.7694 0.1382L0.7694 -0.1484L0.7719 0.1667L0.7719 -0.1443L0.7744 0.1301L0.7744 -0.1626L0.7769 0.2541L0.7769 -0.2642L0.7794 0.122L0.7794 -0.2337L0.782 0.1789L0.782 -0.2215L0.7845 0.2276L0.7845 -0.189L0.787 0.1524L0.787 -0.1524L0.7895 0.187L0.7895 -0.2276L0.792 0.2785L0.792 -0.313L0.7945 0.1057L0.7945 -0.2886L0.797 0.09553L0.797 -0.06707L0.7995 0.05081L0.7995 -0.1911L0.802 0.08537L0.802 -0.2093L0.8045 0.2175L0.8045 -0.0935L0.807 0.189L0.807 -0.3557L0.8095 0.2419L0.8095 -0.248L0.812 0.1301L0.812 -0.2602L0.8145 0.1707L0.8145 0.03049L0.817 0.1057L0.817 -0.2419L0.8195 0.1565L0.8195 -0.1463L0.8221 0.1382L0.8221 -0.1687L0.8246 0.128L0.8246 -0.07724L0.8271 0.1484L0.8271 -0.1341L0.8296 0.1301L0.8296 -0.2053L0.8321 0.02033L0.8321 -0.1301L0.8346 0.1098L0.8346 -0.2541L0.8371 0.1016L0.8371 -0.4431L0.8396 0.06504L0.8396 -0.1484L0.8421 0.07317L0.8421 -0.1504L0.8446 0.1768L0.8446 -0.2846L0.8471 0.1057L0.8471 -0.3577L0.8496 0.1992L0.8496 -0.2175L0.8521 0.1911L0.8521 -0.1809L0.8546 0.372L0.8546 -0.4045L0.8571 0.2541L0.8571 -0.374L0.8596 0.1463L0.8596 -0.2053L0.8622 -0.05081L0.8622 -0.2459L0.8647 0.2012L0.8647 -0.3272L0.8672 0.2886L0.8672 -0.4085L0.8697 0.1098L0.8697 -0.2724L0.8722 0.1972L0.8722 -0.2073L0.8747 0.1159L0.8747 -0.1931L0.8772 0.1931L0.8772 -0.1789L0.8797 0.25L0.8797 -0.1687L0.8822 0.2337L0.8822 -0.1728L0.8847 0.08537L0.8847 -0.187L0.8872 0.1951L0.8872 -0.2093L0.8897 0.2805L0.8897 -0.3354L0.8922 0.2378L0.8922 -0.06504L0.8947 0.4268L0.8947 -0.3496L0.8972 0.2297L0.8972 -0.7033L0.8997 0.2378L0.8997 -0.1707L0.9023 0.1911L0.9023 -0.4817L0.9048 0.2846L0.9048 -0.3293L0.9073 0.1098L0.9073 -0.2622L0.9098 0.2744L0.9098 -0.4045L0.9123 0.1789L0.9123 -0.5285L0.9148 0.4533L0.9148 -0.4207L0.9173 0.3516L0.9173 -0.5549L0.9198 0.3557L0.9198 -0.5488L0.9223 0.248L0.9223 -0.2012L0.9248 0.05488L0.9248 -0.2764L0.9273 0.1362L0.9273 -0.126L0.9298 0.3313L0.9298 -0.2907L0.9323 0.124L0.9323 -0.1606L0.9348 0.05691L0.9348 -0.3557L0.9373 0.2846L0.9373 -0.252L0.9398 0.1728L0.9398 -0.3272L0.9424 0.2114L0.9424 -0.3659L0.9449 0.2846L0.9449 -0.1565L0.9474 0.2642L0.9474 -0.3313L0.9499 0.2724L0.9499 -0.3598L0.9524 0.1504L0.9524 -0.1789L0.9549 0.2317L0.9549 -0.1911L0.9574 0.2947L0.9574 -0.1057L0.9599 0.1341L0.9599 -0.3049L0.9624 0.1341L0.9624 -0.1484L0.9649 0.2642L0.9649 -0.4553L0.9674 0.3841L0.9674 -0.4715L0.9699 0.3699L0.9699 -0.4593L0.9724 0.1829L0.9724 -0.5224L0.9749 0.3598L0.9749 -0.5935L0.9774 0.2358L0.9774 -0.3943L0.9799 0.2256L0.9799 -0.3659L0.9825 0.315L0.9825 -0.2541L0.985 0.1382L0.985 -0.2276L0.9875 0.2683L0.9875 -0.4858L0.99 0.3008L0.99 -0.3333L0.9925 0.2236L0.9925 -0.06707L0.995 0.2764L0.995 -0.2825L0.9975 0.122L0.9975 -0.3516L1 0.1463L1 -0.2053"/></svg><i class="asked"><span>The second in question</span></i></div><p class="note">Velocity error, compared with hearing one second</p><div class="results"><div style="--c:var(--car)" data-e="100,67,56,52"><span>Wheeled robot</span><div class="track"><i></i></div><b>100%</b></div><div style="--c:var(--handheld)" data-e="100,93,92,94"><span>Handheld sensor</span><div class="track"><i></i></div><b>100%</b></div><div style="--c:var(--quadruped)" data-e="100,94,92,97"><span>Legged robot</span><div class="track"><i></i></div><b>100%</b></div><div style="--c:var(--aerial)" data-e="100,84,80,92"><span>Drone</span><div class="track"><i></i></div><b>100%</b></div></div>
+</figure>
+
+<p>Let the model hear a minute instead of a second, and its error on the wheeled robot nearly halves. The other three gain less, and most of the gain comes with the first 16 seconds. All ten awarded models listen for at least 16 seconds, and many of them to the whole recording.</p>
+
+<h3>Good data beats a big network</h3>
+
+<p>What makes such a model better, a bigger network or better data? We took our first version and changed one or the other.</p>
+
+<figure class="vast film race" id="race">
+  <div class="stage"><video muted loop playsinline preload="none" poster="assets/media/race.jpg" data-src="assets/media/race" role="img" aria-label="Twenty marbles roll down twenty tracks. The height of a track is the error of one training run. At the finish, the runs with half of the recordings lie higher than our first version, those of a network ten times larger mix with it, and those with more examples from the same recordings lie far below."></video><div class="over">
+    <p class="note">Error at this moment, average of five runs</p><ul class="versions"><li><button type="button" class="first" aria-pressed="false"><b>Our first version</b><span>The one to beat.</span><em><output>24.1</output> cm/s</em></button></li><li><button type="button" class="large" aria-pressed="false"><b>A network ten times larger</b><span>No better. Its runs mix with the old ones.</span><em><output>24.7</output> cm/s</em></button></li><li><button type="button" class="half" aria-pressed="false"><b>Half of the recordings</b><span>Clearly worse. All five stay behind.</span><em><output>27.1</output> cm/s</em></button></li><li><button type="button" class="more" aria-pressed="false"><b>More out of the same recordings</b><span>Clearly better. All five win.</span><em><output>17.6</output> cm/s</em></button></li></ul>
+  </div></div>
+  <div class="clock"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><span>Start of the training</span><input type="range" min="0" max="1" step="0.00166667" value="0" aria-label="Training"><span>end</span></div>
+  <figcaption>Twenty real training runs, replayed from their logs. A marble is one run. The height of its track is the error in speed on recordings that the network does not train on: the lower, the better. Each post is one test. Big marbles: the network ten times larger. Gray band: where our first version ended.</figcaption>
+</figure>
+
+<p>Making the network ten times larger changed nothing. Taking away half of the recordings hurt. What helped most was to get more out of the recordings we already had: cut them into many more training examples, and replay the flights at other speeds. With the same network and the same recordings, this took about a quarter off the error.</p>
+
+<figure class="vast grand" id="flight">
+  <div class="stage"><canvas class="space" role="img" aria-label="A lap of a real training flight. The replayed drone is faster than the recorded one, and leans harder into the turns."></canvas></div>
+  <div class="dials">
+    <label for="rate">Replay speed <output>1.5×</output></label>
+    <div class="clock"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><input id="rate" type="range" min="0.5" max="2" step="0.05" value="1.5"></div>
+    <dl class="bars"><div data-power="1"><dt>Speed</dt><dd class="track"><i></i></dd><dd></dd></div><div data-power="1"><dt>Turning</dt><dd class="track"><i></i></dd><dd></dd></div><div data-power="2"><dt>Acceleration</dt><dd class="track"><i></i></dd><dd></dd></div><div data-power="0"><dt>Gravity</dt><dd class="track"><i></i></dd><dd></dd></div></dl>
+  </div>
+  <figcaption>One lap of a real training flight. Gray: as recorded. Red: replayed. The arrows show how hard the rotors have to push, and in which direction. The mark on each bar is the recorded value. The drones are drawn larger than life.</figcaption>
+</figure>
+
+<p>When a flight is replayed faster, its speed, turning and acceleration all have to grow by the right amounts, and gravity must stay as it is. The drone has to lean harder into every turn. Then the network can practice on fast flights that nobody flew. Only after these steps did a somewhat larger network help as well, and only up to a point.</p>
+
+<h3>It cannot imagine a speed it has never felt</h3>
+
+<p>Replays help, but they do not replace the real thing. We trained the same network again and hid every real flight speed above 4 meters per second, so that only replays were faster. Then both versions got a fast flight.</p>
+
+<figure class="vast" id="fast">
+  <p class="keys" data-cap="4"><span class="key" style="--c:#9AA0AB"><i></i>true speed <b><output data-v="0.59,3.46,4.55,4.93,6.57,5.68,4.24,4.86,6.75,7.71,5.55,4.74,7.63,6.56,4.1,5.15,9.11,8.92,4.77,8.06,8.56">8.6</output> m/s</b></span><span class="key" style="--c:var(--aerial)"><i></i>trained on all real speeds <b><output data-v="0.32,2.72,4.13,4.47,6.04,5.78,4.54,4.47,6.48,7.83,5.76,4.1,6.65,6.46,4.81,4.79,8.64,8.33,4.77,7.38,8.58">8.6</output> m/s</b></span><span class="key" style="--c:var(--ink)"><i></i>no real speeds above 4 m/s <b><output data-v="0.6,3.16,4.07,4.48,3.85,4.15,3.94,3.96,3.83,4.06,4.4,3.64,4.42,4.55,4.26,3.76,3.85,4.58,3.97,4.13,4.51">4.5</output> m/s</b></span></p><div class="stage"><canvas class="space" role="img" aria-label="true speed: up to 9 m/s. trained on all real speeds: up to 9 m/s. no real speeds above 4 m/s: up to 5 m/s"></canvas><i class="ring">4 m/s</i><i class="ring">8 m/s</i><i class="ring">0</i><i class="ring">21 seconds</i></div>
+  <div class="clock"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><input type="range" min="0" max="20" step="0.0333333" value="0" aria-label="Time"></div>
+  <figcaption>A flight that neither of them trained on; height is speed. The net hangs at 4 meters per second: the black one never got a real speed above it. Both also practiced on sped-up replays. Drag to turn it.</figcaption>
+</figure>
+
+<p>One keeps up. The other levels off just above 4, however fast the drone goes. The same happened in the competition: two flights were faster than anything in the training data, and most networks fell far behind.</p>
+
+<p>The three teams that did best on them let physics overrule the network. Two of them use the air itself: the faster a drone flies, the harder the air pulls on its rotors, and the sensor feels that pull at any speed, practiced or not. The winning team also fits the equations of motion to the whole recording. That brings out slow errors of the sensor, which a network tends to overlook.</p>
+
+<h3>A robot it has never met is still too hard</h3>
+
+<p>Next we hid one whole platform during training and then tested the model on it. On platforms it has practiced, the model does far better than always answering “not moving”. On the hidden one, that lead is usually gone.</p>
+
+<figure class="wide unseen" id="unseen"><p class="top"><b>Velocity error. 100% = always answering “not moving”</b><span><span class="swatch">practiced in training</span><span class="swatch never"><span class="stack"><span class="on">never met</span><span>after five minutes of practice</span></span></span></span></p><div class="row" style="--c:var(--car)"><span>Wheeled robot</span><div><div class="bar" style="--v:20.1"><b>20%</b></div><div class="bar never" style="--v:100.9;--w:68.2"><b data-never="101%" data-helped="68%">101%</b></div></div></div><div class="row" style="--c:var(--handheld)"><span>Handheld sensor</span><div><div class="bar" style="--v:53.2"><b>53%</b></div><div class="bar never" style="--v:236.0;--w:92.2"><b data-never="236%" data-helped="92%">236%</b></div></div></div><div class="row" style="--c:var(--quadruped)"><span>Legged robot</span><div><div class="bar" style="--v:21.7"><b>22%</b></div><div class="bar never" style="--v:68.9;--w:47.0"><b data-never="69%" data-helped="47%">69%</b></div></div></div><div class="row" style="--c:var(--aerial)"><span>Drone</span><div><div class="bar" style="--v:33.5"><b>34%</b></div><div class="bar never" style="--v:100.8;--w:96.6"><b data-never="101%" data-helped="97%">101%</b></div></div></div><p class="act"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><button type="button" class="stack"><span class="on">Give it five minutes of practice</span><span>Take the practice away</span></button><span>Our test model. Averages of five training runs.</span></p></figure>
+
+<p>The good news is how little practice it takes on the ground. After five minutes of data from the new platform, the error falls by about a third on wheels and on legs, and by more than half in the hand. In the air, five minutes change almost nothing.</p>
+
+<p>Can experience carry over to a new robot at all? Sometimes. We took the model to another dataset, without any extra training. It holds a legged robot, a small wheeled robot, a car and a handheld sensor, all new to the model. On the legged robot, its error was more than a third below “not moving”, but only because it had practiced on a legged robot before. On the other three it was hardly better than “not moving”.</p>
+
+<h2>Where that leaves us</h2>
+
+<p>One score cannot tell the whole story. So we split the way to an IMU foundation model into six levels, and each level has its own test. This is the road map from here to there.</p>
+
+<figure class="wide levels" id="levels"><ol class="stairs"><li class="done" style="--n:0"><span class="what">One platform</span><span class="state">Done</span><span class="tread">0</span><button type="button" class="pick" aria-label="0: One platform"></button></li><li class="done" style="--n:1"><span class="what">Several platforms, told which one</span><span class="state">Done</span><span class="tread">1</span><button type="button" class="pick" aria-label="1: Several platforms, told which one"></button></li><li class="here" style="--n:2"><span class="what">Several platforms, not told</span><span class="state">We are here</span><span class="tread">2</span><button type="button" class="pick" aria-label="2: Several platforms, not told"></button></li><li class="part" style="--n:3"><span class="what">The sensor is mounted in a new way</span><span class="state">Partly</span><span class="tread">3</span><button type="button" class="pick" aria-label="3: The sensor is mounted in a new way"></button></li><li class="open" style="--n:4"><span class="what">A robot it has never met</span><span class="state">Open</span><span class="tread">4</span><button type="button" class="pick" aria-label="4: A robot it has never met"></button></li><li class="open" style="--n:5"><span class="what">All of this live, and it knows how sure it is</span><span class="state">Open</span><span class="tread">5</span><button type="button" class="pick" aria-label="5: All of this live, and it knows how sure it is"></button></li></ol><div class="tests"><button type="button" class="play" data-play="Play" data-pause="Pause" aria-label="Play"></button><div class="stack"><div class=""><p><b>The test</b> New recordings of the same kind of robot.</p><p><b>Today</b> Reached by many earlier models, each for its own robot.</p></div><div class=""><p><b>The test</b> New recordings of every platform. The model is told which one it is on.</p><p><b>Today</b> Reached by Tartan IMU, our earlier model.</p></div><div class="on"><p><b>The test</b> The same recordings, but nobody tells the model. It has to beat level 1 on every platform.</p><p><b>Today</b> Reached in this challenge.</p></div><div class=""><p><b>The test</b> Turn the sensor, or use another one. The error should hardly change.</p><p><b>Today</b> Small turns work after practice. The rest is open.</p></div><div class=""><p><b>The test</b> Leave one platform out of the training. Then give the model a few minutes with it.</p><p><b>Today</b> Mostly no better than “not moving”. A few minutes help on the ground, but hardly in the air.</p></div><div class=""><p><b>The test</b> Level 4 with only the signal up to now, and the model has to say how sure it is.</p><p><b>Today</b> All ten awarded models read ahead in the recording, and none was tested on how sure it is.</p></div></div></div></figure>
+
+<p>The field is at level 2 and has done part of level 3. Small turns of the sensor, like the first ones on the robot dog, can be learned by practice. So level 3 is within reach. The next big step is level 4, a robot the model has never met.</p>
+
+<p>The competition itself tested level 2. For levels 3 and 4 we made the test harder ourselves: we turned the sensor, or kept one platform out of the training. A next round should do this from the start.</p>
+
+<section class="bp-night">
+
+<h2>What this means for your robot</h2>
+
+<p>If you want to use a learned model today, five things are worth knowing.</p>
+
+<ol class="tips">
+  <li><svg class="pict fix" aria-hidden="true" viewBox="0 0 72 72"><rect class="soft" x="4" y="54" width="64" height="10" rx="3"/><g class="wobble"><rect class="ink" x="9" y="48" width="54" height="6" rx="2"/><rect class="ink" x="21" y="24" width="30" height="26" rx="5"/><circle class="warm" cx="43" cy="32" r="3"/><path class="white" d="M28 43V32M28 43H38"/></g><g class="bolt"><path class="metal" d="M11 41h9v4h-9zM14 45h3v14h-3z"/></g><g class="bolt second"><path class="metal" d="M52 41h9v4h-9zM55 45h3v14h-3z"/></g></svg><b>Fix the sensor and leave it there.</b> If you cannot, train the model with randomly turned signals.</li>
+  <li><svg class="pict fastest" aria-hidden="true" viewBox="0 0 72 72"><path class="ring" d="M13.5 58A26 26 0 1 1 58.5 58"/><path class="fill" pathLength="100" d="M13.5 58A26 26 0 1 1 58.5 58"/><path class="needle" d="M36 48V24"/><circle class="ink" cx="36" cy="45" r="5"/></svg><b>Record your fastest moves.</b> The model will not go far beyond the speeds you have recorded.</li>
+  <li><svg class="pict minutes" aria-hidden="true" viewBox="0 0 72 72"><rect class="ink" x="30" y="3" width="12" height="8" rx="2"/><circle class="ring" cx="36" cy="41" r="25"/><circle class="fill" pathLength="100" cx="36" cy="41" r="25" transform="rotate(-90 36 41)"/><path class="needle" d="M36 44V24"/><circle class="ink" cx="36" cy="41" r="4"/></svg><b>Record a few minutes on your own robot.</b> On the ground, five minutes cut the error by about a third.</li>
+  <li><svg class="pict hear" aria-hidden="true" viewBox="0 0 72 72"><rect class="window" x="6" y="12" width="58" height="48" rx="5"/><path class="wave" d="M2 36c2.900-17 5.700-17 8.5 0s5.600 13 8.5 0 5.700-22 8.5 0 5.600 17 8.5 0 5.700-13 8.5 0 5.600 20 8.5 0 5.700-15 8.5 0 5.600 11 8.5 0"/></svg><b>Let the model listen.</b> On wheels, 16 seconds of signal work much better than one.</li>
+  <li><svg class="pict pile" aria-hidden="true" viewBox="0 0 72 72"><g class="disk d1"><path class="fillc" d="M9 52v8c0 3 6.7 5 15 5s15-2 15-5v-8z"/><ellipse class="lid" cx="24" cy="52" rx="15" ry="5"/></g><g class="disk d2"><path class="fillc" d="M9 40v8c0 3 6.7 5 15 5s15-2 15-5v-8z"/><ellipse class="lid" cx="24" cy="40" rx="15" ry="5"/></g><g class="disk d3"><path class="fillc" d="M9 28v8c0 3 6.7 5 15 5s15-2 15-5v-8z"/><ellipse class="lid" cx="24" cy="28" rx="15" ry="5"/></g><g class="net"><path d="M50 46L64 53M50 60L64 53"/><circle cx="50" cy="46" r="3.6"/><circle cx="50" cy="60" r="3.6"/><circle cx="64" cy="53" r="3.6"/></g></svg><b>Collect more data before you build a bigger network.</b> In our tests, the data was the limit.</li>
+</ol>
+
+<h2 class="chapter" id="yours">Test your own model</h2>
+
+<p>The competition is over, but the benchmark stays open. Use it to compare methods in a paper, to try out a new idea, or to repeat one of the awarded entries. It takes three steps.</p>
+
+<ol class="wide steps">
+  <li><b>Get the recordings</b><span>475 with answers to learn from, and the signals of the 89 in the test. 1.4&nbsp;GB, free for non-commercial use.</span><a href="https://www.kaggle.com/competitions/tartan-imu-challenge-iros2026/data">Data on Kaggle</a></li>
+  <li><b>Build one model</b><span>Start from Tartan IMU, our baseline, or from the code and weights that the awarded teams have shared.</span><a href="https://superodometry.com/imuchallenge/setup/">Setup guide</a><a href="https://superodometry.com/imuchallenge/#results">Awarded models</a></li>
+  <li><b>Take the test</b><span>Upload one speed and direction for every second. Kaggle still accepts late entries and scores them against the hidden answers.</span><a href="https://www.kaggle.com/competitions/tartan-imu-challenge-iros2026/overview">Submit on Kaggle</a></li>
+</ol>
+
+<p class="small">Kaggle writes 16% as 0.16 and shows two scores, one for each half of the test. To compare: Tartan IMU has 0.64 (public) and 0.46 (private), the best awarded model 0.21 (public) and 0.12 (private). The scores on this page are for the whole test.</p>
+
+<h2>What comes next</h2>
+
+<p>A benchmark is only as good as what it covers, and four kinds of motion are a start. The next one needs variety most of all: more kinds of robots, faster flights, and sensors mounted in new places. If you have recordings of a robot that is not on this page, <a href="https://superodometry.com/team">we would like to hear from you</a>.</p>
+
+<p>We are writing up the full analysis as a paper.</p>
+
+<p class="links"><a href="https://superodometry.com/imuchallenge/">Go to the benchmark</a><a href="https://superodometry.com/imuchallenge/data/explorer/">Look at the recordings</a><a href="https://superodometry.com/tartanimu">Meet Tartan IMU, where this started</a></p>
+
+<div class="credits">
+  <p>Thank you to all 131 teams, and to the ten whose models and reports made this study possible. The benchmark was held with the IROS 2026 workshop “Beyond Exteroception”.</p>
+  <p>Recordings: Tartan IMU (Zhao et al., CVPR 2025), SubT-MRS (Zhao et al., CVPR 2024), IDOL (Sun et al., AAAI 2021), EuRoC (Burri et al., IJRR 2016), <a href="https://fpv.ifi.uzh.ch/">UZH-FPV</a> (Delmerico et al., ICRA 2019) and Blackbird (Antonini et al., IJRR 2020). The other dataset is FusionPortableV2 (Wei et al., IJRR 2025). Footage of the drone: UZH-FPV, CC BY-NC-SA 3.0, signal line added. Geometry of the Go1: <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go1">Unitree Robotics</a>, BSD 3-Clause.</p>
+</div>
+
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="site-footer-grid">
+      <a class="site-footer-logo site-footer-logo--airlab" href="https://theairlab.org/" target="_blank" rel="noopener" aria-label="Carnegie Mellon University AirLab">
+        <img src="https://superodometry.com/img/logos/HorizontalInvert@0.5x.png" alt="Carnegie Mellon University AirLab">
+      </a>
+      <div class="site-footer-center">
+        <nav class="site-footer-socials" aria-label="AirLab social links">
+          <a class="button" href="https://www.facebook.com/airlabcmu/" target="_blank" rel="noopener" aria-label="AirLab on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a class="button" href="https://www.twitter.com/airlabcmu/" target="_blank" rel="noopener" aria-label="AirLab on Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+          <a class="button" href="https://medium.com/airlabcmu" target="_blank" rel="noopener" aria-label="AirLab on Medium"><i class="fab fa-medium-m" aria-hidden="true"></i></a>
+          <a class="button" href="https://github.com/castacks" target="_blank" rel="noopener" aria-label="AirLab on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a class="button" href="https://bitbucket.org/castacks/" target="_blank" rel="noopener" aria-label="AirLab on Bitbucket"><i class="fab fa-bitbucket" aria-hidden="true"></i></a>
+        </nav>
+        <p>&copy; 2026 Carnegie Mellon University</p>
+      </div>
+      <a class="site-footer-logo site-footer-logo--ri" href="https://www.ri.cmu.edu/" target="_blank" rel="noopener" aria-label="Carnegie Mellon University Robotics Institute">
+        <img src="https://superodometry.com/img/riLogo2019.svg" alt="Robotics Institute">
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="https://superodometry.com/assets/js/app.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/space.js"></script>
+<script src="assets/robots.js"></script>
+<script src="assets/clouds.js"></script>
+<script src="assets/poses.js"></script>
+<script src="assets/glow.js"></script>
+<script src="assets/arena.js"></script>
+<script src="assets/waves.js"></script>
+<script src="assets/bricks.js"></script>
+<script src="assets/machines.js"></script>
+<script src="assets/blog.js"></script>
+</body>
+</html>
