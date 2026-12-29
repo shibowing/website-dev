@@ -1,0 +1,50 @@
+{%- assign docs = site.pages | where: "layout", "superx_docs" -%}
+{%- assign flat = "" | split: "" -%}
+{%- for g in site.data.superx_docs -%}{%- for s in g.pages -%}{%- assign flat = flat | push: s -%}{%- endfor -%}{%- endfor -%}
+{%- assign cur = page.slug -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} | SuperX Docs</title>
+<meta name="description" content="{{ page.summary | escape }}">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/superx/brand/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/superx/brand/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/superx/brand/icon-180.png">
+<link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans" rel="stylesheet">
+<link rel="stylesheet" href="/assets/superx/docs/docs.css">
+<link rel="stylesheet" href="/assets/superx/page/stack_fig.css">
+<script>(function(){var q=new URLSearchParams(location.search).get('theme'),s=null;try{s=localStorage.getItem('sx-theme')}catch(e){}document.documentElement.dataset.theme=q||s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+</head>
+<body class="sxd">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false" aria-label="Open the docs menu"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
+<a class="brand" href="/superx"><span aria-hidden="true"></span>SuperX</a><a class="dtag" href="/superx-docs/index.html">Docs</a>
+<div class="find"><label><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd></label><div id="hits" role="listbox" aria-label="Search results" hidden></div></div>
+<nav class="tl" aria-label="Site"><a href="/superx">Overview</a><a href="https://github.com/superxslam" target="_blank" rel="noopener">GitHub</a><a href="https://discord.com/invite/Huf2GJx32y" target="_blank" rel="noopener">Discord</a></nav>
+<button type="button" class="thm" id="thm" aria-label="Switch theme"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
+</header>
+<div class="shell">
+<aside class="side" id="side"><nav aria-label="Docs pages">
+{% for g in site.data.superx_docs %}<p>{{ g.group }}</p>
+{% for s in g.pages %}{% assign d = docs | where: "slug", s | first %}<a href="{{ d.url }}"{% if s == cur %} aria-current="page"{% endif %}>{{ d.nav | default: d.title }}{% assign so = site.data.superx_packages[d.pkg].soon %}{% if so %}<small>{{ so }}</small>{% endif %}</a>
+{% endfor %}{% endfor %}</nav></aside>
+<main id="main">
+{% for g in site.data.superx_docs %}{% if g.pages contains cur %}<p class="crumb"><a href="/superx-docs/index.html">Docs</a> <span aria-hidden="true">/</span> {{ g.group }}</p>{% endif %}{% endfor %}
+<h1>{{ page.title }}</h1>
+<p class="sum">{{ page.summary }}</p>
+{% assign pk = site.data.superx_packages[page.pkg] %}{% if page.meta %}<dl class="meta">{% if pk %}<div><dt>Status</dt><dd>{{ pk.status }}</dd></div>{% endif %}{% for m in page.meta %}<div><dt>{{ m[0] }}</dt><dd>{{ m[1] }}</dd></div>{% endfor %}</dl>{% endif %}
+{% if page.links %}<p class="btns">{% for l in page.links %}<a href="{{ l[1] }}"{% if l[1] contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l[0] }}</a>{% endfor %}</p>{% endif %}
+<article>
+{{ content }}
+</article>
+{% for s in flat %}{% if s == cur %}{% assign ip = forloop.index0 | minus: 1 %}{% assign in = forloop.index %}<nav class="pn" aria-label="Previous and next page">{% if ip >= 0 %}{% assign ps = flat[ip] %}{% assign d = docs | where: "slug", ps | first %}<a href="{{ d.url }}"><small>Previous</small>{{ d.nav | default: d.title }}</a>{% else %}<span></span>{% endif %}{% if in < flat.size %}{% assign ns = flat[in] %}{% assign d = docs | where: "slug", ns | first %}<a class="n" href="{{ d.url }}"><small>Next</small>{{ d.nav | default: d.title }}</a>{% endif %}</nav>{% endif %}{% endfor %}
+<footer class="bot"><p>Something wrong or missing on this page? <a href="https://github.com/superxslam/SuperOdom/issues" target="_blank" rel="noopener">Open an issue</a> or ask on <a href="https://discord.com/invite/Huf2GJx32y" target="_blank" rel="noopener">Discord</a>.</p></footer>
+</main>
+<aside class="otp" aria-label="On this page"><p>On this page</p><nav id="otp"></nav></aside>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="/superx-docs/search-index.js" defer></script>
+<script src="/assets/superx/docs/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,458 @@
+---
+sitemap: false
+layout: none
+permalink: /superx-docs/superx.json
+---
+{
+  "schema_version": "1.0",
+  "name": "SuperX",
+  "tagline": "The Deployment Layer for Physical AI",
+  "checked": "2026-12-28",
+  "documentation": "https://superodometry.com/superx-docs/index.html",
+  "guide_for_agents": "https://superodometry.com/superx-docs/llms.txt",
+  "status_values": {
+    "Open source": "The code can be downloaded from SuperX today",
+    "Release pending": "Paper and demo are public. The code is not",
+    "Research preview": "Real runs can be watched. The code is not released",
+    "Preview": "Description and results are public. The code is not released",
+    "External project": "Released and owned by another group. SuperX can connect to it"
+  },
+  "unknown_value": "\"not published yet\" means that no public source has this fact. Do not guess it.",
+  "shared_contract": {
+    "message": "nav_msgs/Odometry",
+    "world_frame": "map",
+    "sensor_frame": "sensor",
+    "notes": [
+      "Check which body the pose describes",
+      "Check which frame the velocity is in",
+      "Stop or fall back when the pose is old"
+    ]
+  },
+  "packages": [
+    {
+      "id": "super-odometry",
+      "name": {{ site.data.superx_packages.so.name | jsonify }},
+      "status": {{ site.data.superx_packages.so.status | jsonify }},
+      "status_note": {{ site.data.superx_packages.so.note | jsonify }},
+      "installable": true,
+      "docs": "https://superodometry.com/superx-docs/super-odometry.html",
+      "repository": "https://github.com/superxslam/SuperOdom",
+      "default_branch": "ros2",
+      "purpose": "World pose and map from a lidar, with or without an IMU. Can also localize in a known map.",
+      "inputs": [
+        {
+          "name": "lidar",
+          "set_with": "laser_topic",
+          "required": true,
+          "supported": [
+            "Livox Mid-360",
+            "Ouster OS1-128",
+            "Velodyne VLP-16"
+          ]
+        },
+        {
+          "name": "imu",
+          "set_with": "imu_topic",
+          "required": false,
+          "note": "Leave the value empty for lidar-only mode"
+        }
+      ],
+      "outputs": [
+        {
+          "topic": "/state_estimation",
+          "type": "nav_msgs/Odometry",
+          "content": "Pose from the IMU stage"
+        },
+        {
+          "topic": "/state_estimation_health",
+          "type": "std_msgs/Bool",
+          "content": "Health flag for that estimate"
+        },
+        {
+          "topic": "/laser_odometry",
+          "type": "nav_msgs/Odometry",
+          "content": "Pose from scan matching"
+        },
+        {
+          "topic": "/registered_scan",
+          "type": "sensor_msgs/PointCloud2",
+          "content": "Current scan in the world frame"
+        },
+        {
+          "topic": "/laser_cloud_map",
+          "type": "sensor_msgs/PointCloud2",
+          "content": "Map points"
+        },
+        {
+          "topic": "/super_odometry_stats",
+          "type": "super_odometry_msgs/OptimizationStats",
+          "content": "Optimization details per scan"
+        },
+        {
+          "topic": "uncertainty_X",
+          "type": "std_msgs/Float32",
+          "content": "Alignment risk in this direction"
+        },
+        {
+          "topic": "uncertainty_Y",
+          "type": "std_msgs/Float32",
+          "content": "Alignment risk in this direction"
+        },
+        {
+          "topic": "uncertainty_Z",
+          "type": "std_msgs/Float32",
+          "content": "Alignment risk in this direction"
+        },
+        {
+          "topic": "uncertainty_roll",
+          "type": "std_msgs/Float32",
+          "content": "Alignment risk in this direction"
+        },
+        {
+          "topic": "uncertainty_pitch",
+          "type": "std_msgs/Float32",
+          "content": "Alignment risk in this direction"
+        },
+        {
+          "topic": "uncertainty_yaw",
+          "type": "std_msgs/Float32",
+          "content": "Alignment risk in this direction"
+        }
+      ],
+      "topic_prefix": "None by default. The PROJECT_NAME parameter adds one.",
+      "frames": {
+        "world": "map",
+        "sensor": "sensor",
+        "note": "The pose describes the sensor frame, not the robot base. Apply your own fixed transform."
+      },
+      "config": {
+        "topics": "super_odometry/config/<sensor>.yaml",
+        "calibration": "super_odometry/config/<brand>/<sensor>_calibration.yaml",
+        "calibration_direction": "from the laser frame to the IMU frame",
+        "localization": {
+          "mode": "localization_mode",
+          "start_pose": [
+            "init_x",
+            "init_y",
+            "init_z",
+            "init_roll",
+            "init_pitch",
+            "init_yaw"
+          ],
+          "map": "map_dir in the launch file, a PCD file, joined to the home folder",
+          "default_map_limits_m": {
+            "x": 525,
+            "y": 525,
+            "z": 275
+          }
+        }
+      },
+      "launch": {
+        "Livox Mid-360": "ros2 launch super_odometry livox_mid360.launch.py",
+        "Ouster OS1-128": "ros2 launch super_odometry os1_128.launch.py",
+        "Velodyne VLP-16": "ros2 launch super_odometry vlp_16.launch.py"
+      },
+      "install": {
+        "recommended": "docker",
+        "commands": [
+          "mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src",
+          "git clone https://github.com/superxslam/SuperOdom",
+          "git clone https://github.com/Livox-SDK/livox_ros_driver2",
+          "git clone https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins",
+          "cd SuperOdom/ros2_humble_docker",
+          "docker build -t superodom-ros2:latest ."
+        ],
+        "image": "superodom-ros2:latest",
+        "then": "https://superodometry.com/superx-docs/quickstart.html#3-start-the-container"
+      },
+      "dependencies": {
+        "ROS 2": "Humble",
+        "Sophus": "97e7161",
+        "GTSAM": "4abef92, built with -DGTSAM_USE_SYSTEM_EIGEN=ON -DGTSAM_BUILD_WITH_MARCH_NATIVE=OFF",
+        "Ceres Solver": "f68321e7de8929fbcdb95dd42877531e64f72f66",
+        "PCL": "version not published yet",
+        "Eigen": "version not published yet"
+      },
+      "example_data": [
+        {
+          "name": "Demo bags for the three lidars",
+          "url": "https://drive.google.com/drive/folders/1oA0kRFIH0_8oyD32IW1vZitfxYunzdBr"
+        },
+        {
+          "name": "Demo bag with a map, for localization",
+          "url": "https://drive.google.com/drive/folders/1WOTj4j9t5LkKkdajFlj6bZcdmPcsJipz"
+        }
+      ],
+      "expected_output": {
+        "check": "While a demo bag plays, /state_estimation publishes poses and RViz shows the path and the map.",
+        "reference_trajectory": "not published yet"
+      },
+      "benchmarks": {
+        "demo_data": "not published yet",
+        "compute": "not published yet",
+        "papers": [
+          "https://arxiv.org/abs/2104.14938",
+          "https://arxiv.org/abs/2412.02901"
+        ]
+      }
+    },
+    {
+      "id": "tartanimu",
+      "name": {{ site.data.superx_packages.imu.name | jsonify }},
+      "status": {{ site.data.superx_packages.imu.status | jsonify }},
+      "status_note": {{ site.data.superx_packages.imu.note | jsonify }},
+      "installable": true,
+      "docs": "https://superodometry.com/superx-docs/imu-odometry.html",
+      "repository": "https://github.com/superxslam/TartanIMU",
+      "weights": "https://huggingface.co/Tartan-IMU/TartanIMU",
+      "purpose": "3D body-frame velocity from an IMU alone, for cars, quadrupeds, drones and people.",
+      "ros": {
+        "node": null,
+        "note": "Python package. No ROS 2 node is documented."
+      },
+      "inputs": [
+        {
+          "name": "trajectory file",
+          "format": "npz",
+          "keys": {
+            "retargetted_ts": "timestamps",
+            "retargetted_imu": "accelerometer and gyroscope",
+            "retargetted_pos": "ground-truth position",
+            "retargetted_quat": "ground-truth orientation, xyzw"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity",
+          "frame": "body",
+          "note": "Position comes from integrating it, so error grows with time"
+        }
+      ],
+      "install": {
+        "recommended": "pip",
+        "commands": [
+          "git clone https://github.com/superxslam/TartanIMU.git",
+          "cd TartanIMU",
+          "pip install -e .",
+          "pip install huggingface_hub",
+          "huggingface-cli download Tartan-IMU/TartanIMU --local-dir ./tartanimu_weights"
+        ]
+      },
+      "run": "python example/inference_example.py --config ./tartanimu_weights/config/unified.yaml --model ./tartanimu_weights/checkpoints/unified.pt --npz <path/to/trajectory.npz> --motion_type human",
+      "docker": "not published yet",
+      "dependencies": {
+        "Python": "3.10 or later",
+        "PyTorch": "2.0 or later"
+      },
+      "example_data": [
+        {
+          "name": "TartanIMU challenge data (you may need to request access)",
+          "url": "https://huggingface.co/datasets/Tartan-IMU/IROS-Tartan-IMU-Challenge"
+        }
+      ],
+      "expected_output": {
+        "check": "python -c \"from tartan_imu.model.registry import available; print(available())\"",
+        "prints": "['Foundation_Model', 'Transformer']"
+      },
+      "benchmarks": {
+        "reported_gain": "36% lower trajectory error (ATE), reported in the README",
+        "test_scores": "https://huggingface.co/Tartan-IMU/TartanIMU"
+      },
+      "limits": [
+        "model_name: Transformer raises NotImplementedError. Its core is not in the public release"
+      ]
+    },
+    {
+      "id": "supermap",
+      "name": {{ site.data.superx_packages.supermap.name | jsonify }},
+      "status": {{ site.data.superx_packages.supermap.status | jsonify }},
+      "status_note": {{ site.data.superx_packages.supermap.note | jsonify }},
+      "installable": false,
+      "docs": "https://superodometry.com/superx-docs/supermap.html",
+      "repository": "https://github.com/superxslam/SuperMap",
+      "project": "https://superodometry.com/supermap",
+      "paper": "https://www.roboticsproceedings.org/rss22/p052.pdf",
+      "purpose": "A map of objects over time. Each object keeps its label, place, relations and history.",
+      "interface_source": "The public README. It describes code that is not released yet.",
+      "inputs": [
+        {
+          "name": "RGB image",
+          "type": "sensor_msgs/Image"
+        },
+        {
+          "name": "camera info",
+          "type": "sensor_msgs/CameraInfo"
+        },
+        {
+          "name": "point cloud",
+          "type": "sensor_msgs/PointCloud2"
+        },
+        {
+          "name": "odometry",
+          "type": "nav_msgs/Odometry",
+          "note": "Super Odometry can provide it"
+        }
+      ],
+      "outputs": [
+        {
+          "topic": "/obj_points",
+          "type": "not published yet",
+          "content": "Points of each object"
+        },
+        {
+          "topic": "/obj_boxes",
+          "type": "not published yet",
+          "content": "A labelled box for each object"
+        },
+        {
+          "name": "JSON per frame",
+          "fields": [
+            "id",
+            "label",
+            "center",
+            "bbox3d",
+            "spatial_relations",
+            "status",
+            "latest_stamp"
+          ]
+        }
+      ],
+      "dependencies": {
+        "ROS 2": "Jazzy, for live use",
+        "Python": "3.10 or later",
+        "GPU": "NVIDIA, 16 GB or more"
+      },
+      "launch": "not published yet",
+      "docker": "not published yet",
+      "example_data": "comes with the code",
+      "benchmarks": "see the paper"
+    },
+    {
+      "id": "superx-navigation",
+      "name": {{ site.data.superx_packages.nav.name | jsonify }},
+      "status": {{ site.data.superx_packages.nav.status | jsonify }},
+      "status_note": {{ site.data.superx_packages.nav.note | jsonify }},
+      "installable": false,
+      "docs": "https://superodometry.com/superx-docs/navigation.html",
+      "purpose": "Turns a sentence into a place in the SuperMap map and drives there.",
+      "inputs": [
+        {
+          "name": "request",
+          "type": "text"
+        },
+        {
+          "name": "objects",
+          "source": "supermap"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "motion to the goal",
+          "type": "not published yet"
+        }
+      ],
+      "shown_on": [
+        "wheelchair",
+        "mecanum base"
+      ],
+      "evidence": "Four individual real runs, not a success-rate test",
+      "videos": [
+        "https://superodometry.com/video/supermap/mecanum_boardgame_shelf.mp4",
+        "https://superodometry.com/video/supermap/wheelchair_plant_fire_edited.mp4",
+        "https://superodometry.com/video/supermap/mecanum_bookshelf_plant.mp4",
+        "https://superodometry.com/video/supermap/mecanum_painting_fridge.mp4"
+      ],
+      "launch": "not published yet",
+      "benchmarks": "not published yet"
+    },
+    {
+      "id": "holosoma-global",
+      "name": {{ site.data.superx_packages.holosoma.name | jsonify }},
+      "status": {{ site.data.superx_packages.holosoma.status | jsonify }},
+      "status_note": {{ site.data.superx_packages.holosoma.note | jsonify }},
+      "installable": true,
+      "external": true,
+      "owner": "Amazon FAR",
+      "docs": "https://superodometry.com/superx-docs/holosoma-global.html",
+      "repository": "https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker",
+      "project": "https://amazon-far.github.io/holosoma-tracker/",
+      "paper": "https://arxiv.org/abs/2611.40248",
+      "purpose": "Whole-body tracking for the Unitree G1 in the world frame.",
+      "inputs": [
+        {
+          "name": "reference motion",
+          "format": "npz at 50 Hz",
+          "keys": [
+            "fps",
+            "joint_names",
+            "joint_pos",
+            "body_names",
+            "body_quat_w",
+            "body_pos_w"
+          ]
+        },
+        {
+          "name": "pelvis pose",
+          "type": "geometry_msgs/PoseStamped",
+          "set_with": "--task.mocap-pose-topic",
+          "when": "--task.root-source mocap"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint targets",
+          "count": 29,
+          "rate_hz": 50
+        }
+      ],
+      "root_sources": [
+        "mocap",
+        "sim",
+        "local"
+      ],
+      "checkpoints": [
+        "holosoma_local.onnx",
+        "holosoma_global_mocap.onnx",
+        "holosoma_global_superodom.onnx"
+      ],
+      "safety": "Damps the joints and exits if the root pose is older than 0.5 s while tracking. It does not check a reference for feasibility or collisions.",
+      "install": {
+        "guide": "https://superodometry.com/superx-docs/holosoma-global.html#install"
+      },
+      "benchmarks": "https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/MODEL_CARD.md"
+    }
+  ],
+  "planned_tool_interface": {
+    "status": "planned, not in any released code, names may change",
+    "calls": [
+      {
+        "call": "localize()",
+        "purpose": "Where am I?"
+      },
+      {
+        "call": "map()",
+        "purpose": "Build the 3D map"
+      },
+      {
+        "call": "query_map(question)",
+        "purpose": "What is around me, and where?"
+      },
+      {
+        "call": "navigate(goal)",
+        "purpose": "Go to a place"
+      },
+      {
+        "call": "track_motion(motion)",
+        "purpose": "Whole-body motion on a humanoid"
+      }
+    ]
+  },
+  "links": {
+    "release_status": "https://superodometry.com/superx-docs/release-status.html",
+    "citations": "https://superodometry.com/superx-docs/citations.html",
+    "datasets": "https://superodometry.com/superx-docs/datasets.html",
+    "issues": "https://github.com/superxslam/SuperOdom/issues",
+    "discord": "https://discord.com/invite/Huf2GJx32y"
+  }
+}

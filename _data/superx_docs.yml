@@ -1,0 +1,11 @@
+# Sidebar and page order of the SuperX docs (rendered by _layouts/superx_docs.html).
+- group: Get started
+  pages: [index, quickstart, architecture, compare, agents]
+- group: State estimation
+  pages: [super-odometry, localization, imu-odometry]
+- group: Navigation
+  pages: [supermap, navigation]
+- group: Whole-body motion
+  pages: [holosoma-global]
+- group: Resources
+  pages: [datasets, contribute, release-status, citations, your-robot]

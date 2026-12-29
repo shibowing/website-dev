@@ -1,0 +1,39 @@
+{%- assign pk = site.data.superx_packages -%}
+<section class="sx-sec" id="stack"><div class="sx-wrap">
+<h2 class="sx-h">The full stack of an autonomous robot</h2>
+<p class="sx-lead">Every robot has to answer five questions. SuperX and one external project answer four of them. The fifth is yours.</p>
+<div class="sxf" id="sxf">
+<div class="sxf-qs" role="group" aria-label="Five questions"><button type="button" class="sxf-q on" style="--o:1" data-go="so" data-t="1" aria-pressed="true"><i aria-hidden="true"></i><b>1</b><span>Where am I?<small>Super Odometry, camera and IMU odometry</small></span></button><button type="button" class="sxf-q" style="--o:3" data-go="map" data-t="2" aria-pressed="false"><i aria-hidden="true"></i><b>2</b><span>What is around me?<small>SuperMap</small></span></button><button type="button" class="sxf-q" style="--o:5" data-go="nav" data-t="3" aria-pressed="false"><i aria-hidden="true"></i><b>3</b><span>How do I get there?<small>SuperX navigation</small></span></button><button type="button" class="sxf-q" style="--o:7" data-go="holosoma" data-t="4" aria-pressed="false"><i aria-hidden="true"></i><b>4</b><span>How do I move my body?<small>Holosoma-Global</small></span></button><button type="button" class="sxf-q" style="--o:9" data-go="brain" data-t="5" aria-pressed="false"><i aria-hidden="true"></i><b>5</b><span>What should I do?<small>Your policy or AI agent</small></span></button></div>
+<div class="sxf-d">{% include superx/relations_fig.html %}</div>
+<div class="sxf-ps" id="sxf-ps">
+<article class="sxf-p on" data-p="so" data-t="1"><div class="sxf-v"><video data-auto muted loop playsinline preload="none" poster="/assets/superx/robots/multi_floor.jpg" aria-label="Lidar localization across several floors"><source src="/assets/superx/media/multi_floor.mp4" type="video/mp4"></video></div>
+<div class="sxf-x"><div class="sxf-ch" role="group" aria-label="Pose source"><button type="button" data-go="so">Super Odometry</button><button type="button" data-go="cmo">Cameras</button><button type="button" data-go="imu">IMU</button></div><h3>Super Odometry<span class="sxf-st ok">{{ pk.so.status }}</span></h3><p>Gives the whole stack one world pose, from lidar and an IMU.</p>
+<dl><div><dt>Takes in</dt><dd>Lidar, IMU (optional)</dd></div><div><dt>Gives out</dt><dd>World pose, 3D map</dd></div></dl>
+<p class="sxf-l"><a href="#c-so">See it in detail</a><a href="/superx-docs/super-odometry.html">Docs</a><a href="https://github.com/superxslam/SuperOdom" target="_blank" rel="noopener">Code</a></p><p class="sxf-c">Real run, SuperLoc module, 16&times; speed</p></div></article>
+<article class="sxf-p" data-p="cmo" data-t="1">
+<div class="sxf-x"><div class="sxf-ch" role="group" aria-label="Pose source"><button type="button" data-go="so">Super Odometry</button><button type="button" data-go="cmo">Cameras</button><button type="button" data-go="imu">IMU</button></div><h3>Camera odometry<span class="sxf-st">{{ pk.cmo.status }}</span></h3><p>Pose for robots without lidar. We will show it later.</p>
+<dl><div><dt>Takes in</dt><dd>RGB, thermal, IMU</dd></div><div><dt>Gives out</dt><dd>World pose without lidar</dd></div></dl></div></article>
+<article class="sxf-p" data-p="imu" data-t="1"><div class="sxf-v"><video data-auto data-from="0" data-to="16" muted loop playsinline preload="none" poster="/img/tartanimu/science-robotics-quadruped.jpg" aria-label="A real quadruped robot climbs stairs"><source src="/video/tartanimu/science-robotics-quadruped.mp4" type="video/mp4"></video></div>
+<div class="sxf-x"><div class="sxf-ch" role="group" aria-label="Pose source"><button type="button" data-go="so">Super Odometry</button><button type="button" data-go="cmo">Cameras</button><button type="button" data-go="imu">IMU</button></div><h3>IMU odometry<span class="sxf-st ok">{{ pk.imu.status }}</span></h3><p>Estimates motion from the IMU alone, for when lidar and cameras both fail.</p>
+<dl><div><dt>Takes in</dt><dd>IMU</dd></div><div><dt>Gives out</dt><dd>Velocity</dd></div></dl>
+<p class="sxf-l"><a href="#c-imu">See it in detail</a><a href="/superx-docs/imu-odometry.html">Docs</a><a href="https://github.com/superxslam/TartanIMU" target="_blank" rel="noopener">Code</a></p><p class="sxf-c">Real quadruped run</p></div></article>
+<article class="sxf-p" data-p="map" data-t="2"><div class="sxf-v"><video data-auto data-from="5.5" data-to="35" muted loop playsinline preload="none" poster="/img/supermap/posters/video2_v2.jpg" aria-label="A real robot maps a building twice"><source src="/assets/superx/media/changes.mp4" type="video/mp4"></video></div>
+<div class="sxf-x"><h3>SuperMap<span class="sxf-st">{{ pk.supermap.status }}</span></h3><p>Builds a 3D map of objects. On a second visit it notices what moved.</p>
+<dl><div><dt>Takes in</dt><dd>RGB, point cloud, world pose</dd></div><div><dt>Gives out</dt><dd>Objects with labels and history</dd></div></dl>
+<p class="sxf-l"><a href="#c-supermap">See it in detail</a><a href="/superx-docs/supermap.html">Docs</a></p><p class="sxf-c">Real run</p></div></article>
+<article class="sxf-p" data-p="nav" data-t="3"><div class="sxf-v"><video data-auto data-from="0" data-to="20" muted loop playsinline preload="none" poster="/assets/superx/media/boardgame.jpg" aria-label="A real robot is asked for a board game and drives to the shelf"><source src="/assets/superx/media/boardgame.mp4" type="video/mp4"></video></div>
+<div class="sxf-x"><h3>SuperX navigation<span class="sxf-st">{{ pk.nav.status }}</span></h3><p>&ldquo;Fetch me a board game from the shelf.&rdquo; It finds the shelf in the map and drives there.</p>
+<dl><div><dt>Takes in</dt><dd>A sentence, objects from the map</dd></div><div><dt>Gives out</dt><dd>Motion to the goal</dd></div></dl>
+<p class="sxf-l"><a href="#c-nav">See it in detail</a><a href="/superx-docs/navigation.html">Docs</a></p><p class="sxf-c">Real run, Super Odometry pose</p></div></article>
+<article class="sxf-p" data-p="holosoma" data-t="4"><div class="sxf-v"><video data-auto muted loop playsinline preload="none" aria-label="A real Unitree G1 moves a bottle between two tables"><source src="https://amazon-far.github.io/holosoma-tracker/videos/two_table_teleop_replay.mp4" type="video/mp4"></video></div>
+<div class="sxf-x"><h3>Holosoma-Global<span class="sxf-st">{{ pk.holosoma.status }}</span></h3><p>Puts a humanoid&rsquo;s hands and feet at the right spot in the world. Released by Amazon FAR.</p>
+<dl><div><dt>Takes in</dt><dd>Reference motion, world pose</dd></div><div><dt>Gives out</dt><dd>Joint targets at 50&nbsp;Hz</dd></div></dl>
+<p class="sxf-l"><a href="#c-holosoma">See it in detail</a><a href="/superx-docs/holosoma-global.html">Docs</a><a href="https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker" target="_blank" rel="noopener">Code</a></p><p class="sxf-c">Real run, motion capture then Super Odometry pose</p></div></article>
+<article class="sxf-p" data-p="brain" data-t="5"><div class="sxf-v sxf-code" role="img" aria-label="Planned interface: a request becomes query_map, then navigate"><p>&ldquo;Bring me a board game.&rdquo;</p><code>query_map("board games")</code><code>navigate(shelf)</code><small>Planned interface</small></div>
+<div class="sxf-x"><h3>Your brain<span class="sxf-st">Yours</span></h3><p>You decide what the robot should do. Plug in your own end-to-end policy or AI agent.</p>
+<dl><div><dt>Takes in</dt><dd>World pose, map</dd></div><div><dt>Gives out</dt><dd>Goals and motions</dd></div></dl>
+<p class="sxf-l"><a href="#brain">See how to connect it</a></p></div></article>
+</div>
+</div>
+<p class="sxp-fig"><b>Figure 1.</b> <span class="sxf-hint">Select any part to see it run. Dashed lines have not been shown on real data yet.</span> <a href="/superx-docs/architecture.html">See every input and output</a> <button type="button" class="sxf-tour" id="sxf-tour" hidden>Pause tour</button></p>
+</div></section>

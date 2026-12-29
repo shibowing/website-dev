@@ -1,0 +1,96 @@
+- name: SIMON
+  color: "#3b6fd8"
+  title: "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots"
+  venue: arXiv 2026
+  use: Its physical-verifier pipeline feeds the humanoid tracker with Super Odometry ("SuperOdom") pose.
+  evidence: Project page system diagram feeds the tracker from "SuperOdom".
+  status: verified
+  humanoid: true
+  page: https://simon-agentic-humanoid.github.io/
+  paper: https://arxiv.org/abs/2612.35514
+  teaser: https://huggingface.co/datasets/RunpeiDong/SIMON-project-page/resolve/main/media/film/simon_film.mp4
+  clip: https://huggingface.co/datasets/RunpeiDong/SIMON-project-page/resolve/main/media/dit/exec_box.mp4
+- name: PanTact
+  color: "#d2558a"
+  title: "PanTact: Teaching Whole-Body Dexterity with a Wearable Contact Interface"
+  venue: CoRL 2026
+  use: Brings gripper-frame actions into the world frame with Super Odometry pose on a Unitree G1.
+  evidence: Paper text names Super Odometry as the pose estimate.
+  status: verified
+  humanoid: true
+  page: https://pantact.github.io/
+  paper: https://arxiv.org/abs/2610.12558
+  teaser: https://pantact.github.io/video/web/hero.mp4
+- name: SceneBot
+  color: "#1e9a8a"
+  title: "SceneBot: Contact-Prompted General Humanoid Whole Body Tracking with Scene-Interaction"
+  venue: arXiv 2026
+  use: Uses Super Odometry for the global root position, orientation and velocity of its whole-body tracker.
+  evidence: Paper Sec. 3.3 names SuperOdometry.
+  status: verified
+  humanoid: true
+  page: https://ericcsr.github.io/scenebot/
+  paper: https://arxiv.org/abs/2606.27581
+  teaser: https://ericcsr.github.io/scenebot/static/videos/scenebot_videos/teaser.mp4
+- name: HomeBody
+  color: "#d98a1c"
+  title: "HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own"
+  venue: 2026
+  use: Localizes the G1 with Super Odometry and aligns its map with the reconstructed simulation.
+  evidence: Project page names Super Odometry.
+  status: verified
+  humanoid: true
+  page: https://tml.stanford.edu/homebody/
+  paper: https://arxiv.org/abs/2612.36163
+  teaser: https://tml.stanford.edu/homebody/videos/teaser.mp4
+- name: SSIO
+  color: "#7a5bd0"
+  title: "SSIO: Self-Supervised Inertial Odometry"
+  venue: arXiv 2026
+  use: Uses Super Odometry as the reference trajectory on a Unitree G1.
+  evidence: Project page labels the G1 reference as Super Odometry.
+  status: verified
+  humanoid: true
+  page: https://ssio-imu.github.io
+  paper: https://arxiv.org/abs/2610.25988
+  teaser: https://ssio-imu.github.io/video/teaser.mp4
+  clip: https://ssio-imu.github.io/video/teaser-hero.mp4
+  fit: contain
+- name: MATCHA
+  color: "#c04a3a"
+  title: "Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities"
+  venue: arXiv 2026
+  use: Runs online on a Unitree G1 with Super Odometry as its lidar odometry, switching between motion trackers as the task changes.
+  evidence: "Paper Sec. IV-H: 'with LiDAR odometry [62]'; ref. 62 is Super Odometry (checked 2026-12-24)."
+  status: listed
+  humanoid: false
+  page: https://matcha-humanoid.github.io/
+  paper: https://arxiv.org/abs/2612.22832
+  teaser: https://matcha-humanoid.github.io/media/g1-stairs-then-box-tag.mp4
+- name: EPO
+  color: "#4a7d2c"
+  title: Energy-Based Policy Orchestration
+  venue: arXiv 2026
+  use: Chooses between several humanoid policies while the robot moves, so it can carry, balance and climb.
+  status: listed
+  page: https://yewr.github.io/epo
+  paper: https://arxiv.org/abs/2611.02546
+  teaser: https://yewr.github.io/epo/media/real_pick_up_box.mp4
+- name: VLK
+  color: "#2f6fd6"
+  title: "VLK: Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes"
+  venue: arXiv 2026
+  use: Follows written instructions to walk, pick up and put down objects in real rooms.
+  status: listed
+  page: https://vision-language-kinematics.github.io
+  paper: https://arxiv.org/abs/2606.30645
+  teaser: https://vision-language-kinematics.github.io/videos/highlight.mp4
+- name: Unified Inertial Encoder
+  color: "#7a5bd0"
+  title: A Unified Inertial Encoder for Human and Humanoid Motion
+  venue: arXiv 2026
+  use: Learns from human motion, then estimates and describes the motion of a real G1 from its IMUs.
+  status: listed
+  page: https://unified-inertial-encoder.github.io/
+  paper: https://arxiv.org/abs/2611.10137
+  teaser: https://unified-inertial-encoder.github.io/video/hero.mp4

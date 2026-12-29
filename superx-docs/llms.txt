@@ -1,0 +1,56 @@
+---
+sitemap: false
+layout: none
+permalink: /superx-docs/llms.txt
+---
+{% assign pk = site.data.superx_packages -%}
+# SuperX
+
+> The Deployment Layer for Physical AI. Reliable localization, spatial intelligence and motion awareness for robots operating in the real world.
+
+Machine-readable interface: https://superodometry.com/superx-docs/superx.json
+Checked: 2026-12-28
+
+## Rules for agents
+
+- Check the status of a package before you suggest it. Only "Open source" packages can be installed from SuperX.
+- localize(), map(), query_map(), navigate() and track_motion() are a planned interface. No released code has them. Do not call them.
+- Holosoma-Global is an external project released by Amazon FAR. It is not a SuperX package.
+- If a fact is marked "not published yet", say so. Do not guess it.
+- Ask the user before starting a controller on a real robot.
+
+## Packages
+
+- [Super Odometry](https://superodometry.com/superx-docs/super-odometry.html): {{ pk.so.status }}. Pose and map from lidar, with or without an IMU. ROS 2 Humble. Code: https://github.com/superxslam/SuperOdom
+- [TartanIMU](https://superodometry.com/superx-docs/imu-odometry.html): {{ pk.imu.status }}. Body-frame velocity from an IMU alone. Python and PyTorch. Code: https://github.com/superxslam/TartanIMU
+- [SuperMap](https://superodometry.com/superx-docs/supermap.html): {{ pk.supermap.status }}. A map of objects over time. {{ pk.supermap.note }}
+- [SuperX navigation](https://superodometry.com/superx-docs/navigation.html): {{ pk.nav.status }}. From a sentence to a place in the map. {{ pk.nav.note }}
+- Camera odometry: {{ pk.cmo.status }}. {{ pk.cmo.note }}
+- [Holosoma-Global](https://superodometry.com/superx-docs/holosoma-global.html): {{ pk.holosoma.status }}. Whole-body tracking for the Unitree G1. {{ pk.holosoma.note }}
+
+## Start here
+
+- [Quick start](https://superodometry.com/superx-docs/quickstart.html): run Super Odometry on recorded data in Docker
+- [Use your own robot](https://superodometry.com/superx-docs/super-odometry.html#use-your-own-robot): topics and lidar-to-IMU calibration
+- [Localize in a known map](https://superodometry.com/superx-docs/localization.html)
+- [How the packages fit together](https://superodometry.com/superx-docs/architecture.html): inputs, outputs and the shared pose message
+
+## Super Odometry in short
+
+- Launch: ros2 launch super_odometry livox_mid360.launch.py (or os1_128.launch.py, vlp_16.launch.py)
+- Input topics: imu_topic and laser_topic in super_odometry/config/<sensor>.yaml. Leave imu_topic empty for lidar only.
+- Pose: /state_estimation (nav_msgs/Odometry). World frame: map. Sensor frame: sensor. The pose describes the sensor, not the robot base.
+- Health: /state_estimation_health (std_msgs/Bool)
+- Scan in the world frame: /registered_scan (sensor_msgs/PointCloud2)
+
+## Not published yet
+
+- A reference trajectory and expected error for the Super Odometry demo data
+- CPU, GPU and memory use of Super Odometry
+- Code for SuperMap, SuperX navigation and camera odometry
+
+## More
+
+- [Release status](https://superodometry.com/superx-docs/release-status.html)
+- [How to cite](https://superodometry.com/superx-docs/citations.html)
+- [Datasets](https://superodometry.com/superx-docs/datasets.html)

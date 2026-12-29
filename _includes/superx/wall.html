@@ -1,0 +1,20 @@
+<div class="sx-wall">
+{% for w in site.data.superx_wall %}{% if w.status == 'verified' or site.superx_show_pending or include.listed and w.status == 'listed' %}{% if include.split and w.status == 'listed' and w.evidence == nil %}{% continue %}{% endif %}{% if include.humanoid != true or w.humanoid %}
+<div class="sx-card{% if w.status == 'pending' %} sx-pending{% endif %}" style="--c:{{ w.color | default: '#4f9a00' }}">
+<div class="sx-media">{% if w.teaser %}{% if include.autoplay %}<span class="sx-ph sx-back" aria-hidden="true"><span class="sx-ab">{{ w.name }}</span></span><video data-auto{% if w.fit %} style="object-fit:contain;background:#000"{% endif %} muted loop playsinline preload="none" aria-label="{{ w.name }}: video from the authors' project page"><source src="{{ w.clip | default: w.teaser }}" type="video/mp4"></video>{% else %}<button type="button" class="sx-ph" data-mp4="{{ w.teaser }}" aria-label="Play the {{ w.name }} teaser (streams from the authors' site)"><span class="sx-ab">{{ w.name }}</span><span class="sx-pi" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M5 3.4v9.2l7.6-4.6Z"/></svg></span><span class="sx-pl">Play teaser</span><span class="sx-nt">Streams from the authors' site on click</span></button>{% endif %}{% else %}<a class="sx-ph" href="{{ w.page }}" target="_blank" rel="noopener"><span class="sx-ab">{{ w.name }}</span><span class="sx-pl">Project page &#8599;</span></a>{% endif %}</div>
+<h4>{{ w.name }}</h4><p class="sx-ti">{{ w.title }} &middot; {{ w.venue }}</p>
+{% if w.use %}<p>{{ w.use }}</p>{% else %}<p class="sx-pn">{{ w.note }}</p>{% endif %}
+<p class="sx-ln"><a href="{{ w.page }}" target="_blank" rel="noopener">Project page</a>{% if w.paper %} &middot; <a href="{{ w.paper }}" target="_blank" rel="noopener">Paper</a>{% endif %}</p>
+</div>{% endif %}{% endif %}{% endfor %}
+</div>
+{% if include.split %}<h3 class="sxp-h3 sxp-more">More humanoid work from the community</h3>
+<div class="sx-wall">
+{% for w in site.data.superx_wall %}{% if w.status == 'listed' and w.evidence == nil %}{% if include.humanoid != true or w.humanoid %}
+<div class="sx-card{% if w.status == 'pending' %} sx-pending{% endif %}" style="--c:{{ w.color | default: '#4f9a00' }}">
+<div class="sx-media">{% if w.teaser %}{% if include.autoplay %}<span class="sx-ph sx-back" aria-hidden="true"><span class="sx-ab">{{ w.name }}</span></span><video data-auto{% if w.fit %} style="object-fit:contain;background:#000"{% endif %} muted loop playsinline preload="none" aria-label="{{ w.name }}: video from the authors' project page"><source src="{{ w.clip | default: w.teaser }}" type="video/mp4"></video>{% else %}<button type="button" class="sx-ph" data-mp4="{{ w.teaser }}" aria-label="Play the {{ w.name }} teaser (streams from the authors' site)"><span class="sx-ab">{{ w.name }}</span><span class="sx-pi" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M5 3.4v9.2l7.6-4.6Z"/></svg></span><span class="sx-pl">Play teaser</span><span class="sx-nt">Streams from the authors' site on click</span></button>{% endif %}{% else %}<a class="sx-ph" href="{{ w.page }}" target="_blank" rel="noopener"><span class="sx-ab">{{ w.name }}</span><span class="sx-pl">Project page &#8599;</span></a>{% endif %}</div>
+<h4>{{ w.name }}</h4><p class="sx-ti">{{ w.title }} &middot; {{ w.venue }}</p>
+{% if w.use %}<p>{{ w.use }}</p>{% else %}<p class="sx-pn">{{ w.note }}</p>{% endif %}
+<p class="sx-ln"><a href="{{ w.page }}" target="_blank" rel="noopener">Project page</a>{% if w.paper %} &middot; <a href="{{ w.paper }}" target="_blank" rel="noopener">Paper</a>{% endif %}</p>
+</div>{% endif %}{% endif %}{% endfor %}
+</div>
+{% endif %}<p class="sx-fine">Titles and links as published by their authors. {% if include.autoplay %}Videos stream from the authors' own sites. Click a video to pause it.{% else %}Teaser videos stream from the authors' own sites only when you press play.{% endif %}</p>

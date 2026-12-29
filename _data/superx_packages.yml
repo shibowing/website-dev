@@ -1,0 +1,30 @@
+so:
+  name: Super Odometry
+  status: Open source
+  ok: true
+  note: The code is public.
+imu:
+  name: IMU odometry (TartanIMU)
+  status: Open source
+  ok: true
+  note: The code and the weights are public.
+supermap:
+  name: SuperMap
+  status: Release pending
+  soon: pending
+  note: The paper, the demo and the README are public. The code will follow. There is no date yet.
+nav:
+  name: SuperX navigation
+  status: Research preview
+  soon: preview
+  note: Shown in four real runs. The code is not released.
+cmo:
+  name: Camera odometry
+  status: Preview
+  soon: preview
+  note: Pose from RGB and thermal cameras with an IMU. We will show it later. The code is not released.
+holosoma:
+  name: Holosoma-Global
+  status: External project
+  soon: external
+  note: Released by Amazon FAR, not by SuperX. Shibo Zhao is a contributor.

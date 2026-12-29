@@ -1,0 +1,144 @@
+{% assign is_imuchallenge_page = false %}
+{% assign is_imuchallenge_home = false %}
+{% if page.url == '/imuchallenge/' or page.url contains '/imuchallenge/' %}
+    {% assign is_imuchallenge_page = true %}
+{% endif %}
+{% if page.url == '/imuchallenge/' or page.permalink == '/imuchallenge/' %}
+    {% assign is_imuchallenge_home = true %}
+{% endif %}
+
+{% if page.menubar or page.menubar_toc or page.platform_sidebar %}
+    {% assign has_left_sidebar = true %}
+{% endif %}
+
+{% if page.platform_sidebar %}
+    {% assign content_width = 'is-9-desktop is-12-tablet' %}
+{% elsif has_left_sidebar and page.show_sidebar %}
+    {% assign content_width = 'is-4' %} 
+{% elsif page.show_sidebar %}
+    {% assign content_width = 'is-8' %}
+{% elsif has_left_sidebar %}
+    {% assign content_width = 'is-7' %}
+{% elsif page.slim_content_width %}
+    {% assign content_width = 'is-8' %} 
+{% else %}
+    {% assign content_width = 'is-12' %} 
+{% endif %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    {%- assign sxd = "Reliable localization, spatial intelligence and motion awareness for robots operating in the real world." %}
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="{{ sxd }}">
+    <meta property="og:title" content="SuperX: The Deployment Layer for Physical AI">
+    <meta property="og:description" content="{{ sxd }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://superodometry.com/superx">
+    <meta property="og:image" content="https://superodometry.com/assets/superx/brand/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://superodometry.com/assets/superx/brand/og.jpg">
+    
+    
+    <title>SuperX: The Deployment Layer for Physical AI</title>
+    <link rel="canonical" href="https://superodometry.com/superx">
+    
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/app.css">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/superx/brand/icon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/superx/brand/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/superx/brand/icon-180.png">
+    <meta name="msapplication-TileColor" content="#b91d47">
+    <meta name="theme-color" content="#ffffff">
+
+    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  {% if page.datatable == true %}
+  <!-- Include the standard DataTables bits -->
+  <link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.13/css/jquery.dataTables.css">
+  <script type="text/javascript" charset="utf8" src="//cdn.datatables.net/1.10.13/js/jquery.dataTables.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('div.datatable-begin').nextUntil('div.datatable-end', 'table').addClass('display');
+      $('table.display').DataTable({
+        paging: false,
+        stateSave: true,
+        searching: true
+      });
+    });
+  </script>
+  {% endif %}
+  {% if page.link-new-tab == true %}
+    <script>
+      $(document).ready(function () {
+          $('.content a').attr({'target':'_blank', 'rel':'noopener noreferrer'});
+        });
+    </script>
+  {% endif %}
+
+    {%- if site.google_analytics -%}
+      {%- include google-analytics.html -%}
+    {%- endif -%}
+    {%- include head-scripts.html -%}
+
+    <!-- Added by Chen -->
+    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=5ee902d30e78e50012567eb4&product=inline-follow-buttons&cms=sop' async='async'></script>
+
+    <!-- for mathjax support -->
+    {% if page.usemathjax %}
+      <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+        });
+      </script>
+      <script type="text/javascript" async src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    {% endif %}
+
+</head>
+<body{% if is_imuchallenge_home %} class="imuchallenge-site imuchallenge-home{% if page.body_class %} {{ page.body_class }}{% endif %}"{% elsif is_imuchallenge_page %} class="imuchallenge-site{% if page.body_class %} {{ page.body_class }}{% endif %}"{% elsif page.body_class %} class="{{ page.body_class }}"{% endif %}>
+    {% include header.html %} {% unless page.hide_hero %} {% include hero.html %} {% endunless %} {% include callouts.html %}
+    <section class="section">
+        <div class="container">
+            <div class="columns">
+                {% if page.platform_sidebar %}
+                <div class="column is-3-desktop is-12-tablet imuchallenge-platform-nav-column">
+                    {% include imuchallenge-platform-sidebar.html %}
+                </div>
+                {% elsif page.menubar_toc %}
+                <div class="column is-3-desktop is-3-tablet">
+                    {% assign contentsTitle = page.toc_title | default: 'Contents' %}
+                    {% include toc.html html=content class='menu-list' h_min=2 h_max=30 contents_title=contentsTitle %}
+                </div>
+                {% elsif page.menubar %}
+                <div class="column is-4-desktop is-4-tablet">
+                    {% include menubar.html %}
+                </div>
+                {% endif %}
+
+                {% if page.slim_content_width %}
+                <div class="column is-2">
+
+                </div>
+                {% endif %}
+                <div class="column {{ content_width }}">
+                    {% include tabs.html %} {% include showcase.html %} <div class="content">{{ content }}</div>
+                </div>
+                {% if site.posts and page.show_sidebar %}
+                <div class="column is-4-desktop is-12-tablet">
+                    {% include latest-posts.html %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    {% unless page.hide_footer %} {% include footer.html %} {% endunless %}
+    <script src="{{ site.baseurl }}/assets/js/app.js" type="text/javascript"></script>
+    {%- include footer-scripts.html -%}
+</body>
+
+</html>
