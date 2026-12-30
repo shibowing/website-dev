@@ -15,7 +15,8 @@ links:
   GitHub: https://github.com/superxslam/TartanIMU
   Model weights: https://huggingface.co/Tartan-IMU/TartanIMU
   Paper (CVPR 2025): https://openaccess.thecvf.com/content/CVPR2025/papers/Zhao_Tartan_IMU_A_Light_Foundation_Model_for_Inertial_Positioning_in_CVPR_2025_paper.pdf
-  Live demo: https://superodometry.com/imuchallenge/data/explorer/
+  Research blog: /blog/imu-foundation-model/
+  Data explorer: https://superodometry.com/imuchallenge/data/explorer/
 ---
 
 ## What it does
@@ -99,6 +100,10 @@ For the training logger, install with `pip install -e ".[logging]"`. For several
 | `--resume_from` | Continue a stopped run, optimizer included |
 | `--exp_name` | Rename the experiment and its output |
 | `--pdb` | Single-process debugging |
+
+## Compare your model
+
+In the summer of 2026 we opened one test for everyone, the [TartanIMU Challenge](https://superodometry.com/imuchallenge/): one model, four kinds of motion, hidden answers. 131 teams took part. The [research blog](/blog/imu-foundation-model/) shows what they found out, what does not work yet, and how to test your own model.
 
 ## Limits
 

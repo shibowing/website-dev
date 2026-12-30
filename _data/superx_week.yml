@@ -6,8 +6,8 @@
 - day: Tue
   date: Dec 29
   title: TartanIMU
-  blurb: Motion from an IMU alone. The code and the weights are public.
-  link: /tartanimu
+  blurb: "Motion from an IMU alone. The code and the weights are public. New on the blog: what 131 teams found out."
+  link: /blog/imu-foundation-model/
 - day: Wed
   date: Dec 30
   title: Holosoma-Global
