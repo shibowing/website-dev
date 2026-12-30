@@ -35,3 +35,6 @@ potree.html
 Gemfile.lock.ruby40
 /.local-build.sh
 /.superpowers/
+
+# MSO site build scripts: local paths and tooling, not part of the site
+mso/_build/

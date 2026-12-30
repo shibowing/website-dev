@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSO and LingBot-Map 2.0, side by side</title>
+<style>
+:root{--bg:#0b0d11;--panel:#14161b;--line:#2a2e37;--ink:#eef0f3;--dim:#979eaa;--lb:#e56aa6;--mso:#9085e9;--ref:#ffd23f;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 var(--sans);overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;min-height:0;overflow:hidden;touch-action:none;background:radial-gradient(120% 90% at 50% 0,#1b1e28,#0b0d11 75%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.lab{position:absolute;top:12px;pointer-events:none;max-width:46%;text-shadow:0 1px 4px #000}
+.lab b{display:block;font-size:17px;font-weight:600}.lab small{display:block;color:var(--dim);font-size:12.5px}
+.lab .off{display:block;font:700 clamp(30px,4.6vw,58px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0 2px;color:#fff}.lab .off em{font:600 .36em var(--sans);letter-spacing:0;margin-left:.3em}.lab .ate{font-size:13px;color:var(--ink)}
+#lA{left:14px}#lB{right:14px;text-align:right}#lA b{color:var(--lb)}#lB b{color:#b4acf2}
+#div{position:absolute;top:0;bottom:0;width:26px;margin-left:-13px;cursor:ew-resize;touch-action:none;background:none;border:0;padding:0}
+#div::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#fff;opacity:.85}
+#div i{position:absolute;left:1px;top:50%;width:24px;height:36px;margin-top:-18px;border-radius:12px;background:#fff;box-shadow:0 2px 10px #0008}
+#div i::before{content:"‹›";position:absolute;inset:0;color:#14161b;font:700 15px/34px var(--sans);text-align:center;font-style:normal}
+#div.fixed{pointer-events:none}#div.fixed i{display:none}#div.fixed::before{opacity:.25}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#14161be6;border:1px solid var(--line);border-radius:8px;padding:12px 18px;text-align:center;min-width:230px}
+#load i{display:block;height:3px;background:var(--line);margin-top:9px}#load i b{display:block;height:100%;width:0;background:var(--mso)}
+#key{position:absolute;left:14px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:500;pointer-events:none;text-shadow:0 1px 4px #000}#key span{display:flex;align-items:center;gap:7px}#key i{width:22px;height:5px;border-radius:3px;background:var(--ref);box-shadow:0 0 0 1.5px #000}#key .er{background:repeating-linear-gradient(90deg,#ff2d20 0 3px,#ff2d2030 3px 7px);height:12px;box-shadow:none}
+#foot{border-top:1px solid var(--line);background:var(--panel);padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;grid-column:1/-1}
+button,select{font:500 13px var(--sans);color:var(--ink);background:transparent;border:1px solid #3a3f4a;border-radius:6px;padding:6px 11px;cursor:pointer}select{background:var(--panel)}
+button:hover{border-color:var(--dim)}:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
+[aria-pressed=true]{background:var(--ink);color:#0b0d11;border-color:var(--ink)}
+#play{min-width:68px;background:var(--mso);border-color:var(--mso);color:#0b0d11}
+label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px}input[type=range]{accent-color:var(--mso);width:90px}
+#plotbox{position:relative;height:158px;min-width:0}#plot{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:none}
+#cams{display:flex;gap:8px}.cam{height:158px;aspect-ratio:4/3;border-radius:5px;background:#000 no-repeat;position:relative}.cam span{position:absolute;left:5px;top:5px;font-size:11.5px;background:#000a;padding:1px 6px;border-radius:3px}
+#tcam{aspect-ratio:5/4}
+@media(max-width:760px){.cam{display:none}.hide{display:none}.lab b{font-size:14px}.lab small{display:none}.lab span{font-size:12px}#plotbox{height:118px}button{padding:6px 8px}#key{font-size:11.5px;gap:2px 10px}}
+.lab .off{white-space:nowrap}@media(max-width:760px){.lab .off{font-size:25px}.lab .off em{font-size:10px}#key{gap:2px 8px;font-size:10.5px}}
+body.emb .hide-emb{display:none}@media(max-width:760px){body.emb #view,body.emb #right,body.emb #foot label{display:none}#foot{padding:8px 10px}}
+</style></head><body><div id="app">
+<div id="stage" aria-label="3D maps from both methods. Drag to rotate, right-drag to move, scroll to zoom.">
+  <div class="lab" id="lA"><b>LingBot-Map 2.0</b><span class="off" id="oA"></span><span class="ate" id="sA"></span></div>
+  <div class="lab" id="lB"><b>MSO, Active BA</b><span class="off" id="oB"></span><span class="ate" id="sB"></span><small hidden></small></div>
+  <button id="div" aria-label="Move the divider with the arrow keys"><i></i></button>
+  <div id="key"><span><i></i>Ground truth (LiDAR)</span><span><i class="er"></i>Error: red bars, one per second</span></div>
+  <div id="load" role="status"><span id="ltxt">Loading maps</span><i><b id="lbar"></b></i></div>
+</div>
+<div id="foot">
+  <div id="plotbox"><canvas id="plot" role="img" aria-label="Position error over time for both methods"></canvas></div>
+  <div id="cams"><div class="cam" id="cam"><span>RGB</span></div><div class="cam" id="tcam"><span>Thermal</span></div></div>
+  <div class="row">
+    <button id="play">Pause</button>
+    <div class="seg hide-emb" id="seq" role="group" aria-label="Sequence"><button data-v="run10">SubT 10</button><button data-v="smokeroom">SmokeRoom</button></div>
+    <button id="spin" aria-pressed="true">Rotate</button>
+    <div class="seg" id="mode" role="group" aria-label="Layout"><button data-v="side" aria-pressed="true">Side by side</button><button data-v="wipe" aria-pressed="false">Slider</button></div>
+    <div class="seg" id="right" role="group" aria-label="MSO map"><button data-v="mso" aria-pressed="true">MSO RGB</button><button data-v="msoth" aria-pressed="false">MSO thermal</button><button data-v="lidar" aria-pressed="false">LiDAR</button></div>
+    <div class="seg" id="view" role="group" aria-label="View"><button data-v="orbit" aria-pressed="true">Orbit</button><button data-v="top" aria-pressed="false">Top</button><button data-v="follow" aria-pressed="false">Follow</button></div>
+    <label class="hide-emb"><input type="checkbox" id="cloud" checked> map</label><label><input type="checkbox" id="path" checked> paths</label>
+    <label class="hide hide-emb">speed <select id="speed"><option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option></select></label>
+  </div>
+</div></div>
+<script src="../../js/vendor/three.r128.min.js"></script>
+<script>
+const $ = id => document.getElementById(id), T = THREE, DPR = Math.min(devicePixelRatio || 1, 2);
+const ATE = { run10: ['2.12', '0.148'], smokeroom: ['7.31', '0.437'] };
+let back = 0; // a drag stops the turning; it turns again 6 s after the last touch, unless Rotate was switched off
+let M, seq, mode = 'side', right = 'mso', view = 'orbit', split = .5, t = 0, playing = true, token = 0, clouds = {}, paths = {}, az = -2.2, el = .95, dist = 24, ready = false, hold = 0, auto = true, seen = true, spin = !matchMedia('(prefers-reduced-motion: reduce)').matches, engaged = false;
+const EMB = window.parent !== window; document.body.classList.toggle('emb', EMB);
+new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe(document.documentElement);
+const target = new T.Vector3();
+let R; try { R = new T.WebGLRenderer({ antialias: false, alpha: true }); } catch (e) { $('ltxt').textContent = 'This comparison needs WebGL, which this browser does not provide.'; throw e; }
+R.setPixelRatio(DPR); R.setClearColor(0, 0); R.autoClear = false; $('stage').prepend(R.domElement);
+const cam = new T.PerspectiveCamera(50, 1, .05, 250); cam.up.set(0, 0, 1);
+const scP = new T.Scene(), scO = new T.Scene(), qS = new T.Scene(), qC = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const U = { uF: { value: 900 }, uCeil: { value: 2 }, uD: { value: DPR } };
+const mat = new T.ShaderMaterial({ uniforms: U, vertexShader: `attribute vec3 acol; uniform float uF,uCeil,uD; varying vec3 c; void main(){ c = pow(acol, vec3(.85)); vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv; gl_PointSize = clamp(.025*uF/max(-mv.z,.05),1.,3.)*1.*uD; if(position.z>uCeil) gl_Position = vec4(2.,2.,2.,1.); }`, fragmentShader: 'varying vec3 c; void main(){ gl_FragColor = vec4(c,1.); }' });
+const rt = new T.WebGLRenderTarget(2, 2, { minFilter: T.NearestFilter, magFilter: T.NearestFilter }); rt.depthTexture = new T.DepthTexture(2, 2); rt.depthTexture.type = T.UnsignedIntType; rt.scissorTest = true;
+// eye-dome shading: a pixel darkens by how far its neighbours sit in front of it
+const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uR: { value: new T.Vector2() } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy,0.,1.); }',
+  fragmentShader: `uniform sampler2D tC,tD; uniform vec2 uR; varying vec2 v; float lin(float d){ float z=d*2.-1.; return 2.*.05*250./(250.05-z*249.95); }
+  void main(){ float d=texture2D(tD,v).x; if(d>=1.){ gl_FragColor=vec4(0.); gl_FragDepthEXT=1.; return; } float c=log2(lin(d)),s=0.; for(int i=0;i<8;i++){ float a=float(i)*.78539816; float n=texture2D(tD,v+vec2(cos(a),sin(a))*1.4/uR).x; s+= n>=1. ? .08 : max(0.,c-log2(lin(n))); } gl_FragColor=vec4(texture2D(tC,v).rgb*exp(-s*.8),1.); gl_FragDepthEXT=d; }`,
+  depthFunc: T.AlwaysDepth, transparent: true, blending: T.NoBlending, extensions: { fragDepth: true } })); quad.frustumCulled = false; qS.add(quad);
+
+/* ---- loading: one layer at a time, only when shown ---- */
+const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('A map file did not load')); i.src = src; });
+async function layer(key, my) {
+  if (clouds[key]) return; const L = M.layers.find(l => l.key === key), P = new Float32Array(L.n * 3), C = new Uint8Array(L.n * 3); let off = 0; $('load').hidden = false;
+  for (const [f, n, w, h] of L.files) { const im = await image(f); if (my !== token) return; const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const px = g.getImageData(0, 0, w, h).data, N = n * 9, b = new Uint8Array(N);
+    for (let i = 0, j = 0; j < N; i += 4) { b[j++] = px[i]; if (j < N) b[j++] = px[i + 1]; if (j < N) b[j++] = px[i + 2]; }
+    const q = new Uint16Array(b.buffer, 0, n * 3); for (let i = 0; i < n * 3; i++) P[off * 3 + i] = M.lo[i % 3] + q[i] * M.vox; C.set(b.subarray(n * 6), off * 3); off += n; prog(n); await new Promise(r => setTimeout(r)); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('acol', new T.BufferAttribute(C, 3, true)); const c = new T.Points(g, mat); c.frustumCulled = false; scP.add(c); clouds[key] = { c, L };
+}
+let want = 0, got = 0; const prog = n => { got += n; $('lbar').style.width = got / want * 100 + '%'; };
+async function need(keys) { const my = token, miss = keys.filter(k => !clouds[k]); if (!miss.length) return; want = miss.reduce((a, k) => a + M.layers.find(l => l.key === k).n, 0); got = 0; $('lbar').style.width = 0; $('ltxt').textContent = `Loading maps, ${miss.reduce((a, k) => a + M.layers.find(l => l.key === k).mb, 0).toFixed(0)} MB`;
+  for (const k of miss) { await layer(k, my); if (my !== token) return; } $('load').hidden = true; }
+function tube(P, col, r) { const n = P.length, s = 6, pos = new Float32Array(n * s * 3), ix = [], a = new T.Vector3(), b = new T.Vector3(), d = new T.Vector3(), up = new T.Vector3(0, 0, 1), p = i => new T.Vector3(P[i][1], P[i][2], P[i][3]);
+  for (let i = 0; i < n; i++) { const c = p(i); d.subVectors(p(Math.min(n - 1, i + 1)), p(Math.max(0, i - 1))); a.crossVectors(d, up); if (a.lengthSq() < 1e-9) a.set(1, 0, 0); a.normalize(); b.crossVectors(d, a).normalize(); for (let k = 0; k < s; k++) { const th = k / s * 6.2832, j = (i * s + k) * 3; ['x', 'y', 'z'].forEach((q, m) => { pos[j + m] = c[q] + r * (Math.cos(th) * a[q] + Math.sin(th) * b[q]); }); } }
+  for (let i = 0; i < n - 1; i++) for (let k = 0; k < s; k++) { const u = i * s + k, v = i * s + (k + 1) % s; ix.push(u, u + s, v, v, u + s, v + s); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(ix); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: col, depthTest: false, transparent: true })); m.frustumCulled = false; m.userData.per = s * 6; return m; }
+// position on the ground-truth path at a given time
+function refAt(q) { const P = M.ref, i = idx(P, q), a = P[i], b = P[Math.min(P.length - 1, i + 1)], f = b[0] > a[0] ? Math.max(0, Math.min(1, (q - a[0]) / (b[0] - a[0]))) : 0; return [1, 2, 3].map(j => a[j] + (b[j] - a[j]) * f); }
+function band(P) { const A = P.filter(p => p[0] >= 0 && p[0] <= M.end), pos = new Float32Array(A.length * 6), ix = []; A.forEach((p, i) => { const r = refAt(p[0]); pos.set([p[1], p[2], p[3], ...r], i * 6); if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1); });
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(ix); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0xff2d20, side: T.DoubleSide, transparent: true, opacity: .2, depthTest: false, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 0; m.userData.times = A.map(p => [p[0]]); return m; }
+const UP = new T.Vector3(0, 1, 0), dv = new T.Vector3(), dw = new T.Vector3();
+function span(m, a, b, r) { dv.subVectors(b, a); const L = Math.max(1e-3, dv.length()); m.position.copy(a).addScaledVector(dv, .5); m.scale.set(r, L, r); m.quaternion.setFromUnitVectors(UP, dv.normalize()); }
+// one red bar per second from the estimate to the ground truth at that moment, true to length
+function rungs(P, r) { const A = []; let next = 0; for (const p of P) if (p[0] >= next && p[0] <= M.end) { A.push(p); next = p[0] + 1; }
+  const m = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 6), new T.MeshBasicMaterial({ color: 0xff2d20, depthTest: false, transparent: true }), A.length), o = new T.Object3D(), a = new T.Vector3(), b = new T.Vector3();
+  A.forEach((p, i) => { a.set(p[1], p[2], p[3]); b.set(...refAt(p[0])); span(o, a, b, r); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.frustumCulled = false; m.renderOrder = 3.5; m.userData.times = A.map(p => [p[0]]); return m; }
+async function open(s) {
+  seq = s; token++; const my = token; ready = false; [...scP.children, ...scO.children].forEach(o => { o.parent.remove(o); o.geometry.dispose(); }); clouds = {}; paths = {};
+  press('seq', s); $('load').hidden = false; $('ltxt').textContent = 'Loading maps'; $('lbar').style.width = 0;
+  const m = await (await fetch(s + '/meta.json')).json(); if (my !== token) return; M = m; M.end = Math.min(m.tmax, Math.max(m.mso[m.mso.length - 1][0], m.lingbot[m.lingbot.length - 1][0]));
+  const B = M.box; target.set((B[0] + B[2]) / 2, (B[1] + B[3]) / 2, M.floor + 1); dist = Math.max(B[2] - B[0], B[3] - B[1]) * (s === 'run10' ? 1.2 : 1.12) * Math.min(2, Math.max(1, 1.9 * $('stage').clientHeight / $('stage').clientWidth)); U.uCeil.value = M.ceil0;
+  const z = s === 'run10' ? 1 : 1.7, ball = (c, r, o) => { const h = new T.Mesh(new T.SphereGeometry(r * z, 16, 12), new T.MeshBasicMaterial({ color: c, depthTest: false, transparent: true })); h.renderOrder = o; return h; };
+  // ground truth: the widest line, yellow on a dark rim, always drawn whole. Red bars, one per second and true to length for both methods, are drawn over the lines so that small errors show too.
+  const rim = tube(M.ref, 0x000000, .075 * z), gt = tube(M.ref, 0xffd23f, .045 * z); rim.renderOrder = 1; gt.renderOrder = 2; scO.add(rim, gt); paths.ref = { o: gt, rim, h: ball(0xffd23f, .1, 5) }; scO.add(paths.ref.h);
+  [['lingbot', 0xe56aa6, 0xff9ccb], ['mso', 0x7a6cf0, 0xb4acf2]].forEach(([k, c, hc]) => { const o = tube(M[k], c, .032 * z), h = ball(hc, .12, 6), b = band(M[k]), g = rungs(M[k], .026 * z), bar = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 10), new T.MeshBasicMaterial({ color: 0xff3b30, depthTest: false, transparent: true })); o.renderOrder = 3; bar.renderOrder = 4; scO.add(o, h, b, g, bar); paths[k] = { o, h, b, g, bar, z }; });
+  t = 0; hold = 0; auto = true; setPlay(true); ready = true; frames(true); plot(); await need(['lingbot', right]); window.mapReady = true;
+}
+/* ---- time ---- */
+const idx = (P, q) => { let a = 0, b = P.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (P[m][0] <= q) a = m; else b = m - 1; } return a; };
+const count = (L, q) => L.counts[Math.min(M.steps - 1, Math.max(0, Math.floor(q / M.tmax * M.steps)))];
+let lastF = -1, lastTh = -1;
+function frames(force) { const put = (id, A, i) => { const per = A.cols * A.rows, c = i % per, e = $(id); e.style.backgroundImage = `url(${A.files[Math.floor(i / per)]})`; e.style.backgroundSize = `${A.cols * 100}% ${A.rows * 100}%`; e.style.backgroundPosition = `${c % A.cols / (A.cols - 1) * 100}% ${Math.floor(c / A.cols) / (A.rows - 1) * 100}%`; };
+  const find = a => { let lo = 0, hi = a.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (a[m] <= t) lo = m; else hi = m - 1; } return lo; }, i = find(M.cams), j = find(M.thermal.t); if (force || i !== lastF) put('cam', M.atlas, lastF = i); if (force || j !== lastTh) put('tcam', M.thermal.atlas, lastTh = j); }
+/* ---- error plot ---- */
+function plot() { const c = $('plot'), r = c.getBoundingClientRect(), W = r.width, H = r.height; if (!M || W < 20) return; if (c.width !== Math.round(W * DPR)) c.width = Math.round(W * DPR); if (c.height !== Math.round(H * DPR)) c.height = Math.round(H * DPR); const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
+  const top = Math.max(...M.lingbot.map(p => p[4])) * 1.05, l = 34, b = 17, tp = 18, X = v => l + v / M.end * (W - l - 8), Y = v => tp + (1 - v / top) * (H - tp - b); x.font = '11.5px "IBM Plex Sans",system-ui,sans-serif'; x.fillStyle = '#979eaa'; x.strokeStyle = '#2a2e37'; x.lineWidth = 1;
+  const st = top > 12 ? 5 : 2; for (let v = 0; v < top; v += st) { x.beginPath(); x.moveTo(l, Y(v)); x.lineTo(W - 8, Y(v)); x.stroke(); x.textAlign = 'right'; x.fillText(v, l - 6, Y(v) + 4); } x.textAlign = 'center'; for (let v = 0; v <= M.end; v += 50) x.fillText(v + ' s', Math.max(l + 6, X(v)), H - 3);
+  x.textAlign = 'left'; x.fillText('Error: distance from ground truth (m)', l, 11);
+  const line = (k, end) => { const A = M[k].filter(p => p[0] >= 0 && p[0] <= Math.min(end, M.end)); x.beginPath(); A.forEach((p, i) => i ? x.lineTo(X(p[0]), Y(p[4])) : x.moveTo(X(p[0]), Y(p[4]))); return A; };
+  x.lineJoin = 'round'; x.lineCap = 'round';
+  // each method's error, filled down to zero, up to now
+  { for (const k of ['lingbot', 'mso']) { const A = line(k, t); if (A.length < 2) continue; x.lineTo(X(A[A.length - 1][0]), Y(0)); x.lineTo(X(A[0][0]), Y(0)); x.closePath(); const g = x.createLinearGradient(0, tp, 0, H - b); g.addColorStop(0, '#ff5a4f88'); g.addColorStop(1, '#ff5a4f22'); x.fillStyle = g; x.fill(); } }
+  for (const [k, col, w] of [['lingbot', '#ff7db8', 3.5], ['mso', '#a79dff', 4]]) { x.strokeStyle = col; x.globalAlpha = .28; x.lineWidth = 2; line(k, 1e9); x.stroke(); x.globalAlpha = 1; x.lineWidth = w; line(k, t); x.stroke(); }
+  x.strokeStyle = '#eef0f3'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(X(t), tp); x.lineTo(X(t), H - b); x.stroke();
+  const a = M.lingbot[idx(M.lingbot, t)][4], m = M.mso[idx(M.mso, t)][4], right = X(t) > W - 150; x.textAlign = right ? 'right' : 'left';
+  for (const [nm, v, col, dy] of [['LingBot', a, '#ff7db8', -8], ['MSO', m, '#b9b1ff', -8]]) { x.fillStyle = col; x.beginPath(); x.arc(X(t), Y(v), 5.5, 0, 7); x.fill(); x.font = '700 14px "IBM Plex Sans",system-ui,sans-serif'; x.lineWidth = 4; x.strokeStyle = '#14161b'; const tx = X(t) + (right ? -11 : 11), ty = Math.max(tp + 10, nm === 'LingBot' ? Math.min(Y(v) + dy, Y(m) - 26) : Y(v) + dy), s2 = `${nm} ${v.toFixed(2)} m`; x.strokeText(s2, tx, ty); x.fillText(s2, tx, ty); }
+  // while it runs: how far off each method is right now. At the end: the error over the whole run.
+  const fin = t >= M.end - .05, big = (v, i) => fin ? `${ATE[seq][i]} m<em>error</em>` : `${v.toFixed(2)} m<em>off now</em>`, sub = i => fin ? 'Trajectory error over the whole run (ATE)' : `Whole run: ${ATE[seq][i]} m (ATE)`;
+  $('oA').innerHTML = big(a, 0); $('oB').innerHTML = big(m, 1); $('sA').textContent = sub(0); $('sB').textContent = sub(1); }
+const seek = ev => { const r = $('plot').getBoundingClientRect(); t = Math.max(0, Math.min(M.end, (ev.clientX - r.left - 34) / (r.width - 42) * M.end)); auto = false; setPlay(false); };
+$('plot').onpointerdown = ev => { $('plot').setPointerCapture(ev.pointerId); seek(ev); }; $('plot').onpointermove = ev => { if (ev.buttons) seek(ev); };
+/* ---- draw ---- */
+const eye = new T.Vector3(), look = new T.Vector3();
+function place() { if (view === 'follow') { const P = M.ref, i = idx(P, t), a = P[Math.max(0, i - 8)], b = P[Math.min(P.length - 1, i + 8)], h = new T.Vector2(b[1] - a[1], b[2] - a[2]); if (h.lengthSq() < .01) h.set(look.x - eye.x, look.y - eye.y); h.normalize(); const e = new T.Vector3(P[i][1] - 8 * h.x, P[i][2] - 8 * h.y, P[i][3] + 6), l = new T.Vector3(P[i][1] + 2 * h.x, P[i][2] + 2 * h.y, P[i][3]); const k = playing ? .05 : 1; eye.lerp(e, k); look.lerp(l, k); cam.position.copy(eye); cam.lookAt(look); return; }
+  const e = view === 'top' ? 1.5699 : el; cam.position.set(target.x + dist * Math.cos(az) * Math.cos(e), target.y + dist * Math.sin(az) * Math.cos(e), target.z + dist * Math.sin(e)); cam.lookAt(target); }
+function draw() { const b = $('stage').getBoundingClientRect(), W = Math.round(b.width), H = Math.round(b.height); if (W < 10 || H < 10 || !ready) return; const pw = Math.round(W * DPR), ph = Math.round(H * DPR); const cv = R.domElement; if (cv.width !== pw || cv.height !== ph) { R.setSize(W, H, false); rt.setSize(pw, ph); quad.material.uniforms.uR.value.set(pw, ph); }
+  const side = mode === 'side', sx = side ? W / 2 : W * split; $('div').style.left = sx + 'px'; $('div').classList.toggle('fixed', side); place(); cam.aspect = side ? W / 2 / H : W / H; cam.updateProjectionMatrix(); U.uF.value = H / 2 / Math.tan(cam.fov * Math.PI / 360);
+  const A = [side ? [0, W / 2] : [0, W], [0, sx], 'lingbot', 'lingbot'], B = [side ? [W / 2, W / 2] : [0, W], [sx, W - sx], right, 'mso'], show = $('cloud').checked, pa = $('path').checked;
+  const K = clouds[right]; Object.values(clouds).forEach(({ c, L }) => c.geometry.setDrawRange(0, count(L, L.key === 'lingbot' ? t + M.shift : t)));
+  for (const [v, s, key] of [A, B]) { rt.viewport.set(v[0] * DPR, 0, v[1] * DPR, ph); rt.scissor.set(s[0] * DPR, 0, s[1] * DPR, ph); R.setRenderTarget(rt); R.clear(); Object.entries(clouds).forEach(([k, o]) => { o.c.visible = show && k === key; }); R.render(scP, cam); }
+  R.setRenderTarget(null); R.setScissorTest(false); R.setViewport(0, 0, W, H); R.clear(); R.render(qS, qC); R.setScissorTest(true);
+  for (const [v, s, , pk] of [A, B]) { R.setViewport(v[0], 0, v[1], H); R.setScissor(s[0], 0, s[1], H); const g = paths.ref, G = refAt(t); for (const q of [g.o, g.rim, g.h]) q.visible = pa; g.h.position.set(...G);
+    for (const k of ['lingbot', 'mso']) { const { o, h, b, g: ru, bar, z } = paths[k], P = M[k], i = idx(P, t), vis = pa && k === pk; o.visible = h.visible = b.visible = ru.visible = bar.visible = vis; ru.count = t >= ru.userData.times[0][0] ? idx(ru.userData.times, t) + 1 : 0; o.geometry.setDrawRange(0, i * o.userData.per); h.position.set(P[i][1], P[i][2], P[i][3]); b.geometry.setDrawRange(0, idx(b.userData.times, t) * 6); const e = refAt(Math.min(t, P[P.length - 1][0])); span(bar, h.position, dw.set(e[0], e[1], e[2]), .075 * z); } R.render(scO, cam); } R.setScissorTest(false); }
+let last = performance.now();
+function tick(now) { requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000); last = now; if (!ready || document.hidden || !seen) return; if (playing && $('load').hidden) { t += dt * +$('speed').value; if (t >= M.end) { t = M.end; setPlay(false); hold = 0; } }
+  else if (auto && $('load').hidden && t >= M.end && (hold += dt) > 9) { t = 0; setPlay(true); } // rest on the result, then run again
+  if (back && pts.size) back = performance.now() + 6000;
+  if (back && performance.now() > back) { back = 0; if (view === 'orbit') setSpin(true); }
+  if (spin && view === 'orbit' && !drag) az += dt * .08; frames(); plot(); draw(); }
+requestAnimationFrame(tick);
+/* ---- controls ---- */
+const press = (g, v) => $(g).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+const group = (g, f) => $(g).querySelectorAll('button').forEach(b => b.onclick = () => { press(g, b.dataset.v); f(b.dataset.v); });
+function setPlay(v) { playing = v; $('play').textContent = v ? 'Pause' : 'Play'; } $('play').onclick = () => { auto = false; if (!playing && M && t >= M.end - .1) t = 0; setPlay(!playing); };
+const fail = e => { console.error(e); $('load').hidden = false; $('ltxt').textContent = e.message; };
+group('seq', v => { history.replaceState(null, '', '#' + v); setPlay(true); open(v).catch(fail); }); group('mode', v => { mode = v; split = .5; }); group('view', v => { view = v; if (v === 'follow' && M) { eye.set(target.x, target.y, 12); } });
+const names = { mso: ['MSO, Active BA', ''], msoth: ['MSO, Active BA', ''], lidar: ['LiDAR reference', 'What both maps are scored against'] };
+function setRight(v) { right = v; $('lB').querySelector('b').textContent = names[v][0]; { const s = $('lB').querySelector('small'); s.textContent = names[v][1]; s.hidden = !names[v][1]; } $('sB').hidden = $('oB').hidden = v === 'lidar'; if (M) need([v]).catch(fail); } group('right', setRight);
+function setSpin(v) { spin = v; $('spin').setAttribute('aria-pressed', v); } setSpin(spin); $('spin').onclick = () => { back = 0; if (view !== 'orbit') { view = 'orbit'; press('view', 'orbit'); setSpin(true); } else setSpin(!spin); };
+const pts = new Map(); let drag = null, pinch = 0; const S = R.domElement;
+S.style.touchAction = $('stage').style.touchAction = EMB ? 'pan-y' : 'none'; document.documentElement.addEventListener('pointerleave', () => { engaged = false; });
+S.onpointerdown = e => { engaged = true; pts.set(e.pointerId, e); S.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; if (view === 'follow') { view = 'orbit'; press('view', 'orbit'); } };
+S.onpointermove = e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) dist *= pinch / d; pinch = d; return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (dx || dy) { if (spin || back) back = performance.now() + 6000; setSpin(false); } drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.pan) { const k = dist * .0014, s = Math.sin(az), c = Math.cos(az); target.x += (s * dx - c * dy) * k * 1; target.y += (-c * dx - s * dy) * k; } else { az -= dx * .006; if (view === 'orbit') el = Math.max(.08, Math.min(1.55, el + dy * .005)); } };
+S.onpointerup = S.onpointercancel = e => { pts.delete(e.pointerId); pinch = 0; if (!pts.size) drag = null; }; S.oncontextmenu = e => e.preventDefault();
+S.addEventListener('wheel', e => { if (EMB && !engaged && !e.ctrlKey) return; e.preventDefault(); dist = Math.max(2, Math.min(120, dist * Math.exp(e.deltaY * .001))); }, { passive: false });
+const mv = e => { const r = $('stage').getBoundingClientRect(); split = Math.max(.03, Math.min(.97, (e.clientX - r.left) / r.width)); }; $('div').onpointerdown = e => $('div').setPointerCapture(e.pointerId); $('div').onpointermove = e => { if (e.buttons) mv(e); };
+$('div').onkeydown = e => { if (e.key === 'ArrowLeft') split = Math.max(.03, split - .03); if (e.key === 'ArrowRight') split = Math.min(.97, split + .03); };
+document.addEventListener('keydown', e => { if (e.code === 'Space' && !e.target.closest('button,input,select')) { e.preventDefault(); $('play').click(); } });
+open(location.hash === '#smokeroom' ? 'smokeroom' : 'run10').catch(fail);
+</script></body></html>
