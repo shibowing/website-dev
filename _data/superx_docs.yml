@@ -1,6 +1,6 @@
 # Sidebar and page order of the SuperX docs (rendered by _layouts/superx_docs.html).
 - group: Get started
-  pages: [index, quickstart, architecture, compare, agents]
+  pages: [index, quickstart, use-cases, architecture, compare, agents]
 - group: State estimation
   pages: [super-odometry, localization, imu-odometry]
 - group: Navigation

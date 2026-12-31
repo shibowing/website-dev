@@ -1,4 +1,3 @@
-{%- assign wk = site.data.superx_week -%}
 {%- assign pk = site.data.superx_packages -%}
 <link rel="stylesheet" href="/assets/css/superx.css">
 <link rel="stylesheet" href="/assets/superx/page/superx_page.css">
@@ -7,7 +6,7 @@
 
 <nav class="sxp-nav" aria-label="SuperX"><div class="sxp-bar">
 <a class="sxp-brand9" href="#top" aria-label="SuperX, back to top"><span class="sxp-app" aria-hidden="true"></span>SuperX</a>
-<span class="sxp-nl" id="sxp-nl"><a href="#stack">The stack</a><a href="#usecases">Use cases</a><a href="#deployed">Deployments</a><a href="#packages">Packages</a><a href="/superx-docs/index.html">Docs</a></span>
+<span class="sxp-nl" id="sxp-nl"><a href="#stack">The stack</a><a href="#deployed">Deployments</a><a href="#blog">Research blog</a><a href="/superx-docs/index.html">Docs</a></span>
 <span class="sxp-nr"><a class="sxp-ghl" href="https://github.com/superxslam" target="_blank" rel="noopener">GitHub</a><a class="sxp-pill" href="#start">Get started</a>
 <button type="button" class="sxp-thm" id="sxp-thm" aria-label="Switch to dark theme"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
 <button type="button" class="sxp-thm sxp-mnu" id="sxp-mnu" aria-label="Open the menu" aria-controls="sxp-toc" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></span>
@@ -16,42 +15,33 @@
 <p>Start</p>
 <a href="#top">Overview</a>
 <a href="#stack">The full stack</a>
-<a href="#usecases">Start from your problem</a>
-<p>1 &middot; State estimation</p>
+<p>See it work</p>
 <a href="#t-se">Where am I?</a>
-<p>2&ndash;3 &middot; Map and navigation</p>
 <a href="#t-nav">What is around me?</a>
-<a href="#t-pe">Build the map</a>
-<a href="#agent">Find an object</a>
-<p>4 &middot; Whole-body motion</p>
 <a href="#t-man">How do I move?</a>
-<p>5 &middot; Your brain</p>
-<a href="#brain">Policy or agent</a>
 <p>Evidence</p>
 <a href="#deployed">Deployments</a>
-<a href="#any">Robots and sensors</a>
 <a href="#community">Community</a>
-<p>Use it</p>
-<a href="#packages">Packages</a>
+<p>Read and use</p>
+<a href="#blog">Research blog</a>
 <a href="#start">Get started</a>
-<a href="#release">Release week</a>
 <a href="#team">Team</a>
 <a class="sxp-tdoc" href="/superx-docs/index.html">Documentation <span aria-hidden="true">&rarr;</span></a>
 </nav></aside>
 <header class="sxp-hero" id="top">
 <div class="sx-wrap sxp-h9">
 <div class="sxp-hl">
-<a class="sxp-ann" href="#release"><b>SuperX Week</b> Dec 28 &ndash; Jan 1 <span aria-hidden="true">&rarr;</span></a>
+<a class="sxp-ann" href="#blog"><b>SuperX Week</b> Jan 4 &ndash; 8 <span aria-hidden="true">&rarr;</span></a>
 <h1 class="sxp-word"><span class="sxp-logo" role="img" aria-label="SuperX"></span></h1>
 <p class="sxp-tag">The Deployment Layer<br>for Physical&nbsp;AI.</p>
 <p class="sxp-sub sxp-big">Reliable localization, spatial intelligence and motion awareness for robots operating in the real world.</p>
-<p class="sxp-act"><a class="sxp-pill" href="#packages">Explore open source</a><a class="sxp-btn9" href="/superx-docs/index.html">Read the docs</a></p>
+<p class="sxp-act"><a class="sxp-pill" href="#start">Get started</a><a class="sxp-btn9" href="/superx-docs/index.html">Read the docs</a></p>
 </div>
 <div class="sxp-reel"><div class="sxp-rg">
 <a class="sxp-t9 big" href="#agent"><video data-tile muted loop playsinline preload="none" poster="/assets/superx/media/boardgame.jpg" aria-label="A real robot is asked for a board game and drives to the shelf"><source src="/assets/superx/media/tile_boardgame.mp4" type="video/mp4"></video><span><b>Office</b>SuperX navigation</span></a>
 <a class="sxp-t9" href="#c-so"><video data-tile muted loop playsinline preload="none" poster="/assets/superx/media/multi_floor.jpg" aria-label="Lidar localization across several floors"><source src="/assets/superx/media/multi_floor.mp4" type="video/mp4"></video><span><b>Multi-floor</b>Super Odometry</span></a>
 <a class="sxp-t9 " href="#c-imu"><video data-tile muted loop playsinline preload="none" poster="/img/tartanimu/science-robotics-quadruped.jpg" aria-label="A real quadruped robot climbs stairs"><source src="/assets/superx/media/tile_stairs.mp4" type="video/mp4"></video><span><b>Stairs</b>TartanIMU</span></a>
-<a class="sxp-t9 cam" href="#t-pe"><video data-tile muted loop playsinline preload="none" poster="/assets/superx/robots/campus.jpg" aria-label="Camera view of a campus run with mapped objects outlined"><source src="/assets/superx/media/tile_campus.mp4" type="video/mp4"></video><span><b>Campus</b>SuperMap</span></a>
+<a class="sxp-t9 cam" href="#c-supermap"><video data-tile muted loop playsinline preload="none" poster="/assets/superx/robots/campus.jpg" aria-label="Camera view of a campus run with mapped objects outlined"><source src="/assets/superx/media/tile_campus.mp4" type="video/mp4"></video><span><b>Campus</b>SuperMap</span></a>
 </div><p class="sxp-rn">Real robots and real sensor data.</p></div>
 </div>
 <div class="sx-wrap"><ul class="sxp-proof">
@@ -62,47 +52,11 @@
 </ul></div>
 </header>
 {% include superx/stack.html %}
-<section class="sx-sec" id="usecases"><div class="sx-wrap">
-<h2 class="sx-h">Start from your problem</h2>
-<p class="sx-lead">Pick the one closest to yours. Each card says what you can use today, what is still a preview, and where to start.</p>
-<div class="sxp-uc">
-<article class="sxp-ucc"><img src="/assets/superx/fill/superloc_cave_poster.jpg" alt="Lidar map of a cave, from a SuperLoc run" loading="lazy" width="1280" height="720">
-<div class="sxp-uch"><p class="sxp-lt">Search and rescue, mines, underground</p><h3>Autonomy in challenging environments</h3></div>
-<p class="sxp-ucp">Smoke, dust and darkness blind cameras. A long tunnel gives a lidar little to hold on to.</p>
-<div><h4>What SuperX offers</h4><ul>
-<li><b><a href="#c-so">Super Odometry</a><i class="ok">{{ pk.so.status }}</i></b> Pose and map from lidar.</li>
-<li><b><a href="/superloc">SuperLoc</a><i class="ok">{{ pk.so.status }}</i></b> Its module for a map you already have. Reports a risk for each direction.</li>
-<li><b><a href="/superx-docs/release-status.html">Camera odometry</a><i>{{ pk.cmo.status }}</i></b> Pose from RGB and thermal cameras, without lidar.</li></ul></div>
-<div><h4>Already public</h4><p><a href="/superodom_v1">DARPA SubT Challenge</a>, on aerial, wheeled and legged robots.</p></div>
-<p class="sxp-ucs"><a href="/superx-docs/quickstart.html">Run the demo data</a><a href="/superx-docs/localization.html">Use your own map</a></p></article>
-
-<article class="sxp-ucc"><img src="/img/supermap/posters/mecanum_painting_fridge.jpg" alt="A mecanum robot drives through an office to an object it was asked for" loading="lazy" width="1280" height="720">
-<div class="sxp-uch"><p class="sxp-lt">Humanoids, wheelchairs, wheeled bases</p><h3>Humanoid and mobile robot deployment</h3></div>
-<p class="sxp-ucp">Outside the lab, a robot has to know where it is, remember what it saw, and get to a place nobody scripted.</p>
-<div><h4>What SuperX offers</h4><ul>
-<li><b><a href="#c-so">Super Odometry</a><i class="ok">{{ pk.so.status }}</i></b> One world pose for the whole robot.</li>
-<li><b><a href="#c-supermap">SuperMap</a><i>{{ pk.supermap.status }}</i></b> A map of objects that remembers what moved.</li>
-<li><b><a href="#c-nav">SuperX navigation</a><i>{{ pk.nav.status }}</i></b> From a sentence to the place.</li></ul></div>
-<div><h4>Already public</h4><p><a href="#agent">Four real runs</a> on a wheelchair and a mecanum base. <a href="#community">Six research projects</a> name Super Odometry, most of them on humanoids.</p></div>
-<p class="sxp-ucs"><a href="/superx-docs/super-odometry.html#use-your-own-robot">Set up your robot</a><a href="/superx-docs/architecture.html">See the inputs</a></p></article>
-
-<article class="sxp-ucc"><img src="/img/tartanimu/science-robotics-human-motion.jpg" alt="A person walks through a cave with a sensor on the back" loading="lazy" width="1280" height="720">
-<div class="sxp-uch"><p class="sxp-lt">Handheld and wearable recording<i>Exploring</i></p><h3>Embodied AI data collection</h3></div>
-<p class="sxp-ucp">A recording is only useful for training if its trajectory is right. Handheld and worn sensors shake and drift, and many have no lidar.</p>
-<div><h4>What SuperX offers</h4><ul>
-<li><b><a href="#c-imu">TartanIMU</a><i class="ok">{{ pk.imu.status }}</i></b> Motion from an IMU alone.</li>
-<li><b><a href="/superx-docs/release-status.html">Camera odometry</a><i>{{ pk.cmo.status }}</i></b> Pose from cameras and an IMU, without lidar.</li>
-<li><b>Not a product yet</b> We have not published a data-quality benchmark.</li></ul></div>
-<div><h4>Already public</h4><p>TartanIMU learned from <a href="/tartanimu">over 100 hours</a> of cars, legged robots, drones and people.</p></div>
-<p class="sxp-ucs"><a href="/superx-docs/imu-odometry.html">Try TartanIMU</a></p></article>
-</div>
-<p class="sxp-ucn">Using SuperX on your robot? <a href="/superx-docs/your-robot.html">Tell us about it</a>.</p>
-</div></section>
 <section class="sx-sec sxp-pil" id="t-se"><div class="sx-wrap"><span id="tasks"></span>
 <p class="sxp-pn"><b>1</b>State estimation</p>
 <h2 class="sx-h">Where am I?</h2>
-<p class="sx-lead">Know where the robot is from lidar, or from the IMU alone. A third way, from cameras, is a preview and will be shown later.</p>
-<div class="sxp-comp sxp-two">
+<p class="sx-lead">Three ways to know where the robot is: from lidar, from cameras, or from the IMU alone.</p>
+<div class="sxp-comp">
 <article class="sxp-cc" id="c-so" style="--c:#4f9a00"><div class="sxp-rv"><video data-auto muted loop playsinline preload="none" poster="/assets/superx/media/multi_floor.jpg" aria-label="Lidar-inertial localization across several floors, 16 times speed"><source src="/assets/superx/media/multi_floor.mp4" type="video/mp4"></video></div>
 <div class="sxp-cb"><p class="sxp-lt">Lidar</p><h3><a href="/">Super Odometry</a></h3>
 <p class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">SuperLoc</span><span class="sx-tg sep">lidar + IMU, 16&times; speed</span></p>
@@ -111,16 +65,24 @@
 <p class="sxp-pj"><a href="/">Super Odometry project page <span aria-hidden="true">&rarr;</span></a></p>
 <p class="sxp-lk"><a href="/superx-docs/super-odometry.html">Docs</a> &middot; <a href="https://github.com/superxslam/SuperOdom" target="_blank" rel="noopener">Code</a> &middot; <a href="/superloc">SuperLoc</a> &middot; <a href="/superodom_v1">First version, 2021</a></p></div></article>
 
+<article class="sxp-cc" id="c-vo" style="--c:#b8512f"><a class="sxp-rv" href="/mso/" aria-label="Open the MSO project page"><img src="/mso/img/film_poster.jpg" alt="3D map of a wooded park at night with the robot path, made from a thermal camera" loading="lazy" width="1600" height="900"></a>
+<div class="sxp-cb"><p class="sxp-lt">Cameras</p><h3><a href="/mso/">Visual odometry</a></h3>
+<p class="sxp-src"><span class="sx-tg real">Real data</span><span class="sx-tg so">MSO</span><span class="sx-tg sep">a park at night, thermal only</span></p>
+<p>Pose from RGB and thermal cameras, without lidar. It works out how far to trust each camera while the robot moves.</p>
+<p class="sxp-num"><b>RGB + thermal + IMU</b> <small>keeps going when smoke or darkness blinds one camera</small></p>
+<p class="sxp-pj"><a href="/mso/">MSO project page, with 3D maps <span aria-hidden="true">&rarr;</span></a></p>
+<p class="sxp-lk">{{ pk.cmo.status }}, code not released</p></div></article>
+
 <article class="sxp-cc" id="c-imu" style="--c:#1e9a8a"><div class="sxp-rv"><video data-auto muted loop playsinline preload="none" poster="/img/tartanimu/science-robotics-quadruped.jpg" aria-label="Real quadruped robot on stairs, then TartanIMU prediction against ground truth"><source src="/video/tartanimu/science-robotics-quadruped.mp4" type="video/mp4"></video></div>
 <div class="sxp-cb"><p class="sxp-lt">IMU only</p><h3><a href="/tartanimu">IMU odometry</a></h3>
 <p class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">TartanIMU</span><span class="sx-tg sep">quadruped &middot; IMU only</span></p>
-<p>Motion from the IMU alone, for when lidar and cameras both fail. The model is TartanIMU (CVPR 2025).</p>
+<p>Motion from the IMU alone, for when lidar and cameras both fail. The model is TartanIMU (CVPR 2025), a first step to an IMU foundation model.</p>
 <p class="sxp-num"><b>4 kinds of motion</b> <small>car, quadruped, drone and human, from 100+ hours of data</small></p>
-<p class="sxp-pj"><a href="/tartanimu">TartanIMU project page <span aria-hidden="true">&rarr;</span></a><br><a href="/blog/imu-foundation-model/">Research blog: what 131 teams found out <span aria-hidden="true">&rarr;</span></a></p>
+<p class="sxp-pj"><a href="/tartanimu">TartanIMU project page <span aria-hidden="true">&rarr;</span></a><br><a href="/blog/imu-foundation-model/">Blog: how far is an IMU foundation model? <span aria-hidden="true">&rarr;</span></a></p>
 <p class="sxp-lk"><a href="/superx-docs/imu-odometry.html">Docs</a> &middot; <a href="https://github.com/superxslam/TartanIMU" target="_blank" rel="noopener">Code</a> &middot; <a href="https://huggingface.co/Tartan-IMU/TartanIMU" target="_blank" rel="noopener">Weights</a></p></div></article>
 </div>
 </div></section>
-<section class="sx-sec sxp-pil" id="t-nav"><div class="sx-wrap">
+<section class="sx-sec sxp-pil" id="t-nav"><div class="sx-wrap"><span id="t-pe"></span><span id="agent"></span>
 <p class="sxp-pn"><b>2&ndash;3</b>Map and navigation</p>
 <h2 class="sx-h">What is around me, and how do I get there?</h2>
 <p class="sx-lead">SuperMap turns the run into a 3D map of objects. SuperX navigation takes a request in plain language, finds the object in that map and drives the robot to it.</p>
@@ -137,17 +99,7 @@
 <p>&ldquo;I want to play a board game. Fetch me one from the shelf.&rdquo; The robot finds the shelf in the map and drives there.</p>
 <p class="sxp-num"><b>4 real runs</b> on 2 robots <small>wheelchair and mecanum base</small></p>
 <p class="sxp-pj"><a href="/supermap#demos">Navigation on the SuperMap project page <span aria-hidden="true">&rarr;</span></a></p>
-<p class="sxp-lk"><a href="/superx-docs/navigation.html">Docs</a> &middot; <a href="#agent">Watch the runs</a> &middot; {{ pk.nav.status }}, code not released</p></div></article>
-</div>
-<div class="sxp-part" id="t-pe">
-<h3 class="sxp-h3">Build the map</h3>
-<p class="sx-lead">Objects keep their identity over time, indoors and outdoors. <a href="/supermap#demo">See the 2-hour campus map</a>.</p>
-<div class="sxp-vks"><figure class="sxp-vk"><div class="sxp-vt pano"><video data-auto muted loop playsinline preload="none" poster="/assets/superx/robots/campus.jpg"><source src="/assets/superx/media/campus.mp4" type="video/mp4"></video><span class="sxp-dur">0:59</span></div><figcaption><b>Across the campus</b><a href="/video/supermap/video1_v4.mp4" target="_blank" rel="noopener">Open HD</a><span class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">SuperMap</span></span></figcaption></figure><figure class="sxp-vk"><div class="sxp-vt pano"><video data-auto muted loop playsinline preload="none" poster="/img/supermap/posters/supermap_indoor_environment.jpg"><source src="/assets/superx/media/indoor.mp4" type="video/mp4"></video><span class="sxp-dur">1:03</span></div><figcaption><b>Inside a building</b><a href="/video/supermap/supermap_indoor_environment.mp4" target="_blank" rel="noopener">Open HD</a><span class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">SuperMap</span></span></figcaption></figure></div>
-</div>
-<div class="sxp-part" id="agent">
-<h3 class="sxp-h3">Tell your robot what to find</h3>
-<p class="sx-lead">Say what you want in plain language. The robot looks it up in the map and drives there.</p>
-<div class="sxp-vks"><figure class="sxp-vk"><div class="sxp-vt"><video data-auto muted loop playsinline preload="none" poster="/img/supermap/posters/wheelchair_plant_fire_edited.jpg"><source src="/assets/superx/media/plant_fire.mp4" type="video/mp4"></video><span class="sxp-dur">0:47</span></div><figcaption><b>Wheelchair &middot; plant &middot; fire extinguisher</b><a href="/video/supermap/wheelchair_plant_fire_edited.mp4" target="_blank" rel="noopener">Open HD</a><span class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">SuperMap + Super Odometry pose</span></span></figcaption></figure><figure class="sxp-vk"><div class="sxp-vt"><video data-auto muted loop playsinline preload="none" poster="/img/supermap/posters/mecanum_bookshelf_plant.jpg"><source src="/assets/superx/media/bookshelf_plant.mp4" type="video/mp4"></video><span class="sxp-dur">0:49</span></div><figcaption><b>Mecanum &middot; bookshelf &middot; plant</b><a href="/video/supermap/mecanum_bookshelf_plant.mp4" target="_blank" rel="noopener">Open HD</a><span class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">SuperMap + Super Odometry pose</span></span></figcaption></figure><figure class="sxp-vk"><div class="sxp-vt"><video data-auto muted loop playsinline preload="none" poster="/img/supermap/posters/mecanum_painting_fridge.jpg"><source src="/assets/superx/media/painting_fridge.mp4" type="video/mp4"></video><span class="sxp-dur">0:40</span></div><figcaption><b>Mecanum &middot; painting &middot; fridge</b><a href="/video/supermap/mecanum_painting_fridge.mp4" target="_blank" rel="noopener">Open HD</a><span class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">SuperMap + Super Odometry pose</span></span></figcaption></figure></div>
+<p class="sxp-lk"><a href="/superx-docs/navigation.html">Docs</a> &middot; <a href="/supermap#demos">Watch all four runs</a> &middot; {{ pk.nav.status }}, code not released</p></div></article>
 </div>
 </div></section>
 <section class="sx-sec sxp-pil" id="t-man"><div class="sx-wrap">
@@ -163,74 +115,30 @@
 <p class="sxp-pj"><a href="https://amazon-far.github.io/holosoma-tracker/" target="_blank" rel="noopener">Holosoma-Tracker project page <span aria-hidden="true">&rarr;</span></a></p>
 <p class="sxp-lk"><a href="/superx-docs/holosoma-global.html">Docs</a> &middot; <a href="https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker" target="_blank" rel="noopener">Code and checkpoints</a> &middot; <a href="https://arxiv.org/abs/2611.40248" target="_blank" rel="noopener">Paper</a></p></div></article>
 </div></section>
-<section class="sx-sec" id="brain"><div class="sx-wrap">
-<p class="sxp-pn"><b>5</b>The brain</p>
-<h2 class="sx-h">Bring your own brain</h2>
-<p class="sx-lead">Some teams train one end-to-end policy. Others let an AI agent plan and call tools. Once the job goes beyond what the camera sees right now, both need a position, a map and a way to move. That is the part SuperX covers.</p>
-<div class="sxp-brs">
-<article class="sxp-brc"><p class="sxp-lt">End-to-end</p><h3>I train policies</h3>
-<ul><li><b>Give the policy a world pose.</b> Use it as one more input, so the policy knows where it is after the target leaves the view.</li>
-<li><b>Label your data.</b> Add a trajectory to every recording, without motion capture.</li>
-<li><b>Track in the world frame.</b> Send whole-body motions to Holosoma-Global.</li></ul>
-<p class="sxp-brn">Start with <a href="/superx-docs/quickstart.html">Super Odometry</a>. <a href="#community">See who builds on it</a>.</p></article>
-<article class="sxp-brc"><p class="sxp-lt">Agentic</p><h3>I build agents</h3>
-<ul><li><b>Give the agent a memory.</b> Ask SuperMap what is around the robot, and where.</li>
-<li><b>Turn a sentence into motion.</b> SuperX navigation finds the object in the map and drives there. <a href="#agent">Watch the real runs</a>.</li>
-<li><b>Call the robot like a tool.</b> A small set of calls is planned, listed below.</li></ul>
-<p class="sxp-brn">Start with the <a href="/superx-docs/agents.html">page for coding agents</a>. Navigation is a research preview.</p></article>
-</div>
-<div class="sxp-tools"><p class="sxp-th">Planned tool interface</p>
-<ul>
-<li><code>localize()</code><span>Where am I?</span></li>
-<li><code>map()</code><span>Build the 3D map</span></li>
-<li><code>query_map(question)</code><span>What is around me?</span></li>
-<li><code>navigate(goal)</code><span>Go to a place</span></li>
-<li><code>track_motion(motion)</code><span>Move the whole body</span></li>
-</ul>
-<p class="sxp-note">Not shown in the clips above. Names may change.</p></div>
-<p class="sx-fine">These are ways to use the packages. We have not published a benchmark with an end-to-end policy or an AI agent on top yet. <a href="/superx-docs/compare.html">See how SuperX compares with other approaches</a>.</p>
-</div></section>
 <section class="sx-sec" id="deployed"><div class="sx-wrap">
-<h2 class="sx-h">Not a demo. Deployed.</h2>
+<span id="any"></span><h2 class="sx-h">Not a demo. Deployed.</h2>
 <ul class="sxp-dep">
 <li><a href="/superodom_v1"><b>DARPA Subterranean Challenge</b><span>Super Odometry on aerial, wheeled and legged robots</span><em>Project page</em></a></li>
 <li><a href="/supermap#demo"><b>Two hours across a campus</b><span>SuperMap, outdoors to indoors in one map</span><em>Open the 3D map</em></a></li>
-<li><a href="#agent"><b>Rooms the robot is asked to search</b><span>SuperMap and Super Odometry on a wheelchair and a mecanum base</span><em>Watch</em></a></li>
+<li><a href="/supermap#demos"><b>Rooms the robot is asked to search</b><span>SuperMap and Super Odometry on a wheelchair and a mecanum base</span><em>Watch</em></a></li>
 <li><a href="#c-holosoma"><b>A humanoid that holds its place</b><span>Holosoma-Global with Super Odometry on a Unitree G1</span><em>Watch</em></a></li>
 </ul>
-<div class="sxp-part" id="any"><h3 class="sxp-h3">Robots and sensors shown so far</h3>
-<p class="sx-lead">Each green cell links to a real run. A dash means we have not shown it yet, and you could be <a href="/superx-docs/contribute.html#add-your-robot">the first</a>.</p>
-<div class="sxp-scroll"><table class="sxp-t sxp-mxt sxp-mx2">
-<thead><tr><th>Robot</th><th>Lidar</th><th>RGB</th><th>Thermal</th><th>IMU only</th></tr></thead>
-<tbody>
-<tr><th>Drone</th><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="on"><a href="#c-imu">TartanIMU</a></td></tr>
-<tr><th>Legged</th><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="on"><a href="#c-imu">TartanIMU</a></td></tr>
-<tr><th>Humanoid</th><td class="on"><a href="#c-holosoma">Super Odometry</a></td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td></tr>
-<tr><th>Wheeled</th><td class="on"><a href="#agent">SuperMap</a></td><td class="on"><a href="#agent">SuperMap</a></td><td class="no">&mdash;</td><td class="on"><a href="#c-imu">TartanIMU</a></td></tr>
-<tr><th>Handheld</th><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="on"><a href="#c-imu">TartanIMU</a></td></tr>
-</tbody></table></div>
-<p class="sx-fine">SuperMap uses RGB with depth or lidar.</p></div>
+<p class="sx-fine"><a href="/superx-docs/use-cases.html#robots-and-sensors">See every robot and sensor shown so far</a>.</p>
 </div></section>
 <section class="sx-sec" id="community"><div class="sx-wrap">
 <h2 class="sx-h">Built on Super Odometry</h2>
 <p class="sx-lead">Research projects that run or evaluate their robots with Super Odometry.</p>
-{% include superx/wall.html autoplay=true listed=true split=true %}
+{% include superx/wall.html autoplay=true listed=true split=true fold=true %}
 <p class="sxp-wallcta"><a class="sxp-pill" href="https://github.com/superxslam/SuperOdom/issues/new" target="_blank" rel="noopener">Add your project</a> <a href="/superx-docs/contribute.html">How to contribute</a></p>
 </div></section>
-<section class="sx-sec" id="packages"><div class="sx-wrap">
-<h2 class="sx-h">Start with one package</h2>
-<p class="sx-lead">You do not have to adopt the whole stack. Each package has its own guide and status. <a href="/superx-docs/release-status.html">What each status means</a>.</p>
-<div class="sxp-pks"><h3>State estimation</h3>
-<div class="sxp-pk"><p class="sxp-st ok">{{ pk.so.status }}</p><h4><a href="#c-so">Super Odometry</a></h4><p>Pose and map from lidar, with or without an IMU.</p><p class="sxp-io">Lidar, IMU &rarr; pose, map</p><p class="sxp-pl"><a href="/">Project</a><a href="/superx-docs/super-odometry.html">Docs</a><a href="https://github.com/superxslam/SuperOdom" target="_blank" rel="noopener">Code</a><a href="https://arxiv.org/abs/2104.14938" target="_blank" rel="noopener">Paper</a></p></div>
-<div class="sxp-pk"><p class="sxp-st">{{ pk.cmo.status }}</p><h4><a href="/superx-docs/release-status.html">Camera odometry</a></h4><p>Pose without lidar, from RGB and thermal cameras.</p><p class="sxp-io">RGB, thermal, IMU &rarr; pose</p></div>
-<div class="sxp-pk"><p class="sxp-st ok">{{ pk.imu.status }}</p><h4><a href="#c-imu">IMU odometry</a></h4><p>TartanIMU: one model for cars, legged robots, drones and people.</p><p class="sxp-io">IMU &rarr; velocity</p><p class="sxp-pl"><a href="/tartanimu">Project</a><a href="/superx-docs/imu-odometry.html">Docs</a><a href="https://github.com/superxslam/TartanIMU" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/Tartan-IMU/TartanIMU" target="_blank" rel="noopener">Weights</a></p></div>
-<h3>Map, navigation and motion</h3>
-<div class="sxp-pk"><p class="sxp-st">{{ pk.supermap.status }}</p><h4><a href="#c-supermap">SuperMap</a></h4><p>A map of objects over time that you can query.</p><p class="sxp-io">RGB, depth or lidar, pose &rarr; objects</p><p class="sxp-pl"><a href="/supermap">Project</a><a href="/superx-docs/supermap.html">Docs</a></p></div>
-<div class="sxp-pk"><p class="sxp-st">{{ pk.nav.status }}</p><h4><a href="#c-nav">SuperX navigation</a></h4><p>Ask for an object. The robot finds it and drives there.</p><p class="sxp-io">Request, map &rarr; motion</p><p class="sxp-pl"><a href="/supermap#demos">Project</a><a href="/superx-docs/navigation.html">Docs</a><a href="#agent">Watch</a></p></div>
-<div class="sxp-pk"><p class="sxp-st">{{ pk.holosoma.status }}</p><h4><a href="#c-holosoma">Holosoma-Global</a></h4><p>Whole-body humanoid tracking in the world frame. Released by Amazon FAR.</p><p class="sxp-io">Reference motion, pose &rarr; joint targets</p><p class="sxp-pl"><a href="https://amazon-far.github.io/holosoma-tracker/" target="_blank" rel="noopener">Project</a><a href="/superx-docs/holosoma-global.html">Docs</a><a href="https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker" target="_blank" rel="noopener">Code</a><a href="https://arxiv.org/abs/2611.40248" target="_blank" rel="noopener">Paper</a></p></div>
-</div>
+<section class="sx-sec" id="blog"><div class="sx-wrap"><span id="release"></span>
+<h2 class="sx-h">Research blog</h2>
+<p class="sx-lead">Five questions for robotics, one post a day, January 4 to 8.</p>
+{% include superx/blog_cards.html %}
+{% assign ch = site.data.superx_blog | where: "slug", "imu-foundation-model" | first %}<p class="sxp-rnow"><span>Out now</span> <a href="{{ ch.url }}">{{ ch.title }}</a> {{ ch.dek }}</p>
+<p class="sxp-act"><a class="sxp-btn9" href="/blog/">All posts</a></p>
 </div></section>
-<section class="sx-sec" id="start"><div class="sx-wrap">
+<section class="sx-sec" id="start"><div class="sx-wrap"><span id="packages"></span>
 <h2 class="sx-h">Get started</h2>
 <p class="sx-lead">Super Odometry is the first piece most robots need. Build the image, play a demo dataset and watch the map appear.</p>
 <div class="sxp-start">
@@ -248,9 +156,7 @@ ros2 launch super_odometry livox_mid360.launch.py
 ros2 bag play &lt;your_ros2_dataset&gt;</pre></div>
 </div>
 <p class="sxp-act"><a class="sxp-pill" href="/superx-docs/quickstart.html">Full quick start</a><a class="sxp-btn9" href="https://discord.com/invite/Huf2GJx32y" target="_blank" rel="noopener">Ask on Discord</a></p>
-<div class="sxp-part" id="release"><h3 class="sxp-h3">SuperX Week</h3>
-<p class="sx-lead">One topic a day. These are topics, not code release dates. <a href="/superx-docs/release-status.html">See the status of every package</a>.</p>
-{% capture wkh %}{% include superx/week.html %}{% endcapture %}{{ wkh | replace: 'href="/#superx-wall"', 'href="#c-so"' | replace: 'href="/tartanimu"', 'href="/superx-docs/imu-odometry.html"' | replace: 'href="/humanoid"', 'href="/superx-docs/holosoma-global.html"' | replace: 'href="/superx"', 'href="#t-nav"' }}</div>
+<p class="sx-fine">You do not need the whole stack. Each package has its own guide: see the <a href="/superx-docs/release-status.html">status of every package</a> or <a href="/superx-docs/use-cases.html">start from your problem</a>.</p>
 </div></section>
 <section class="sx-sec" id="team"><div class="sx-wrap">
 <h2 class="sx-h">Team</h2>
@@ -259,8 +165,8 @@ ros2 bag play &lt;your_ros2_dataset&gt;</pre></div>
 </div></section>
 <footer class="sxp-ft"><div class="sx-wrap">
 <div class="sxp-fb"><a class="sxp-brand9" href="#top" aria-label="SuperX, back to top"><span class="sxp-logo" aria-hidden="true"></span></a><p>The Deployment Layer for Physical AI.</p></div>
-<nav aria-label="Packages"><b>Packages</b><a href="/superx-docs/super-odometry.html">Super Odometry</a><a href="/superx-docs/release-status.html">Camera odometry</a><a href="/superx-docs/imu-odometry.html">IMU odometry</a><a href="/superx-docs/supermap.html">SuperMap</a><a href="/superx-docs/navigation.html">SuperX navigation</a><a href="/superx-docs/holosoma-global.html">Holosoma-Global (external)</a></nav>
-<nav aria-label="Resources"><b>Resources</b><a href="/superx-docs/quickstart.html">Quick start</a><a href="/superx-docs/index.html">Documentation</a><a href="/superx-docs/datasets.html">Datasets</a><a href="/superx-docs/release-status.html">Release status</a><a href="/superx-docs/citations.html">How to cite</a><a href="/superx-docs/agents.html">For coding agents</a></nav>
+<nav aria-label="Packages"><b>Packages</b><a href="/superx-docs/super-odometry.html">Super Odometry</a><a href="/mso/">Visual odometry (MSO)</a><a href="/superx-docs/imu-odometry.html">IMU odometry</a><a href="/superx-docs/supermap.html">SuperMap</a><a href="/superx-docs/navigation.html">SuperX navigation</a><a href="/superx-docs/holosoma-global.html">Holosoma-Global (external)</a></nav>
+<nav aria-label="Resources"><b>Resources</b><a href="/blog/">Research blog</a><a href="/superx-docs/quickstart.html">Quick start</a><a href="/superx-docs/index.html">Documentation</a><a href="/superx-docs/datasets.html">Datasets</a><a href="/superx-docs/release-status.html">Release status</a><a href="/superx-docs/citations.html">How to cite</a><a href="/superx-docs/agents.html">For coding agents</a></nav>
 <nav aria-label="Community"><b>Community</b><a href="https://github.com/superxslam" target="_blank" rel="noopener">GitHub</a><a href="https://discord.com/invite/Huf2GJx32y" target="_blank" rel="noopener">Discord</a><a href="/superx-docs/contribute.html">Contribute</a><a href="/superx-docs/your-robot.html">Tell us about your robot</a><a href="/">superodometry.com</a></nav>
 </div></footer>
 </div>

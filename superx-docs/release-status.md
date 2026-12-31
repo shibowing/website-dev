@@ -12,8 +12,8 @@ summary: What you can use today, what is still a preview, and what belongs to an
 | [Super Odometry](/superx-docs/super-odometry.html) | **{{ pk.so.status }}** | {{ pk.so.note }} [Code](https://github.com/superxslam/SuperOdom), [demo data](https://drive.google.com/drive/folders/1oA0kRFIH0_8oyD32IW1vZitfxYunzdBr) |
 | [IMU odometry (TartanIMU)](/superx-docs/imu-odometry.html) | **{{ pk.imu.status }}** | {{ pk.imu.note }} [Code](https://github.com/superxslam/TartanIMU), [weights](https://huggingface.co/Tartan-IMU/TartanIMU) |
 | [SuperMap](/superx-docs/supermap.html) | **{{ pk.supermap.status }}** | {{ pk.supermap.note }} [Project page](https://superodometry.com/supermap) |
-| [SuperX navigation](/superx-docs/navigation.html) | **{{ pk.nav.status }}** | {{ pk.nav.note }} [Watch them](/superx#agent) |
-| Camera odometry | **{{ pk.cmo.status }}** | {{ pk.cmo.note }} |
+| [SuperX navigation](/superx-docs/navigation.html) | **{{ pk.nav.status }}** | {{ pk.nav.note }} [Watch them](/supermap#demos) |
+| [Visual odometry (MSO)](/mso/) | **{{ pk.cmo.status }}** | {{ pk.cmo.note }} |
 | [Holosoma-Global](/superx-docs/holosoma-global.html) | **{{ pk.holosoma.status }}** | {{ pk.holosoma.note }} [Code](https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker) |
 
 ## The words we use
@@ -30,12 +30,12 @@ We give no date for code that is not released. This page changes when the code i
 
 ## SuperX Week
 
-One topic a day from December 28 to January 1. These are topics, not code release dates.
+One topic a day from January 4 to 8 on the [research blog](/blog/). These are topics, not code release dates.
 
-| Day | Topic | |
+| Day | Topic | Post |
 |---|---|---|
-{% for d in site.data.superx_week %}| {{ d.day }} {{ d.date }} | {{ d.title }} | {{ d.blurb }} |
-{% endfor %}
+{% for d in site.data.superx_blog %}{% if d.week %}| {{ d.date | date: "%a %b %-d" }} | {{ d.part }} | {{ d.title }} |
+{% endif %}{% endfor %}
 
 ## Planned connections
 

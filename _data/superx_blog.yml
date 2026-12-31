@@ -1,0 +1,52 @@
+# SuperX research blog. One entry per post, newest last. Shown on /superx, on /blog/ and in the docs.
+# An entry gets a link only when `ready: true`. Until then the site shows "Coming" and the date.
+- slug: imu-foundation-model
+  url: /blog/imu-foundation-model/
+  ready: true
+  date: 2026-12-29
+  minutes: 17
+  part: IMU odometry
+  title: How far are we from an IMU foundation model?
+  dek: An open benchmark for models that feel their own motion. What 131 teams found out, and what does not work yet.
+  img: /blog/imu-foundation-model/assets/media/cover.jpg
+  tags: [benchmark, imu]
+- slug: deployment-layer
+  week: true
+  date: 2027-01-04
+  part: SuperX
+  title: The Missing Deployment Layer for Physical Intelligence
+  dek: Robots do not learn from yesterday. Why we think the next step comes from learning in deployment, and what is missing to do it.
+  img: /assets/superx/media/boardgame.jpg
+  tags: [vision, deployment]
+- slug: estimation-and-control
+  week: true
+  date: 2027-01-05
+  part: Super Odometry and Holosoma-Global
+  title: Why We Need Co-Design Between State Estimation and Control
+  dek: A perfect motion in the wrong place is still a miss. The estimator and the controller are one loop.
+  img: /assets/superx/media/multi_floor.jpg
+  tags: [state estimation, control]
+- slug: agentic-slam
+  week: true
+  date: 2027-01-06
+  part: Visual odometry (MSO)
+  title: "Feed-Forward 3D Models or Model-Based SLAM? The Future of Agentic SLAM Through Code"
+  dek: Learned models see, optimization checks. Coding agents may be what brings the two together.
+  img: /mso/img/film_poster.jpg
+  tags: [slam, agents]
+- slug: internal-perception
+  week: true
+  date: 2027-01-07
+  part: IMU odometry
+  title: Why We Need to Study Internal Perception
+  dek: Before a robot sees, it should feel. The case for a foundation model of a robot's own body.
+  img: /img/tartanimu/science-robotics-quadruped.jpg
+  tags: [imu, foundation models]
+- slug: agentic-navigation
+  week: true
+  date: 2027-01-08
+  part: SuperMap
+  title: Why We Think the Future Belongs to Agentic Navigation
+  dek: Agentic navigation or VLN? The world changes while a robot looks away, so an agent needs a map that remembers.
+  img: /img/supermap/posters/video2_v2.jpg
+  tags: [navigation, agents]

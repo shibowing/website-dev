@@ -1,0 +1,31 @@
+{%- assign p = site.data.superx_blog | where: "slug", page.slug | first -%}
+{%- assign url = 'https://superodometry.com' | append: page.url -%}
+{%- assign mins = content | strip_html | number_of_words | divided_by: 220 | plus: 1 -%}
+{%- include superx/blog_head.html title=p.title desc=p.dek kind="article" img=p.img -%}
+<body class="has-toc">
+<main>
+<a class="back" href="/blog/">&larr; Research blog</a>
+<header class="ph"><p class="meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time><span>{{ mins }} min read</span><span class="tg">{{ p.part }}</span>{% unless p.ready %}<span class="draft">Draft</span>{% endunless %}</p>
+<h1>{{ p.title | replace: 'Co-Design', '<span style="white-space:nowrap">Co-Design</span>' }}</h1>
+<p class="dek">{{ p.dek }}</p>
+<div class="by"><img src="/assets/superx/brand/icon-180.png" alt="" width="44" height="44"><p><a href="/superx">{{ page.author | default: "The SuperX authors" }}</a><span>{{ page.role | default: "SuperX research blog" }}</span></p><div class="fo">{% for l in page.links %}<a href="{{ l[1] }}"{% if l[1] contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l[0] }}</a>{% endfor %}</div></div></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><button type="button" aria-expanded="false" aria-controls="toc-links" hidden><span>On this page</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div id="toc-links"></div></nav>
+{% if page.cover %}<figure class="cov"><img src="{{ page.cover }}" alt="{{ page.cover_alt | escape }}">{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>{% endif %}
+<article class="post">
+{{ content }}
+</article>
+<div class="end">{% if page.note %}<p class="note"><b>About this post.</b> {{ page.note }}</p>{% endif %}
+<p class="share"><span>Share</span><a href="https://x.com/intent/post?text={{ p.title | url_encode }}&amp;url={{ url | url_encode }}" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a><button type="button" class="cp" data-u="{{ url }}">Copy link</button></p>
+<details class="cite"><summary>Cite this post</summary><pre>{% assign o = '{' %}{% assign c = '}' %}@misc{{ o }}superx{{ p.date | date: "%Y" }}{{ p.slug | remove: "-" }},
+  author = {{ o }}{{ o }}{{ page.author | default: "The SuperX authors" }}{{ c }}{{ c }},
+  title  = {{ o }}{{ p.title }}{{ c }},
+  year   = {{ o }}{{ p.date | date: "%Y" }}{{ c }},
+  url    = {{ o }}{{ url }}{{ c }}
+{{ c }}</pre></details></div>
+{% assign all = site.data.superx_blog %}{% for q in all %}{% if q.slug == p.slug %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}{% assign a = i | minus: 1 %}{% assign b = i | plus: 1 %}<nav class="pager" aria-label="More posts">{% if a >= 0 %}{% assign o = all[a] %}{% if o.ready or site.unpublished %}{% assign u = '/blog/' | append: o.slug | append: '.html' %}<a href="{{ o.url | default: u }}"><span>&larr; Previous</span>{{ o.title }}</a>{% endif %}{% endif %}{% if b < all.size %}{% assign o = all[b] %}{% if o.ready or site.unpublished %}{% assign u = '/blog/' | append: o.slug | append: '.html' %}<a class="nx" href="{{ o.url | default: u }}"><span>Next &rarr;</span>{{ o.title }}</a>{% endif %}{% endif %}</nav>
+{% include superx/blog_foot.html %}
+</main>
+<a class="top" href="#" aria-label="Back to top" hidden>&uarr;</a>
+<script src="/assets/superx/blog/blog.js"></script>
+</body>
+</html>

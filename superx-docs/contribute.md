@@ -20,7 +20,7 @@ Send a pull request with:
 - a short run log: where it ran, for how long, and what went wrong,
 - a clip or a bag, if you can share one.
 
-An accepted robot fills a cell in the [robot and sensor table](/superx#any), marked as a community contribution.
+An accepted robot fills a cell in the [robot and sensor table](/superx-docs/use-cases.html#robots-and-sensors), marked as a community contribution.
 
 ## Add your sensor
 

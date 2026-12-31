@@ -25,7 +25,7 @@ Checked: 2026-12-28
 - [TartanIMU](https://superodometry.com/superx-docs/imu-odometry.html): {{ pk.imu.status }}. Body-frame velocity from an IMU alone. Python and PyTorch. Code: https://github.com/superxslam/TartanIMU. Research blog: https://superodometry.com/blog/imu-foundation-model/
 - [SuperMap](https://superodometry.com/superx-docs/supermap.html): {{ pk.supermap.status }}. A map of objects over time. {{ pk.supermap.note }}
 - [SuperX navigation](https://superodometry.com/superx-docs/navigation.html): {{ pk.nav.status }}. From a sentence to a place in the map. {{ pk.nav.note }}
-- Camera odometry: {{ pk.cmo.status }}. {{ pk.cmo.note }}
+- [Visual odometry (MSO)](https://superodometry.com/mso/): {{ pk.cmo.status }}. {{ pk.cmo.note }}
 - [Holosoma-Global](https://superodometry.com/superx-docs/holosoma-global.html): {{ pk.holosoma.status }}. Whole-body tracking for the Unitree G1. {{ pk.holosoma.note }}
 
 ## Start here
@@ -47,7 +47,7 @@ Checked: 2026-12-28
 
 - A reference trajectory and expected error for the Super Odometry demo data
 - CPU, GPU and memory use of Super Odometry
-- Code for SuperMap, SuperX navigation and camera odometry
+- Code for SuperMap, SuperX navigation and visual odometry
 
 ## More
 

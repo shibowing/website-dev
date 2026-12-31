@@ -41,7 +41,7 @@ If a fact is marked "not published yet", say so. Do not guess it.
 | TartanIMU | {{ pk.imu.status }} | [Install](/superx-docs/imu-odometry.html#install), pip |
 | SuperMap | {{ pk.supermap.status }} | No. The README is public, the code is not |
 | SuperX navigation | {{ pk.nav.status }} | No |
-| Camera odometry | {{ pk.cmo.status }} | No |
+| [Visual odometry (MSO)](/mso/) | {{ pk.cmo.status }} | No |
 | Holosoma-Global | {{ pk.holosoma.status }} | From [Amazon FAR's repository](https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker), under its own terms |
 
 ## Connect to Super Odometry

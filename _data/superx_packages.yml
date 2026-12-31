@@ -19,10 +19,10 @@ nav:
   soon: preview
   note: Shown in four real runs. The code is not released.
 cmo:
-  name: Camera odometry
+  name: Visual odometry (MSO)
   status: Preview
   soon: preview
-  note: Pose from RGB and thermal cameras with an IMU. We will show it later. The code is not released.
+  note: Pose from RGB and thermal cameras with an IMU. The project page is public. The code is not released.
 holosoma:
   name: Holosoma-Global
   status: External project

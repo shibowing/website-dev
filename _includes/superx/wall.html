@@ -7,7 +7,7 @@
 <p class="sx-ln"><a href="{{ w.page }}" target="_blank" rel="noopener">Project page</a>{% if w.paper %} &middot; <a href="{{ w.paper }}" target="_blank" rel="noopener">Paper</a>{% endif %}</p>
 </div>{% endif %}{% endif %}{% endfor %}
 </div>
-{% if include.split %}<h3 class="sxp-h3 sxp-more">More humanoid work from the community</h3>
+{% if include.split %}{% if include.fold %}<details class="sxp-fold"><summary>More humanoid work from the community</summary>{% else %}<h3 class="sxp-h3 sxp-more">More humanoid work from the community</h3>{% endif %}
 <div class="sx-wall">
 {% for w in site.data.superx_wall %}{% if w.status == 'listed' and w.evidence == nil %}{% if include.humanoid != true or w.humanoid %}
 <div class="sx-card{% if w.status == 'pending' %} sx-pending{% endif %}" style="--c:{{ w.color | default: '#4f9a00' }}">
@@ -16,5 +16,5 @@
 {% if w.use %}<p>{{ w.use }}</p>{% else %}<p class="sx-pn">{{ w.note }}</p>{% endif %}
 <p class="sx-ln"><a href="{{ w.page }}" target="_blank" rel="noopener">Project page</a>{% if w.paper %} &middot; <a href="{{ w.paper }}" target="_blank" rel="noopener">Paper</a>{% endif %}</p>
 </div>{% endif %}{% endif %}{% endfor %}
-</div>
+</div>{% if include.fold %}</details>{% endif %}
 {% endif %}<p class="sx-fine">Titles and links as published by their authors. {% if include.autoplay %}Videos stream from the authors' own sites. Click a video to pause it.{% else %}Teaser videos stream from the authors' own sites only when you press play.{% endif %}</p>

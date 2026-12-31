@@ -12,7 +12,7 @@ meta:
   Builds on: SuperMap, Super Odometry
 links:
   Project page: /supermap#demos
-  Watch the runs: /superx#agent
+  Watch the runs: /supermap#demos
 ---
 
 > **Research preview.** This page explains how it works and what has been shown. The code is not released, so there is nothing to install yet.
