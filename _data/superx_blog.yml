@@ -12,6 +12,8 @@
   tags: [benchmark, imu]
 - slug: deployment-layer
   week: true
+  ready: true
+  minutes: 9
   date: 2027-01-04
   part: SuperX
   title: The Missing Deployment Layer for Physical Intelligence
@@ -21,6 +23,8 @@
   tags: [vision, deployment]
 - slug: estimation-and-control
   week: true
+  ready: true
+  minutes: 9
   date: 2027-01-05
   part: Super Odometry and Holosoma-Global
   title: Why We Need Co-Design Between State Estimation and Control
@@ -32,26 +36,30 @@
   week: true
   date: 2027-01-06
   part: Visual odometry (MSO)
-  title: "Feed-Forward 3D Models or Model-Based SLAM? The Future of Agentic SLAM Through Code"
-  dek: Learned models see, optimization checks. Coding agents may be what brings the two together.
+  title: "Agentic SLAM: Rethinking Joint Optimization in the Age of Code Agents"
+  dek: The old idea at the center of SLAM is about to have its second spring. What is left for us is deciding what to solve for.
   img: /assets/superx/blog/covers/agentic-slam.svg
   card: /assets/superx/blog/covers/agentic-slam.jpg
   tags: [slam, agents]
 - slug: internal-perception
   week: true
+  ready: true
+  minutes: 9
   date: 2027-01-07
   part: IMU odometry
-  title: Why We Need to Study Internal Perception
-  dek: Before a robot sees, it should feel. The case for a foundation model of a robot's own body.
+  title: Before a Robot Can Model the World, It Must Model Itself
+  dek: The case for internal perception, and why we started with the inner ear.
   img: /assets/superx/blog/covers/internal-perception.svg
   card: /assets/superx/blog/covers/internal-perception.jpg
   tags: [imu, foundation models]
 - slug: agentic-navigation
   week: true
+  ready: true
+  minutes: 9
   date: 2027-01-08
   part: SuperMap
-  title: Why We Think the Future Belongs to Agentic Navigation
-  dek: Agentic navigation or VLN? The world changes while a robot looks away, so an agent needs a map that remembers.
+  title: "SuperMap: Rethinking Spatial Memory in the Age of Robot Agents"
+  dek: Long-term memory needs a map. Short-term memory does not. A robot agent needs both.
   img: /assets/superx/blog/covers/agentic-navigation.svg
   card: /assets/superx/blog/covers/agentic-navigation.jpg
   tags: [navigation, agents]

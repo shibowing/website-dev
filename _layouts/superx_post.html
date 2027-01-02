@@ -3,15 +3,16 @@
 {%- assign mins = content | strip_html | number_of_words | divided_by: 220 | plus: 1 -%}
 {%- assign og = p.card | default: p.img -%}
 {%- include superx/blog_head.html title=p.title desc=p.dek kind="article" img=og -%}
-<body class="has-toc">
+<body class="has-toc essay">
+<div class="rb" aria-hidden="true"></div>
 <main>
 <a class="back" href="/blog/">&larr; Research blog</a>
-<header class="ph"><p class="meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time><span>{{ mins }} min read</span><span class="tg">{{ p.part }}</span>{% unless p.ready %}<span class="draft">Draft</span>{% endunless %}</p>
+<header class="ph"><p class="meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time><span class="rt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2"/></svg>{{ mins }} min read</span><span class="tg">{{ p.part }}</span>{% unless p.ready %}<span class="draft">Draft</span>{% endunless %}</p>
 <h1>{{ p.title | replace: 'Co-Design', '<span style="white-space:nowrap">Co-Design</span>' }}</h1>
 <p class="dek">{{ p.dek }}</p>
 <div class="by"><img src="/assets/superx/brand/icon-180.png" alt="" width="44" height="44"><p><a href="/superx">{{ page.author | default: "The SuperX authors" }}</a><span>{{ page.role | default: "SuperX research blog" }}</span></p><div class="fo">{% for l in page.links %}<a href="{{ l[1] }}"{% if l[1] contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ l[0] }}</a>{% endfor %}</div></div></header>
 <nav class="toc" aria-label="On this page"><b>On this page</b><button type="button" aria-expanded="false" aria-controls="toc-links" hidden><span>On this page</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div id="toc-links"></div></nav>
-{% if page.cover %}<figure class="cov"><img src="{{ page.cover }}" alt="{{ page.cover_alt | escape }}">{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>{% endif %}
+{% if page.hero %}<figure class="cov">{% if page.hero contains '.mp4' %}<video src="{{ page.hero }}" poster="{{ page.hero | replace: '.mp4', '.jpg' }}" muted loop playsinline preload="metadata" aria-label="{{ page.hero_alt | escape }}"></video>{% else %}<img class="full" src="{{ page.hero }}" alt="{{ page.hero_alt | escape }}">{% endif %}{% if page.hero_caption %}<figcaption>{{ page.hero_caption }}</figcaption>{% endif %}</figure>{% elsif page.cover %}<figure class="cov"><img src="{{ page.cover }}" alt="{{ page.cover_alt | escape }}">{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>{% endif %}
 <article class="post">
 {{ content }}
 </article>
