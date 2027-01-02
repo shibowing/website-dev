@@ -34,8 +34,8 @@
 <div class="sxp-hl">
 <a class="sxp-ann" href="#blog"><b>SuperX Week</b> Jan 4 &ndash; 8 <span aria-hidden="true">&rarr;</span></a>
 <h1 class="sxp-word"><span class="sxp-logo" role="img" aria-label="SuperX"></span></h1>
-<p class="sxp-tag">The Deployment Layer<br>for Physical&nbsp;AI.</p>
-<p class="sxp-sub sxp-big">Reliable localization, spatial intelligence and motion awareness for robots operating in the real world.</p>
+<p class="sxp-tag">Physical RSI for robots,<br>in the&nbsp;open.</p>
+<p class="sxp-sub sxp-big">We are building an open-source system for robots that improve themselves in the real world. It starts with what learning needs first: accurate, robust observation of what really happened.</p>
 <p class="sxp-act"><a class="sxp-pill" href="#start">Get started</a><a class="sxp-btn9" href="/superx-docs/index.html">Read the docs</a></p>
 </div>
 <div class="sxp-reel"><div class="sxp-rg">
@@ -53,15 +53,15 @@
 </ul></div>
 </header>
 <section class="sx-sec" id="why"><div class="sx-wrap">
-<h2 class="sx-h">Robots should learn from yesterday</h2>
-<p class="sx-lead">Most robots stop learning on the day they are deployed. We think the next step for physical intelligence is learning in deployment. That takes a loop, and the loop starts with a robot that knows where it was and what it saw.</p>
+<h2 class="sx-h">First the facts, then the flywheel</h2>
+<p class="sx-lead">Physical RSI (recursive self-improvement) means a robot that gets better from its own work, again and again. Software can do this because a compiler says what went wrong. The physical world says nothing. So the robot has to observe what really happened, also when its sensors fail.</p>
 <ol class="sxp-loop">
 <li><b>Deploy</b><span>Work in a real place, with a position, a map and a way to move.</span><em>SuperX today</em></li>
 <li><b>Record</b><span>Keep what happened, and where. The position and the map make it usable.</span><em>SuperX today</em></li>
 <li class="nx"><b>Score</b><span>Did it work? In the field nobody hands the robot the answer.</span><em>Next</em></li>
 <li class="nx"><b>Improve</b><span>Change the policy, the map or the code. Test it. Deploy again.</span><em>Next</em></li>
 </ol>
-<p class="sx-fine">SuperX does not close this loop yet. It is the layer the loop needs first. {% assign dl = site.data.superx_blog | where: "slug", "deployment-layer" | first %}{% if dl.ready or site.unpublished %}<a href="/blog/deployment-layer.html">Read why</a>{% else %}<a href="#blog">The full argument is our first post</a>{% endif %}.</p>
+<p class="sx-fine">The flywheel does not turn yet. SuperX is the part it needs first. {% assign dl = site.data.superx_blog | where: "slug", "deployment-layer" | first %}{% if dl.ready or site.unpublished %}<a href="/blog/deployment-layer.html">Read why</a>{% else %}<a href="#blog">The full argument is our first post</a>{% endif %}.</p>
 </div></section>
 {% include superx/stack.html %}
 <section class="sx-sec sxp-pil" id="t-se"><div class="sx-wrap"><span id="tasks"></span>
@@ -172,7 +172,7 @@ ros2 bag play &lt;your_ros2_dataset&gt;</pre></div>
 <p class="sx-lead">Each package credits its own authors: <a href="/superodom_v1">Super Odometry</a>, <a href="/superloc">SuperLoc</a>, <a href="/tartanimu">TartanIMU</a> and <a href="/supermap">SuperMap</a>. Holosoma-Global is part of <a href="https://amazon-far.github.io/holosoma-tracker/" target="_blank" rel="noopener">Holosoma-Tracker</a>, an external project released by Amazon FAR. Shibo Zhao is a contributor.</p>
 </div></section>
 <footer class="sxp-ft"><div class="sx-wrap">
-<div class="sxp-fb"><a class="sxp-brand9" href="#top" aria-label="SuperX, back to top"><span class="sxp-logo" aria-hidden="true"></span></a><p>The Deployment Layer for Physical AI.</p></div>
+<div class="sxp-fb"><a class="sxp-brand9" href="#top" aria-label="SuperX, back to top"><span class="sxp-logo" aria-hidden="true"></span></a><p>Physical RSI for robots, in the open.</p></div>
 <nav aria-label="Packages"><b>Packages</b><a href="/superx-docs/super-odometry.html">Super Odometry</a><a href="/mso/">Visual odometry (MSO)</a><a href="/superx-docs/imu-odometry.html">IMU odometry</a><a href="/superx-docs/supermap.html">SuperMap</a><a href="/superx-docs/navigation.html">SuperX navigation</a><a href="/superx-docs/holosoma-global.html">Holosoma-Global (external)</a></nav>
 <nav aria-label="Resources"><b>Resources</b><a href="/blog/">Research blog</a><a href="/superx-docs/quickstart.html">Quick start</a><a href="/superx-docs/index.html">Documentation</a><a href="/superx-docs/datasets.html">Datasets</a><a href="/superx-docs/release-status.html">Release status</a><a href="/superx-docs/citations.html">How to cite</a><a href="/superx-docs/agents.html">For coding agents</a></nav>
 <nav aria-label="Community"><b>Community</b><a href="https://github.com/superxslam" target="_blank" rel="noopener">GitHub</a><a href="https://discord.com/invite/Huf2GJx32y" target="_blank" rel="noopener">Discord</a><a href="/superx-docs/contribute.html">Contribute</a><a href="/superx-docs/your-robot.html">Tell us about your robot</a><a href="/">superodometry.com</a></nav>
