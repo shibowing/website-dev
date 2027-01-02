@@ -1,7 +1,8 @@
 {%- assign p = site.data.superx_blog | where: "slug", page.slug | first -%}
 {%- assign url = 'https://superodometry.com' | append: page.url -%}
 {%- assign mins = content | strip_html | number_of_words | divided_by: 220 | plus: 1 -%}
-{%- include superx/blog_head.html title=p.title desc=p.dek kind="article" img=p.img -%}
+{%- assign og = p.card | default: p.img -%}
+{%- include superx/blog_head.html title=p.title desc=p.dek kind="article" img=og -%}
 <body class="has-toc">
 <main>
 <a class="back" href="/blog/">&larr; Research blog</a>

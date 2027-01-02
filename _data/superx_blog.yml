@@ -16,7 +16,8 @@
   part: SuperX
   title: The Missing Deployment Layer for Physical Intelligence
   dek: Robots do not learn from yesterday. Why we think the next step comes from learning in deployment, and what is missing to do it.
-  img: /assets/superx/media/boardgame.jpg
+  img: /assets/superx/blog/covers/deployment-layer.svg
+  card: /assets/superx/blog/covers/deployment-layer.jpg
   tags: [vision, deployment]
 - slug: estimation-and-control
   week: true
@@ -24,7 +25,8 @@
   part: Super Odometry and Holosoma-Global
   title: Why We Need Co-Design Between State Estimation and Control
   dek: A perfect motion in the wrong place is still a miss. The estimator and the controller are one loop.
-  img: /assets/superx/media/multi_floor.jpg
+  img: /assets/superx/blog/covers/estimation-and-control.svg
+  card: /assets/superx/blog/covers/estimation-and-control.jpg
   tags: [state estimation, control]
 - slug: agentic-slam
   week: true
@@ -32,7 +34,8 @@
   part: Visual odometry (MSO)
   title: "Feed-Forward 3D Models or Model-Based SLAM? The Future of Agentic SLAM Through Code"
   dek: Learned models see, optimization checks. Coding agents may be what brings the two together.
-  img: /mso/img/film_poster.jpg
+  img: /assets/superx/blog/covers/agentic-slam.svg
+  card: /assets/superx/blog/covers/agentic-slam.jpg
   tags: [slam, agents]
 - slug: internal-perception
   week: true
@@ -40,7 +43,8 @@
   part: IMU odometry
   title: Why We Need to Study Internal Perception
   dek: Before a robot sees, it should feel. The case for a foundation model of a robot's own body.
-  img: /img/tartanimu/science-robotics-quadruped.jpg
+  img: /assets/superx/blog/covers/internal-perception.svg
+  card: /assets/superx/blog/covers/internal-perception.jpg
   tags: [imu, foundation models]
 - slug: agentic-navigation
   week: true
@@ -48,5 +52,6 @@
   part: SuperMap
   title: Why We Think the Future Belongs to Agentic Navigation
   dek: Agentic navigation or VLN? The world changes while a robot looks away, so an agent needs a map that remembers.
-  img: /img/supermap/posters/video2_v2.jpg
+  img: /assets/superx/blog/covers/agentic-navigation.svg
+  card: /assets/superx/blog/covers/agentic-navigation.jpg
   tags: [navigation, agents]

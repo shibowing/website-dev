@@ -14,14 +14,15 @@
 <aside class="sxp-toc" id="sxp-toc"><nav aria-label="On this page">
 <p>Start</p>
 <a href="#top">Overview</a>
+<a href="#why">Why it matters</a>
 <a href="#stack">The full stack</a>
 <p>See it work</p>
 <a href="#t-se">Where am I?</a>
 <a href="#t-nav">What is around me?</a>
 <a href="#t-man">How do I move?</a>
 <p>Evidence</p>
-<a href="#deployed">Deployments</a>
-<a href="#community">Community</a>
+<a href="#deployed">Outside the lab</a>
+<a href="#community">Who builds on it</a>
 <p>Read and use</p>
 <a href="#blog">Research blog</a>
 <a href="#start">Get started</a>
@@ -51,6 +52,17 @@
 <li><a href="#community"><b>6 projects</b><span>name Super Odometry in their paper or page</span></a></li>
 </ul></div>
 </header>
+<section class="sx-sec" id="why"><div class="sx-wrap">
+<h2 class="sx-h">Robots should learn from yesterday</h2>
+<p class="sx-lead">Most robots stop learning on the day they are deployed. We think the next step for physical intelligence is learning in deployment. That takes a loop, and the loop starts with a robot that knows where it was and what it saw.</p>
+<ol class="sxp-loop">
+<li><b>Deploy</b><span>Work in a real place, with a position, a map and a way to move.</span><em>SuperX today</em></li>
+<li><b>Record</b><span>Keep what happened, and where. The position and the map make it usable.</span><em>SuperX today</em></li>
+<li class="nx"><b>Score</b><span>Did it work? In the field nobody hands the robot the answer.</span><em>Next</em></li>
+<li class="nx"><b>Improve</b><span>Change the policy, the map or the code. Test it. Deploy again.</span><em>Next</em></li>
+</ol>
+<p class="sx-fine">SuperX does not close this loop yet. It is the layer the loop needs first. {% assign dl = site.data.superx_blog | where: "slug", "deployment-layer" | first %}{% if dl.ready or site.unpublished %}<a href="/blog/deployment-layer.html">Read why</a>{% else %}<a href="#blog">The full argument is our first post</a>{% endif %}.</p>
+</div></section>
 {% include superx/stack.html %}
 <section class="sx-sec sxp-pil" id="t-se"><div class="sx-wrap"><span id="tasks"></span>
 <p class="sxp-pn"><b>1</b>State estimation</p>
@@ -76,10 +88,10 @@
 <article class="sxp-cc" id="c-imu" style="--c:#1e9a8a"><div class="sxp-rv"><video data-auto muted loop playsinline preload="none" poster="/img/tartanimu/science-robotics-quadruped.jpg" aria-label="Real quadruped robot on stairs, then TartanIMU prediction against ground truth"><source src="/video/tartanimu/science-robotics-quadruped.mp4" type="video/mp4"></video></div>
 <div class="sxp-cb"><p class="sxp-lt">IMU only</p><h3><a href="/tartanimu">IMU odometry</a></h3>
 <p class="sxp-src"><span class="sx-tg real">Real run</span><span class="sx-tg so">TartanIMU</span><span class="sx-tg sep">quadruped &middot; IMU only</span></p>
-<p>Motion from the IMU alone, for when lidar and cameras both fail. The model is TartanIMU (CVPR 2025), a first step to an IMU foundation model.</p>
+<p>Motion from the IMU alone, for when lidar and cameras both fail. A first step to an IMU foundation model.</p>
 <p class="sxp-num"><b>4 kinds of motion</b> <small>car, quadruped, drone and human, from 100+ hours of data</small></p>
-<p class="sxp-pj"><a href="/tartanimu">TartanIMU project page <span aria-hidden="true">&rarr;</span></a><br><a href="/blog/imu-foundation-model/">Blog: how far is an IMU foundation model? <span aria-hidden="true">&rarr;</span></a></p>
-<p class="sxp-lk"><a href="/superx-docs/imu-odometry.html">Docs</a> &middot; <a href="https://github.com/superxslam/TartanIMU" target="_blank" rel="noopener">Code</a> &middot; <a href="https://huggingface.co/Tartan-IMU/TartanIMU" target="_blank" rel="noopener">Weights</a></p></div></article>
+<p class="sxp-pj"><a href="/tartanimu">TartanIMU project page <span aria-hidden="true">&rarr;</span></a></p>
+<p class="sxp-lk"><a href="/superx-docs/imu-odometry.html">Docs</a> &middot; <a href="https://github.com/superxslam/TartanIMU" target="_blank" rel="noopener">Code</a> &middot; <a href="https://huggingface.co/Tartan-IMU/TartanIMU" target="_blank" rel="noopener">Weights</a> &middot; <a href="/blog/imu-foundation-model/">Blog: 131 teams</a></p></div></article>
 </div>
 </div></section>
 <section class="sx-sec sxp-pil" id="t-nav"><div class="sx-wrap"><span id="t-pe"></span><span id="agent"></span>
@@ -116,20 +128,16 @@
 <p class="sxp-lk"><a href="/superx-docs/holosoma-global.html">Docs</a> &middot; <a href="https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker" target="_blank" rel="noopener">Code and checkpoints</a> &middot; <a href="https://arxiv.org/abs/2611.40248" target="_blank" rel="noopener">Paper</a></p></div></article>
 </div></section>
 <section class="sx-sec" id="deployed"><div class="sx-wrap">
-<span id="any"></span><h2 class="sx-h">Not a demo. Deployed.</h2>
+<span id="any"></span><h2 class="sx-h">Used outside the lab</h2>
 <ul class="sxp-dep">
 <li><a href="/superodom_v1"><b>DARPA Subterranean Challenge</b><span>Super Odometry on aerial, wheeled and legged robots</span><em>Project page</em></a></li>
 <li><a href="/supermap#demo"><b>Two hours across a campus</b><span>SuperMap, outdoors to indoors in one map</span><em>Open the 3D map</em></a></li>
-<li><a href="/supermap#demos"><b>Rooms the robot is asked to search</b><span>SuperMap and Super Odometry on a wheelchair and a mecanum base</span><em>Watch</em></a></li>
-<li><a href="#c-holosoma"><b>A humanoid that holds its place</b><span>Holosoma-Global with Super Odometry on a Unitree G1</span><em>Watch</em></a></li>
 </ul>
 <p class="sx-fine"><a href="/superx-docs/use-cases.html#robots-and-sensors">See every robot and sensor shown so far</a>.</p>
-</div></section>
-<section class="sx-sec" id="community"><div class="sx-wrap">
-<h2 class="sx-h">Built on Super Odometry</h2>
+<div class="sxp-part" id="community"><h3 class="sxp-h3">Built on Super Odometry</h3>
 <p class="sx-lead">Research projects that run or evaluate their robots with Super Odometry.</p>
 {% include superx/wall.html autoplay=true listed=true split=true fold=true %}
-<p class="sxp-wallcta"><a class="sxp-pill" href="https://github.com/superxslam/SuperOdom/issues/new" target="_blank" rel="noopener">Add your project</a> <a href="/superx-docs/contribute.html">How to contribute</a></p>
+<p class="sxp-wallcta"><a class="sxp-pill" href="https://github.com/superxslam/SuperOdom/issues/new" target="_blank" rel="noopener">Add your project</a> <a href="/superx-docs/contribute.html">How to contribute</a></p></div>
 </div></section>
 <section class="sx-sec" id="blog"><div class="sx-wrap"><span id="release"></span>
 <h2 class="sx-h">Research blog</h2>
