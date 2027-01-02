@@ -478,3 +478,4 @@ body:has(#sxp) .columns{margin:0!important}body:has(#sxp) .column{padding:0!impo
 .sxp .sxp-wide .sxp-rv{aspect-ratio:auto;height:100%;min-height:260px;position:relative}.sxp .sxp-wide .sxp-rv video{position:absolute;inset:0}
 @media(max-width:800px){.sxp .sxp-wide .sxp-rv{aspect-ratio:16/9;height:auto;min-height:0}}
 .sxp .sxp-bc img{box-shadow:0 0 0 1px color-mix(in srgb,var(--mi) 12%,transparent)}
+.sxp .sxp-wide .sxp-rv video{object-fit:contain}
